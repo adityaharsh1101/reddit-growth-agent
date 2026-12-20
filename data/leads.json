@@ -384,7 +384,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.214Z"
@@ -420,7 +420,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -459,7 +459,7 @@
     "discoveredAt": "2026-12-20T09:30:55.079Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn9ckb_1797785805848",
@@ -492,7 +492,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -531,7 +531,7 @@
     "discoveredAt": "2026-12-20T09:30:55.303Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 96
+    "opportunityScore": 92
   },
   {
     "id": "lead_1yn9btr_1797762728732",
@@ -564,7 +564,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.732Z"
@@ -600,7 +600,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.732Z"
@@ -639,7 +639,7 @@
     "discoveredAt": "2026-12-20T09:30:55.084Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn9a3u_1797759387519",
@@ -675,7 +675,7 @@
     "discoveredAt": "2026-12-20T09:36:27.519Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn99o7_1797785805848",
@@ -708,7 +708,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -744,7 +744,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.214Z"
@@ -780,7 +780,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.214Z"
@@ -819,7 +819,7 @@
     "discoveredAt": "2026-12-20T09:30:55.101Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 78
+    "opportunityScore": 74
   },
   {
     "id": "lead_1yn98pj_1797759056170",
@@ -855,7 +855,7 @@
     "discoveredAt": "2026-12-20T09:30:56.170Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn983j_1797785805848",
@@ -888,7 +888,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -928,7 +928,7 @@
     "discoveredAt": "2026-12-20T09:30:56.177Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 96
+    "opportunityScore": 92
   },
   {
     "id": "lead_1yn97cc_1797785805848",
@@ -961,7 +961,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -1000,7 +1000,7 @@
     "discoveredAt": "2026-12-20T09:36:27.438Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn961u_1797762728733",
@@ -1033,7 +1033,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.733Z"
@@ -1069,7 +1069,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.733Z"
@@ -1107,7 +1107,7 @@
     "discoveredAt": "2026-12-20T09:36:27.484Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 88
   },
   {
     "id": "lead_1yn93ec_1797759056191",
@@ -1143,7 +1143,7 @@
     "discoveredAt": "2026-12-20T09:30:56.191Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 96
+    "opportunityScore": 92
   },
   {
     "id": "lead_1yn933l_1797785805849",
@@ -1177,7 +1177,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -1213,7 +1213,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -1251,7 +1251,7 @@
     "discoveredAt": "2026-12-20T09:30:56.385Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 88
   },
   {
     "id": "lead_1yn92ps_1797759057248",
@@ -1286,7 +1286,7 @@
     "discoveredAt": "2026-12-20T09:30:57.248Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 88
   },
   {
     "id": "lead_1yn9254_1797785805849",
@@ -1319,7 +1319,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -1358,7 +1358,7 @@
     "discoveredAt": "2026-12-20T09:30:57.268Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn90ua_1797785805849",
@@ -1391,7 +1391,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -1429,7 +1429,7 @@
     "discoveredAt": "2026-12-20T09:36:27.744Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 88
   },
   {
     "id": "lead_1yn8ydv_1797785805849",
@@ -1462,7 +1462,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -1501,7 +1501,7 @@
     "discoveredAt": "2026-12-20T09:30:57.271Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 78
+    "opportunityScore": 74
   },
   {
     "id": "lead_1yn8xmi_1797759388574",
@@ -1537,7 +1537,7 @@
     "discoveredAt": "2026-12-20T09:36:28.574Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8v4u_1797759388585",
@@ -1573,7 +1573,7 @@
     "discoveredAt": "2026-12-20T09:36:28.585Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8ufo_1797762750215",
@@ -1607,7 +1607,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.215Z"
@@ -1643,7 +1643,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -1682,7 +1682,7 @@
     "discoveredAt": "2026-12-20T09:30:57.486Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8rmf_1797759388642",
@@ -1718,7 +1718,7 @@
     "discoveredAt": "2026-12-20T09:36:28.642Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8q59_1797759058308",
@@ -1754,7 +1754,7 @@
     "discoveredAt": "2026-12-20T09:30:58.308Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 78
+    "opportunityScore": 74
   },
   {
     "id": "lead_1yn8pw2_1797759058365",
@@ -1789,7 +1789,7 @@
     "discoveredAt": "2026-12-20T09:30:58.365Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 88
   },
   {
     "id": "lead_1yn8pbz_1797762750216",
@@ -1823,7 +1823,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.216Z"
@@ -1861,7 +1861,7 @@
     "discoveredAt": "2026-12-20T09:30:58.355Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 79
   },
   {
     "id": "lead_1yn8oa6_1797759388836",
@@ -1897,7 +1897,7 @@
     "discoveredAt": "2026-12-20T09:36:28.836Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8ngf_1797762750216",
@@ -1930,7 +1930,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.216Z"
@@ -1966,7 +1966,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -2002,7 +2002,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -2041,7 +2041,7 @@
     "discoveredAt": "2026-12-20T09:30:58.574Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8k5g_1797785805850",
@@ -2075,7 +2075,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -2110,7 +2110,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 91,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.217Z"
@@ -2149,7 +2149,7 @@
     "discoveredAt": "2026-12-20T09:30:59.389Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8h9r_1797785805850",
@@ -2182,7 +2182,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -2221,7 +2221,7 @@
     "discoveredAt": "2026-12-20T09:30:59.426Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8h2c_1797759389685",
@@ -2256,7 +2256,7 @@
     "discoveredAt": "2026-12-20T09:36:29.685Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 88
   },
   {
     "id": "lead_1yn8gtj_1797762728733",
@@ -2289,7 +2289,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.733Z"
@@ -2325,7 +2325,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 88,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -2364,7 +2364,7 @@
     "discoveredAt": "2026-12-20T09:36:29.678Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8dnw_1797785805850",
@@ -2396,7 +2396,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 88,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -2435,7 +2435,7 @@
     "discoveredAt": "2026-12-20T09:36:29.727Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8bt8_1797759389945",
@@ -2471,7 +2471,7 @@
     "discoveredAt": "2026-12-20T09:36:29.945Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8air_1797762750217",
@@ -2505,7 +2505,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.217Z"
@@ -2544,7 +2544,7 @@
     "discoveredAt": "2026-12-20T09:36:30.769Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn88xi_1797759059436",
@@ -2579,7 +2579,7 @@
     "discoveredAt": "2026-12-20T09:30:59.436Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 88
   },
   {
     "id": "lead_1yn887c_1797759390750",
@@ -2615,7 +2615,7 @@
     "discoveredAt": "2026-12-20T09:36:30.750Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn8785_1797762750217",
@@ -2649,7 +2649,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.218Z"
@@ -2688,7 +2688,7 @@
     "discoveredAt": "2026-12-20T09:36:30.815Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn85fl_1797759059660",
@@ -2724,7 +2724,7 @@
     "discoveredAt": "2026-12-20T09:30:59.660Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn85d6_1797759644873",
@@ -2760,7 +2760,7 @@
     "discoveredAt": "2026-12-20T09:40:44.873Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn82zl_1797785805850",
@@ -2793,7 +2793,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -2831,7 +2831,7 @@
     "discoveredAt": "2026-12-20T09:40:44.863Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 88
   },
   {
     "id": "lead_1yn81of_1797759644862",
@@ -2867,7 +2867,7 @@
     "discoveredAt": "2026-12-20T09:40:44.862Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn81np_1797759213854",
@@ -2903,7 +2903,7 @@
     "discoveredAt": "2026-12-20T09:33:33.854Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn80zl_1797762750219",
@@ -2937,7 +2937,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.219Z"
@@ -2973,7 +2973,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -3009,7 +3009,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -3045,7 +3045,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -3081,7 +3081,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -3117,7 +3117,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -3152,7 +3152,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 91,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -3191,7 +3191,7 @@
     "discoveredAt": "2026-12-20T09:33:33.858Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn7vwm_1797762750220",
@@ -3225,7 +3225,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.220Z"
@@ -3264,7 +3264,7 @@
     "discoveredAt": "2026-12-20T09:33:33.884Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 78
+    "opportunityScore": 74
   },
   {
     "id": "lead_1yn7umj_1797785805851",
@@ -3297,7 +3297,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -3332,7 +3332,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 79,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -3370,7 +3370,7 @@
     "discoveredAt": "2026-12-20T09:40:44.846Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 88
   },
   {
     "id": "lead_1yn7t89_1797759213844",
@@ -3406,7 +3406,7 @@
     "discoveredAt": "2026-12-20T09:33:33.845Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 78
+    "opportunityScore": 74
   },
   {
     "id": "lead_1yn7rr8_1797759214940",
@@ -3442,7 +3442,7 @@
     "discoveredAt": "2026-12-20T09:33:34.940Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 78
+    "opportunityScore": 74
   },
   {
     "id": "lead_1yn7ron_1797759214924",
@@ -3478,7 +3478,7 @@
     "discoveredAt": "2026-12-20T09:33:34.924Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 78
+    "opportunityScore": 74
   },
   {
     "id": "lead_1yn7rce_1797759644847",
@@ -3514,7 +3514,7 @@
     "discoveredAt": "2026-12-20T09:40:44.847Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 96
+    "opportunityScore": 92
   },
   {
     "id": "lead_1yn7qij_1797785805851",
@@ -3547,7 +3547,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -3583,7 +3583,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -3622,7 +3622,7 @@
     "discoveredAt": "2026-12-20T09:33:34.944Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 83
   },
   {
     "id": "lead_1yn7kc6_1797785805852",
@@ -3655,7 +3655,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"

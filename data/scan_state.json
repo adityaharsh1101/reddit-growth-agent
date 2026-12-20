@@ -1,19 +1,17 @@
 {
-  "lastScanTime": "2026-12-20T16:56:45.872Z",
+  "lastScanTime": "2026-12-20T21:10:36.957Z",
   "lastScanSummary": {
     "trigger": "cli",
-    "scannedCount": 128,
-    "unseenCount": 71,
-    "newLeadsAdded": 71,
+    "scannedCount": 131,
+    "unseenCount": 0,
+    "newLeadsAdded": 0,
     "sourcesUsed": [
       "arctic-shift"
     ],
-    "classificationModes": [
-      "heuristic"
-    ],
+    "classificationModes": [],
     "errors": [
       {
-        "subreddit": "astronomy",
+        "subreddit": "Telegram",
         "source": "arctic-shift",
         "status": 422,
         "message": "Timeout. Maybe slow down a bit"
