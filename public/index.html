@@ -39,6 +39,9 @@
 
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
       --header-h: 56px;
+      --sidebar-w: 224px;
+      --queue-w: 360px;
+      --ui-scale: 1;
     }
 
     * {
@@ -52,9 +55,10 @@
       background: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-body);
-      font-size: 14px;
+      font-size: calc(14px * var(--ui-scale));
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     button, input, select, textarea {
@@ -97,20 +101,48 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
     }
 
-    /* Top Bar Contract: 3 zones max, single line */
+    /* Top Bar Contract: 3 zones max, responsive without clipping */
     .topbar {
       height: var(--header-h);
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 32px;
-      padding: 0 24px;
+      gap: 16px;
+      padding: 0 20px;
       background: var(--bg-canvas);
       border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .mobile-menu-btn:hover {
+      background: var(--bg-hover);
     }
 
     .brand {
@@ -127,8 +159,14 @@
     .topnav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       height: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topnav::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-link {
@@ -163,10 +201,46 @@
     }
 
     .topbar-action {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       flex-shrink: 0;
+    }
+
+    .layout-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 248px;
+      padding: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      z-index: 600;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .layout-popover.show {
+      display: flex;
+    }
+    .layout-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .layout-slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .layout-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
     /* Buttons */
@@ -288,13 +362,47 @@
       display: flex;
     }
 
-    /* INBOX VIEW: 3-Pane Split Workspace */
+    /* INBOX VIEW: 3-Pane Resizable Split Workspace */
     .inbox-layout {
+      position: relative;
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: 236px 380px 1fr;
+      grid-template-columns: minmax(150px, var(--sidebar-w)) 5px minmax(230px, var(--queue-w)) 5px minmax(0, 1fr);
       min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .pane-resizer {
+      position: relative;
+      width: 5px;
+      cursor: col-resize;
+      background: transparent;
+      border-left: 1px solid var(--border);
+      transition: background 120ms var(--ease);
+      z-index: 20;
+      touch-action: none;
+    }
+    .pane-resizer:hover,
+    .pane-resizer.dragging {
+      background: rgba(16, 185, 129, 0.35);
+      border-left-color: var(--accent);
+    }
+    .inbox-layout.is-resizing {
+      user-select: none;
+      cursor: col-resize;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 440;
+    }
+    .drawer-backdrop.show {
+      display: block;
     }
 
     /* Sidebar */
@@ -302,8 +410,8 @@
       display: flex;
       flex-direction: column;
       background: var(--bg-panel);
-      border-right: 1px solid var(--border);
       min-height: 0;
+      min-width: 0;
       overflow: hidden;
     }
 
@@ -410,8 +518,8 @@
       display: flex;
       flex-direction: column;
       background: var(--bg-canvas);
-      border-right: 1px solid var(--border);
       min-height: 0;
+      min-width: 0;
       overflow: hidden;
     }
 
@@ -420,8 +528,9 @@
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     .search-input {
@@ -445,9 +554,11 @@
 
     .queue-meta-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px 8px;
+      min-width: 0;
     }
 
     .queue-count {
@@ -456,12 +567,15 @@
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .inline-filters {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+      min-width: 0;
     }
 
     .mini-select {
@@ -473,6 +587,8 @@
       color: var(--text-secondary);
       font-size: 12px;
       cursor: pointer;
+      max-width: 100%;
+      min-width: 0;
     }
     .mini-select:hover {
       border-color: var(--border-strong);
@@ -570,10 +686,13 @@
       font-size: 11px;
       color: var(--text-muted);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 2px 10px;
       flex-shrink: 0;
       font-family: var(--font-mono);
+      overflow: hidden;
     }
 
     /* Reading & Composer Pane */
@@ -582,13 +701,17 @@
       flex-direction: column;
       background: var(--bg-canvas);
       min-height: 0;
+      min-width: 0;
       overflow-y: auto;
+      overflow-x: hidden;
     }
 
     .detail-inner {
       max-width: 780px;
       width: 100%;
-      padding: 28px 36px 48px;
+      min-width: 0;
+      padding: 28px clamp(16px, 3vw, 36px) 48px;
+      overflow-wrap: anywhere;
     }
 
     .mobile-back {
@@ -1011,29 +1134,53 @@
     /* Responsive */
     @media (max-width: 1120px) {
       .inbox-layout {
-        grid-template-columns: 200px 330px 1fr;
+        grid-template-columns: minmax(150px, min(var(--sidebar-w), 210px)) 5px minmax(220px, min(var(--queue-w), 330px)) 5px minmax(0, 1fr);
       }
       .detail-inner {
-        padding: 24px 24px 40px;
+        padding: 22px 20px 40px;
       }
     }
 
     @media (max-width: 900px) {
       .topbar {
-        padding: 0 16px;
-        gap: 16px;
+        padding: 0 12px;
+        gap: 10px;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .brand {
+        font-size: 15px;
       }
       .topnav {
         gap: 14px;
       }
       .inbox-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pane-resizer {
+        display: none;
       }
       .sidebar {
-        display: none;
+        position: fixed;
+        top: var(--header-h);
+        bottom: 0;
+        left: 0;
+        width: min(280px, 82vw);
+        z-index: 450;
+        border-right: 1px solid var(--border-strong);
+        box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
+        transform: translateX(-105%);
+        transition: transform 180ms var(--ease);
+      }
+      .inbox-layout.mobile-sidebar-open .sidebar {
+        transform: translateX(0);
       }
       .queue-pane {
         border-right: none;
+      }
+      .queue-shortcuts {
+        display: none;
       }
       .detail-pane {
         display: none;
@@ -1051,10 +1198,27 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .page-view {
-        padding: 24px 16px 48px;
+        padding: 20px 16px 48px;
       }
       .btn {
-        min-height: 40px;
+        min-height: 36px;
+      }
+      .hide-xs {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand {
+        display: none;
+      }
+      .btn {
+        padding: 0 11px;
+        font-size: 12.5px;
+      }
+      .metrics-strip {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
       }
     }
 
@@ -1307,7 +1471,10 @@
   <div class="shell">
     <!-- Top Bar Contract: Brand — Nav Links — 1 Primary Action -->
     <header class="topbar">
-      <a href="#inbox" class="brand" id="brandLink">Lead Sentinel</a>
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="btnMobileSidebar" aria-label="Toggle sidebar" title="Queues and ventures">☰</button>
+        <a href="#inbox" class="brand" id="brandLink">Lead Sentinel</a>
+      </div>
 
       <nav class="topnav" aria-label="Primary navigation">
         <button class="nav-link active" data-view="inbox">Inbox</button>
@@ -1316,6 +1483,31 @@
       </nav>
 
       <div class="topbar-action">
+        <button class="btn btn-secondary btn-sm" id="btnToggleLayout" title="Adjust pane widths and text size">Size</button>
+        <div class="layout-popover" id="layoutPopover" role="dialog" aria-label="Layout and text size settings">
+          <div class="layout-slider-row">
+            <div class="layout-slider-label">
+              <span>Text size</span>
+              <span class="mono" id="lblUiScale">100%</span>
+            </div>
+            <input type="range" class="layout-slider" id="sliderUiScale" min="85" max="120" step="5" value="100" />
+          </div>
+          <div class="layout-slider-row hide-xs">
+            <div class="layout-slider-label">
+              <span>Sidebar width</span>
+              <span class="mono" id="lblSidebarW">224px</span>
+            </div>
+            <input type="range" class="layout-slider" id="sliderSidebarW" min="160" max="340" step="4" value="224" />
+          </div>
+          <div class="layout-slider-row hide-xs">
+            <div class="layout-slider-label">
+              <span>Queue width</span>
+              <span class="mono" id="lblQueueW">360px</span>
+            </div>
+            <input type="range" class="layout-slider" id="sliderQueueW" min="240" max="560" step="4" value="360" />
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnResetLayout" style="width: 100%;">Reset layout</button>
+        </div>
         <button class="btn btn-primary" id="btnRunScan">Scan Now</button>
       </div>
     </header>
@@ -1328,9 +1520,10 @@
 
     <!-- VIEW 1: INBOX (3-Pane Split Triage Workspace) -->
     <main class="view active" id="view-inbox">
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
       <div class="inbox-layout" id="inboxLayout">
         <!-- Left Sidebar: Queues & Ventures -->
-        <aside class="sidebar" aria-label="Queues and ventures">
+        <aside class="sidebar" id="sidebarPane" aria-label="Queues and ventures">
           <div class="sidebar-scroll">
             <div class="sidebar-section">
               <div class="sidebar-heading">Queue</div>
@@ -1395,8 +1588,10 @@
           </div>
         </aside>
 
+        <div class="pane-resizer" id="resizerSidebar" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" title="Drag to resize sidebar"></div>
+
         <!-- Center Pane: Compact Thread List -->
-        <section class="queue-pane" aria-label="Conversation queue">
+        <section class="queue-pane" id="queuePane" aria-label="Conversation queue">
           <div class="queue-controls">
             <input
               type="search"
@@ -1461,6 +1656,8 @@
             <span>b save · d dismiss · c copy</span>
           </div>
         </section>
+
+        <div class="pane-resizer" id="resizerQueue" role="separator" aria-orientation="vertical" aria-label="Resize queue pane" title="Drag to resize queue"></div>
 
         <!-- Right Pane: Reading View & Reply Composer -->
         <section class="detail-pane" id="detailPane" aria-label="Thread details and reply composer">

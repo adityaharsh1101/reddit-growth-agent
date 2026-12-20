@@ -2054,5 +2054,170 @@ async function runBulkAction(payload) {
   }
 }
 
+function initLayoutControls() {
+  const KEY = 'lead_sentinel_layout_v1';
+  const DEFAULTS = { sidebarW: 224, queueW: 360, uiScale: 100 };
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  let prefs = { ...DEFAULTS };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (saved && typeof saved === 'object') {
+      if (Number.isFinite(Number(saved.sidebarW))) prefs.sidebarW = clamp(Number(saved.sidebarW), 160, 340);
+      if (Number.isFinite(Number(saved.queueW))) prefs.queueW = clamp(Number(saved.queueW), 240, 560);
+      if (Number.isFinite(Number(saved.uiScale))) prefs.uiScale = clamp(Number(saved.uiScale), 85, 120);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  const root = document.documentElement;
+  const sScale = document.getElementById('sliderUiScale');
+  const sSide = document.getElementById('sliderSidebarW');
+  const sQueue = document.getElementById('sliderQueueW');
+  const lScale = document.getElementById('lblUiScale');
+  const lSide = document.getElementById('lblSidebarW');
+  const lQueue = document.getElementById('lblQueueW');
+
+  const applyPrefs = () => {
+    root.style.setProperty('--sidebar-w', `${prefs.sidebarW}px`);
+    root.style.setProperty('--queue-w', `${prefs.queueW}px`);
+    root.style.setProperty('--ui-scale', String(prefs.uiScale / 100));
+    if (sScale) sScale.value = String(prefs.uiScale);
+    if (sSide) sSide.value = String(prefs.sidebarW);
+    if (sQueue) sQueue.value = String(prefs.queueW);
+    if (lScale) lScale.textContent = `${prefs.uiScale}%`;
+    if (lSide) lSide.textContent = `${prefs.sidebarW}px`;
+    if (lQueue) lQueue.textContent = `${prefs.queueW}px`;
+  };
+
+  const persistPrefs = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(prefs));
+    } catch {
+      // Ignore quota errors
+    }
+  };
+
+  applyPrefs();
+
+  const toggleBtn = document.getElementById('btnToggleLayout');
+  const popover = document.getElementById('layoutPopover');
+  toggleBtn?.addEventListener('click', e => {
+    e.stopPropagation();
+    popover?.classList.toggle('show');
+  });
+  document.addEventListener('click', e => {
+    if (popover && popover.classList.contains('show') && !popover.contains(e.target) && e.target !== toggleBtn) {
+      popover.classList.remove('show');
+    }
+  });
+
+  sScale?.addEventListener('input', e => {
+    prefs.uiScale = clamp(Number(e.target.value), 85, 120);
+    applyPrefs();
+    persistPrefs();
+  });
+  sSide?.addEventListener('input', e => {
+    prefs.sidebarW = clamp(Number(e.target.value), 160, 340);
+    applyPrefs();
+    persistPrefs();
+  });
+  sQueue?.addEventListener('input', e => {
+    prefs.queueW = clamp(Number(e.target.value), 240, 560);
+    applyPrefs();
+    persistPrefs();
+  });
+  document.getElementById('btnResetLayout')?.addEventListener('click', () => {
+    prefs = { ...DEFAULTS };
+    applyPrefs();
+    persistPrefs();
+    showToast('Layout reset.');
+  });
+
+  // Pointer-based drag resizers for desktop panes
+  const layoutEl = document.getElementById('inboxLayout');
+  const bindResizer = (el, getStart, onMove, onReset) => {
+    if (!el || !layoutEl) return;
+    el.addEventListener('dblclick', () => {
+      onReset();
+      applyPrefs();
+      persistPrefs();
+    });
+    el.addEventListener('pointerdown', e => {
+      if (window.innerWidth <= 900) return;
+      e.preventDefault();
+      el.setPointerCapture(e.pointerId);
+      const startX = e.clientX;
+      const startVal = getStart();
+      el.classList.add('dragging');
+      layoutEl.classList.add('is-resizing');
+
+      const handleMove = ev => {
+        onMove(startVal + (ev.clientX - startX));
+        applyPrefs();
+      };
+      const handleUp = () => {
+        el.classList.remove('dragging');
+        layoutEl.classList.remove('is-resizing');
+        el.removeEventListener('pointermove', handleMove);
+        el.removeEventListener('pointerup', handleUp);
+        el.removeEventListener('pointercancel', handleUp);
+        persistPrefs();
+      };
+      el.addEventListener('pointermove', handleMove);
+      el.addEventListener('pointerup', handleUp);
+      el.addEventListener('pointercancel', handleUp);
+    });
+  };
+
+  bindResizer(
+    document.getElementById('resizerSidebar'),
+    () => prefs.sidebarW,
+    val => { prefs.sidebarW = clamp(Math.round(val), 160, 340); },
+    () => { prefs.sidebarW = DEFAULTS.sidebarW; }
+  );
+  bindResizer(
+    document.getElementById('resizerQueue'),
+    () => prefs.queueW,
+    val => {
+      const maxForViewport = Math.max(260, Math.min(560, window.innerWidth - prefs.sidebarW - 260));
+      prefs.queueW = clamp(Math.round(val), 240, maxForViewport);
+    },
+    () => { prefs.queueW = DEFAULTS.queueW; }
+  );
+
+  // Responsive slide-over sidebar drawer for mobile / narrow viewports
+  const menuBtn = document.getElementById('btnMobileSidebar');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const sidebarEl = document.getElementById('sidebarPane');
+  const closeDrawer = () => {
+    layoutEl?.classList.remove('mobile-sidebar-open');
+    backdrop?.classList.remove('show');
+  };
+  menuBtn?.addEventListener('click', () => {
+    if (state.view !== 'inbox') {
+      state.view = 'inbox';
+      renderTopbar();
+    }
+    const willOpen = !layoutEl?.classList.contains('mobile-sidebar-open');
+    layoutEl?.classList.toggle('mobile-sidebar-open', willOpen);
+    backdrop?.classList.toggle('show', willOpen);
+  });
+  backdrop?.addEventListener('click', closeDrawer);
+  sidebarEl?.addEventListener('click', e => {
+    if (window.innerWidth <= 900 && e.target.closest('[data-queue], [data-project]')) {
+      closeDrawer();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeDrawer();
+      popover?.classList.remove('show');
+    }
+  });
+}
+
+initLayoutControls();
 bindEvents();
 initAuth();
