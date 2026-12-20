@@ -1,58 +1,24 @@
 {
-  "lastScanTime": "2026-12-20T10:32:30.455Z",
-  "subredditCursors": {
-    "hashlilly": 4,
-    "influenceos": 1,
-    "lilypost": 1,
-    "thatsmissing": 4,
-    "paisa": 1,
-    "signalpro": 1,
-    "neonstudio": 1,
-    "draftly": 1,
-    "soulamore": 1,
-    "ayuos": 1,
-    "boozedin": 1,
-    "syncnode": 1,
-    "telegramdrive": 1,
-    "terraclaw": 1,
-    "godseye": 1,
-    "osiris": 1,
-    "midnightskies": 1,
-    "daybreak": 1,
-    "deskai": 1,
-    "saga": 1
-  },
+  "lastScanTime": "2026-12-20T16:56:45.872Z",
   "lastScanSummary": {
-    "trigger": "manual",
-    "scannedCount": 30,
-    "unseenCount": 16,
-    "newLeadsAdded": 15,
+    "trigger": "cli",
+    "scannedCount": 128,
+    "unseenCount": 71,
+    "newLeadsAdded": 71,
     "sourcesUsed": [
-      "arctic-shift",
-      "hacker-news",
-      "github-issues"
+      "arctic-shift"
     ],
     "classificationModes": [
       "heuristic"
     ],
     "errors": [
       {
-        "subreddit": "x",
-        "source": "gemini-search",
-        "status": 400,
-        "message": "400 API error occurred: {\"httpMeta\":{\"response\":{},\"request\":{}}}"
-      },
-      {
-        "subreddit": "instagram",
-        "source": "gemini-search",
-        "status": 400,
-        "message": "400 API error occurred: {\"httpMeta\":{\"response\":{},\"request\":{}}}"
+        "subreddit": "astronomy",
+        "source": "arctic-shift",
+        "status": 422,
+        "message": "Timeout. Maybe slow down a bit"
       }
     ],
-    "aiErrors": [
-      "Gemini (gemini-helium) 400: 400 API error occurred: {\"httpMeta\":{\"response\":{},\"request\":{}}}",
-      "OpenRouter 401: User not found.",
-      "LLM Router Hub 502: LLM Router and NVIDIA fallback both failed."
-    ]
+    "aiErrors": []
   }
 }
