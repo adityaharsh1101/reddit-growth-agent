@@ -1,0 +1,181 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 100));
+    }
+
+    function isValidLeadState(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.leadId is string
+        && isValidId(data.leadId)
+        && data.status is string
+        && data.status in ['new', 'replied', 'bookmarked', 'ignored']
+        && data.outcome is string
+        && data.outcome in ['none', 'replied', 'dm', 'signup']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('platform' in data) || (data.platform is string && data.platform in ['reddit', 'x', 'instagram']))
+        && (!('projectId' in data) || (data.projectId is string && data.projectId.size() <= 64 && data.projectId.matches('^[a-zA-Z0-9_\\-]+$')))
+        && (!('subreddit' in data) || (data.subreddit is string && data.subreddit.size() <= 100))
+        && (!('savedDraft' in data) || (data.savedDraft is string && data.savedDraft.size() <= 4000))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1500))
+        && (!('repliedAt' in data) || (data.repliedAt is string && data.repliedAt.size() <= 64));
+    }
+
+    function isValidWorkspaceSettings(data) {
+      return data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isBoundedStringList(data.pinnedProjectIds, 10)
+        && isBoundedStringList(data.pausedProjectIds, 30)
+        && isBoundedStringList(data.mutedSubreddits, 50)
+        && data.dailyReplyLimitPerSub is int
+        && data.dailyReplyLimitPerSub >= 1
+        && data.dailyReplyLimitPerSub <= 10
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/leadStates/{leadId} {
+      allow get: if isValidId(userId) && isValidId(leadId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isValidId(userId)
+        && isValidId(leadId)
+        && isOwner(userId)
+        && isValidLeadState(incoming())
+        && incoming().leadId == leadId
+        && incoming().keys().hasAll(['ownerId', 'leadId', 'status', 'outcome', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly([
+          'ownerId',
+          'leadId',
+          'platform',
+          'projectId',
+          'subreddit',
+          'status',
+          'outcome',
+          'savedDraft',
+          'notes',
+          'repliedAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidId(leadId)
+        && isOwner(userId)
+        && isValidLeadState(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().leadId == existing().leadId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update triage status, outcome, draft, or notes
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status',
+            'outcome',
+            'savedDraft',
+            'notes',
+            'repliedAt',
+            'platform',
+            'projectId',
+            'subreddit',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(userId)
+        && isValidId(leadId)
+        && isOwner(userId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/settings/{settingId} {
+      allow get: if isValidId(userId) && isValidId(settingId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isValidId(settingId)
+        && settingId == 'workspace'
+        && isOwner(userId)
+        && isValidWorkspaceSettings(incoming())
+        && incoming().keys().hasAll([
+          'ownerId',
+          'pinnedProjectIds',
+          'pausedProjectIds',
+          'mutedSubreddits',
+          'dailyReplyLimitPerSub',
+          'createdAt',
+          'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'ownerId',
+          'pinnedProjectIds',
+          'pausedProjectIds',
+          'mutedSubreddits',
+          'dailyReplyLimitPerSub',
+          'createdAt',
+          'updatedAt'
+        ])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidId(settingId)
+        && settingId == 'workspace'
+        && isOwner(userId)
+        && isValidWorkspaceSettings(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'pinnedProjectIds',
+          'pausedProjectIds',
+          'mutedSubreddits',
+          'dailyReplyLimitPerSub',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+  }
+}

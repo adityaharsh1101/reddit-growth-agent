@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "LeadTriageState": {
+      "title": "LeadTriageState",
+      "description": "User-scoped durable triage state for a discovered social lead (status, outcome funnel, custom edited reply draft, and private notes).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "leadId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier matching the lead record."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["reddit", "x", "instagram"],
+          "description": "Source social platform."
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Matched venture identifier."
+        },
+        "subreddit": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Channel, subreddit, or hashtag where the post was found."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "replied", "bookmarked", "ignored"],
+          "description": "Current inbox triage status."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["none", "replied", "dm", "signup"],
+          "description": "Conversion funnel stage after outreach."
+        },
+        "savedDraft": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Edited plain-text reply draft."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Private founder notes on this thread."
+        },
+        "repliedAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp when the user marked the lead replied."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "leadId", "status", "outcome", "createdAt", "updatedAt"]
+    },
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "User-scoped focus mode preferences including pinned/paused ventures, muted channels, and daily reply cooldown threshold.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "pinnedProjectIds": {
+          "type": "array",
+          "description": "Bounded list (<= 10) of prioritized venture IDs."
+        },
+        "pausedProjectIds": {
+          "type": "array",
+          "description": "Bounded list (<= 30) of paused venture IDs skipped during global auto-scans."
+        },
+        "mutedSubreddits": {
+          "type": "array",
+          "description": "Bounded list (<= 50) of muted subreddits or channels."
+        },
+        "dailyReplyLimitPerSub": {
+          "type": "number",
+          "description": "Recommended max daily replies per subreddit before showing a cooldown warning (1-10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "pinnedProjectIds", "pausedProjectIds", "mutedSubreddits", "dailyReplyLimitPerSub", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/leadStates/{leadId}": {
+      "schema": { "$ref": "#/entities/LeadTriageState" },
+      "description": "Private user-owned triage states, edited drafts, notes, and outcome tracking per lead."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSettings" },
+      "description": "Private user-owned workspace focus and cooldown preferences (settingId = 'workspace')."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+name: Scheduled Reddit Lead Scan
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan_and_sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Live Reddit Lead Scan
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LLM_HUB_API_KEY: ${{ secrets.LLM_HUB_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+        run: npm run scan
+
+      - name: Sync Public Leads Bundle
+        run: npm run build
+
+      - name: Commit Fresh Leads
+        run: |
+          if [ -n "$(git status --porcelain data/leads.json data/seen_posts.json data/scan_state.json public/leads.json)" ]; then
+            git config user.name "reddit-sentinel-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add data/leads.json data/seen_posts.json data/scan_state.json public/leads.json
+            git commit -m "chore: automated Reddit lead scan update"
+            git push
+          else
+            echo "No new leads discovered in this cycle."
+          fi

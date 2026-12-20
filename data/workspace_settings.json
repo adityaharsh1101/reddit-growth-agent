@@ -1,0 +1,15 @@
+{
+  "pinnedProjectIds": [],
+  "pausedProjectIds": [],
+  "mutedSubreddits": [],
+  "mutedAuthors": [],
+  "mutedKeywords": [],
+  "dismissedSuggestions": [],
+  "dailyReplyLimitPerSub": 2,
+  "maxLeadAgeDays": 14,
+  "dailyDigestEnabled": false,
+  "dailyDigestHour": 9,
+  "lastDigestSentDate": null,
+  "ventureBoostKeywords": {},
+  "venturePenaltyKeywords": {}
+}

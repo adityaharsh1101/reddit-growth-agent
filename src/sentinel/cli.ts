@@ -1,7 +1,7 @@
 import { PROJECTS_CONFIG } from '../config/projects.js';
 import { AIClassifier } from './aiClassifier.js';
 import { LeadStorage } from './leadStorage.js';
-import { RedditScanner } from './redditScanner.js';
+import { RedditScanner, ScanReport } from './redditScanner.js';
 
 const scanner = new RedditScanner();
 const classifier = new AIClassifier();
@@ -11,6 +11,7 @@ async function runScan(targetProjectId?: string, targetCluster?: string) {
   console.log('================================================================');
   console.log('🤖 REDDIT GROWTH & LEAD SENTINEL AGENT — SCANNER INITIATED');
   console.log(`⏰ Time: ${new Date().toISOString()}`);
+  console.log(`📡 Sources: ${scanner.getConfiguredSources().join(', ')}`);
   if (targetProjectId) {
     console.log(`🎯 Target Project: ${targetProjectId.toUpperCase()}`);
   } else if (targetCluster) {
@@ -21,32 +22,61 @@ async function runScan(targetProjectId?: string, targetCluster?: string) {
   console.log('================================================================');
 
   const seenIds = storage.getSeenPostIds();
-  let rawPosts = [];
+  let report: ScanReport;
 
   if (targetProjectId && PROJECTS_CONFIG[targetProjectId]) {
     const project = PROJECTS_CONFIG[targetProjectId];
-    rawPosts = await scanner.scanForProject(project, 20);
+    report = await scanner.scanForProjectWithReport(project, 5);
   } else if (targetCluster) {
-    rawPosts = await scanner.scanCluster(targetCluster);
+    report = await scanner.scanClusterWithReport(targetCluster, 2);
   } else {
-    rawPosts = await scanner.scanAllProjects();
+    report = await scanner.scanAllProjectsWithReport(2);
   }
 
-  // Filter out already seen posts
-  const unseenPosts = rawPosts.filter(p => !seenIds.has(p.id));
-  console.log(`\n📥 Total Posts Fetched: ${rawPosts.length} | New Unseen: ${unseenPosts.length}`);
+  const unseenPosts = report.posts.filter(p => !seenIds.has(p.id));
+  console.log(
+    `\n📥 Total Posts Fetched: ${report.posts.length} | New Unseen: ${unseenPosts.length} | Sources Used: ${report.sourcesUsed.join(', ') || 'none'}`
+  );
 
-  if (unseenPosts.length === 0) {
-    console.log('✨ No new unseen posts found. Database is up to date.');
+  if (report.errors.length > 0) {
+    console.warn(`⚠️  Encountered ${report.errors.length} source error(s):`);
+    for (const err of report.errors.slice(0, 10)) {
+      console.warn(`   - [r/${err.subreddit} | ${err.source}${err.status ? ` ${err.status}` : ''}] ${err.message}`);
+    }
+  }
+
+  const classification = await classifier.classifyBatchWithReport(unseenPosts, targetProjectId);
+  const savedCount = storage.saveLeads(classification.leads);
+  storage.markPostsAsSeen(unseenPosts.map(p => p.id));
+
+  storage.saveScanState({
+    lastScanTime: new Date().toISOString(),
+    lastScanSummary: {
+      trigger: 'cli',
+      scannedCount: report.posts.length,
+      unseenCount: unseenPosts.length,
+      newLeadsAdded: savedCount,
+      sourcesUsed: report.sourcesUsed,
+      classificationModes: classification.classificationModes,
+      errors: report.errors,
+      aiErrors: classification.aiErrors
+    }
+  });
+
+  if (report.posts.length === 0 && report.errors.length > 0) {
+    console.error('\n❌ SCAN FAILED: All sources returned errors with 0 posts fetched.');
+    process.exitCode = 1;
     return;
   }
 
-  // Classify with AI
-  const qualifiedLeads = await classifier.classifyBatch(unseenPosts, targetProjectId);
-  const savedCount = storage.saveLeads(qualifiedLeads);
+  if (classification.aiErrors.length > 0) {
+    console.warn(`⚠️  AI Classification warnings (${classification.aiErrors.length}):`);
+    classification.aiErrors.slice(0, 5).forEach(msg => console.warn(`   - ${msg}`));
+  }
 
   console.log('\n================================================================');
   console.log(`🎉 SCAN COMPLETED: ${savedCount} high-intent leads added to inbox!`);
+  console.log(`🧠 Classification Modes: ${classification.classificationModes.join(', ') || 'none'}`);
   console.log('================================================================\n');
 
   printSummary();
@@ -57,6 +87,7 @@ function printSummary() {
   console.log('📊 LEADS INBOX OVERVIEW:');
   console.log(`   - Total Qualified Leads: ${analytics.totalLeads}`);
   console.log(`   - 🔥 High Intent (Score >= 80): ${analytics.highIntentLeads}`);
+  console.log(`   - 🕒 Newest Post Created: ${analytics.newestPostAt || 'N/A'}`);
   console.log(`   - ✉️  Replied: ${analytics.repliedLeads}`);
   console.log(`   - 📌 Bookmarked: ${analytics.bookmarkedLeads}`);
   console.log('   - Distribution by Cluster:');
@@ -106,4 +137,5 @@ async function main() {
 
 main().catch(err => {
   console.error('Fatal Sentinel Error:', err);
+  process.exitCode = 1;
 });

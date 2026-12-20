@@ -3,29 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reddit Growth & Lead Sentinel | Studio Agent</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  
-  <!-- Firebase App & Auth SDK (v10 Modular via Compat or ES Module) -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <title>Lead Sentinel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Firebase v11 Modular SDK loaded via ES module script below -->
+
   <style>
     :root {
-      --bg-dark: #08090D;
-      --bg-card: rgba(18, 20, 29, 0.75);
-      --bg-card-hover: rgba(24, 27, 40, 0.9);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-glow: rgba(99, 102, 241, 0.3);
-      --accent-primary: #6366F1;
-      --accent-emerald: #10B981;
-      --accent-pink: #EC4899;
-      --accent-cyan: #06B6D4;
-      --accent-amber: #F59E0B;
-      --text-main: #F3F4F6;
-      --text-muted: #9CA3AF;
-      --text-dim: #6B7280;
+      --bg-canvas: #0B0F14;
+      --bg-panel: #11161D;
+      --bg-elevated: #161C24;
+      --bg-hover: #1B222C;
+      --border: rgba(230, 237, 243, 0.08);
+      --border-strong: rgba(230, 237, 243, 0.14);
+
+      --text-primary: #E6EDF3;
+      --text-secondary: #9AA4B2;
+      --text-muted: #6E7887;
+
+      --accent: #10B981;
+      --accent-hover: #0EA472;
+      --accent-text: #062118;
+
+      --warn: #D97706;
+      --warn-bg: rgba(217, 119, 6, 0.1);
+      --danger: #DC2626;
+      --danger-bg: rgba(220, 38, 38, 0.1);
+      --info-bg: rgba(16, 185, 129, 0.08);
+
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --header-h: 56px;
     }
 
     * {
@@ -34,2178 +47,1593 @@
       padding: 0;
     }
 
-    body {
-      background-color: var(--bg-dark);
-      background-image: 
-        radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
-        radial-gradient(at 85% 85%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
-        radial-gradient(at 50% 50%, rgba(236, 72, 153, 0.05) 0px, transparent 50%);
-      background-attachment: fixed;
-      color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
+    html, body {
+      height: 100%;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Scrollbars */
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: var(--bg-dark);
+      background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #252836;
-      border-radius: 4px;
+      background: rgba(230, 237, 243, 0.12);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(230, 237, 243, 0.22);
     }
 
-    /* Container */
-    .app-container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 24px 32px 60px;
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Header */
-    header {
+    /* App Shell */
+    .shell {
       display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Top Bar Contract: 3 zones max, single line */
+    .topbar {
+      height: var(--header-h);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 28px;
+      gap: 32px;
+      padding: 0 24px;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border);
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #6366F1, #10B981);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
-    }
-
-    .brand-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 24px;
+    .brand {
+      font-family: var(--font-display);
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .topnav {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 24px;
+      height: 100%;
     }
 
-    .brand-title span {
-      background: linear-gradient(90deg, #A5B4FC, #6EE7B7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .badge-status {
+    .nav-link {
+      position: relative;
+      height: 100%;
       display: inline-flex;
       align-items: center;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 160ms var(--ease);
+    }
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .topbar-action {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 6px;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), opacity 150ms var(--ease);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .btn-ghost.active-replied {
       color: #34D399;
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .btn-ghost.active-bookmarked {
+      color: #FBBF24;
+      background: rgba(217, 119, 6, 0.12);
+    }
+    .btn-ghost.active-ignored {
+      color: #F87171;
+      background: rgba(220, 38, 38, 0.12);
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    /* Inline Notification Strip */
+    .notice-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 24px;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .notice-bar.show {
+      display: flex;
+    }
+    .notice-bar.info {
+      background: var(--info-bg);
+      color: #A7F3D0;
+    }
+    .notice-bar.warn {
+      background: var(--warn-bg);
+      color: #FDE68A;
+    }
+    .notice-bar.error {
+      background: var(--danger-bg);
+      color: #FCA5A5;
+    }
+    .notice-dismiss {
+      background: none;
+      border: none;
+      color: inherit;
+      opacity: 0.75;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 2px 6px;
+    }
+    .notice-dismiss:hover {
+      opacity: 1;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    /* INBOX VIEW: 3-Pane Split Workspace */
+    .inbox-layout {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 236px 380px 1fr;
+      min-height: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 20px;
+    }
+
+    .sidebar-heading {
+      padding: 0 10px 6px;
       font-size: 11px;
       font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
     }
 
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10B981;
-      box-shadow: 0 0 10px #10B981;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    .user-profile-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-    }
-    .user-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #4F46E5;
+    .sidebar-item {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: #FFF;
+      justify-content: space-between;
+      gap: 8px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
       font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 120ms var(--ease), color 120ms var(--ease);
+    }
+    .sidebar-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .sidebar-item.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .sidebar-item-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sidebar-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .sidebar-item.active .sidebar-count {
+      color: var(--text-secondary);
+    }
+    .sidebar-count.has-new {
+      color: #34D399;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidebar-account {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .sidebar-account span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 0;
+    }
+    .link-btn:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    /* Queue Pane */
+    .queue-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-canvas);
+      border-right: 1px solid var(--border);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .queue-controls {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      font-size: 13px;
+      transition: border-color 150ms var(--ease);
+    }
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+
+    .queue-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .queue-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .inline-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-select {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .mini-select:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .queue-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .queue-row {
+      width: 100%;
+      display: block;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 120ms var(--ease);
+    }
+    .queue-row:hover {
+      background: var(--bg-panel);
+    }
+    .queue-row.selected {
+      background: var(--bg-elevated);
+    }
+    .queue-row.is-dismissed {
+      opacity: 0.55;
+    }
+
+    .row-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-meta .sub {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+    .row-meta .score {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: #34D399;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .row-meta .score.mid {
+      color: #FBBF24;
+    }
+
+    .row-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .row-foot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-status-replied {
+      color: #34D399;
+    }
+    .row-status-bookmarked {
+      color: #FBBF24;
+    }
+    .row-status-ignored {
+      color: #F87171;
+    }
+
+    .queue-shortcuts {
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+    }
+
+    /* Reading & Composer Pane */
+    .detail-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-canvas);
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .detail-inner {
+      max-width: 780px;
+      width: 100%;
+      padding: 28px 36px 48px;
+    }
+
+    .mobile-back {
+      display: none;
+      margin-bottom: 16px;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .detail-meta .mono {
+      color: var(--text-secondary);
+    }
+
+    .detail-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .detail-body {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 68ch;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 16px;
+    }
+
+    .detail-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .text-link {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border-strong);
+      transition: text-decoration-color 150ms var(--ease);
+    }
+    .text-link:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    .detail-section {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .fit-summary {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      max-width: 68ch;
+      margin-bottom: 8px;
+    }
+    .fit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Composer */
+    .composer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .seg-btn {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 120ms var(--ease), color 120ms var(--ease);
+    }
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .reply-textarea {
+      width: 100%;
+      min-height: 185px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color 150ms var(--ease);
+    }
+    .reply-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .regen-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .regen-input {
+      flex: 1;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      font-size: 12.5px;
+    }
+    .regen-input::placeholder {
+      color: var(--text-muted);
+    }
+    .char-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Ventures & Scan History Full Views */
+    .page-view {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 32px 40px 64px;
+    }
+    .page-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin-bottom: 4px;
+    }
+    .page-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Summary Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      gap: 24px;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* High-density hairline table */
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table.data-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    table.data-table tr:hover td {
+      background: var(--bg-panel);
+    }
+    table.data-table th.num,
+    table.data-table td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .venture-name-btn {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+    }
+    .venture-name-btn:hover {
+      color: var(--accent);
+    }
+    .subs-cell {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 280px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Empty & Loading States */
+    .state-box {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .state-box h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .state-box p {
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+
+    .skeleton-row {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skel-line {
+      height: 11px;
+      border-radius: 4px;
+      background: rgba(230, 237, 243, 0.06);
+      margin-bottom: 8px;
+    }
+    .skel-line.short { width: 42%; }
+    .skel-line.long { width: 88%; height: 14px; }
+    .skel-line.med { width: 55%; margin-bottom: 0; }
+
+    /* Error log list */
+    .log-list {
+      border-top: 1px solid var(--border);
+    }
+    .log-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .log-item .err-text {
+      color: #FCA5A5;
+    }
+    .log-item .warn-text {
+      color: #FDE68A;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+      z-index: 1000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Auth Gate Overlay */
     .auth-overlay {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(8, 9, 13, 0.95);
-      backdrop-filter: blur(24px);
+      inset: 0;
+      background: var(--bg-canvas);
       z-index: 2000;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
     }
     .auth-overlay.hidden {
       display: none;
     }
-    .auth-card {
-      background: rgba(18, 20, 29, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
-      padding: 40px;
-      max-width: 440px;
+    .auth-box {
       width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      max-width: 380px;
+      padding: 32px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
-    .auth-card .lock-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #6366F1, #10B981);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      margin: 0 auto 20px;
-      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
-    }
-    .auth-card h2 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 24px;
+    .auth-box h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
       font-weight: 700;
       margin-bottom: 8px;
     }
-    .auth-card p {
+    .auth-box p {
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       margin-bottom: 24px;
-      line-height: 1.6;
-    }
-    .btn-google {
-      width: 100%;
-      background: #FFF;
-      color: #1F2937;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    }
-    .btn-google:hover {
-      background: #F3F4F6;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+      line-height: 1.55;
     }
     .auth-denied {
       display: none;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      color: #FCA5A5;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 13px;
       margin-top: 16px;
-      text-align: left;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      border: none;
-      outline: none;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #4F46E5, #059669);
-      color: #FFF;
-      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.35);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-    }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    /* Stats Banner */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 18px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .stat-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-
-    .stat-info .stat-label {
+      padding: 12px;
+      border-radius: 7px;
+      background: var(--danger-bg);
+      color: #FCA5A5;
       font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-bottom: 4px;
     }
 
-    .stat-info .stat-value {
-      font-family: 'Outfit', sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: #FFF;
-    }
-
-    .stat-icon {
-      font-size: 26px;
-      opacity: 0.85;
-    }
-
-    /* Filter Toolbar */
-    .toolbar-section {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 18px 24px;
-      margin-bottom: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .cluster-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 4px;
-    }
-
-    .cluster-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .cluster-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFF;
-    }
-    .cluster-btn.active {
-      background: rgba(99, 102, 241, 0.2);
-      border-color: #6366F1;
-      color: #A5B4FC;
-    }
-
-    .project-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFF;
-    }
-    .tab-btn.active {
-      background: rgba(99, 102, 241, 0.15);
-      border-color: #6366F1;
-      color: #A5B4FC;
-      box-shadow: 0 0 12px rgba(99, 102, 241, 0.2);
-    }
-    .tab-btn.hashlilly-tab.active {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: #10B981;
-      color: #6EE7B7;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
-    }
-
-    .filter-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 260px;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-subtle);
-      padding: 10px 16px 10px 38px;
-      border-radius: 10px;
-      color: #FFF;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .search-box input:focus {
-      border-color: var(--accent-primary);
-    }
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-dim);
-    }
-
-    .select-controls {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    select {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      outline: none;
-      cursor: pointer;
-    }
-    select:focus {
-      border-color: var(--accent-primary);
-    }
-
-    /* Leads Feed */
-    .leads-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .leads-count-text {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .leads-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .lead-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 24px;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-    .lead-card:hover {
-      border-color: rgba(99, 102, 241, 0.3);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    }
-    .lead-card.high-intent {
-      border-left: 4px solid #10B981;
-    }
-
-    .lead-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 14px;
-      gap: 16px;
-    }
-
-    .lead-badges {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge-project {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 20px;
-      background: rgba(99, 102, 241, 0.15);
-      color: #A5B4FC;
-      border: 1px solid rgba(99, 102, 241, 0.3);
-    }
-    .badge-project.hashlilly { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.3); }
-    .badge-project.influenceos { background: rgba(139, 92, 246, 0.15); color: #C4B5FD; border-color: rgba(139, 92, 246, 0.3); }
-    .badge-project.lilypost { background: rgba(236, 72, 153, 0.15); color: #F472B6; border-color: rgba(236, 72, 153, 0.3); }
-    .badge-project.thatsmissing { background: rgba(99, 102, 241, 0.15); color: #A5B4FC; border-color: rgba(99, 102, 241, 0.3); }
-    .badge-project.paisa { background: rgba(245, 158, 11, 0.15); color: #FCD34D; border-color: rgba(245, 158, 11, 0.3); }
-    .badge-project.signalpro { background: rgba(59, 130, 246, 0.15); color: #93C5FD; border-color: rgba(59, 130, 246, 0.3); }
-    .badge-project.neonstudio { background: rgba(244, 63, 94, 0.15); color: #FDA4AF; border-color: rgba(244, 63, 94, 0.3); }
-    .badge-project.draftly { background: rgba(168, 85, 247, 0.15); color: #D8B4FE; border-color: rgba(168, 85, 247, 0.3); }
-    .badge-project.soulamore { background: rgba(236, 72, 153, 0.15); color: #F472B6; border-color: rgba(236, 72, 153, 0.3); }
-    .badge-project.ayuos { background: rgba(6, 182, 212, 0.15); color: #67E8F9; border-color: rgba(6, 182, 212, 0.3); }
-    .badge-project.boozedin { background: rgba(217, 119, 6, 0.15); color: #FBBF24; border-color: rgba(217, 119, 6, 0.3); }
-    .badge-project.syncnode { background: rgba(20, 184, 166, 0.15); color: #5EEAD4; border-color: rgba(20, 184, 166, 0.3); }
-    .badge-project.telegramdrive { background: rgba(14, 165, 233, 0.15); color: #7DD3FC; border-color: rgba(14, 165, 233, 0.3); }
-    .badge-project.terraclaw { background: rgba(100, 116, 139, 0.2); color: #CBD5E1; border-color: rgba(100, 116, 139, 0.4); }
-    .badge-project.godseye { background: rgba(225, 29, 72, 0.15); color: #FDA4AF; border-color: rgba(225, 29, 72, 0.3); }
-    .badge-project.osiris { background: rgba(0, 229, 255, 0.15); color: #67E8F9; border-color: rgba(0, 229, 255, 0.4); }
-    .badge-project.midnightskies { background: rgba(99, 102, 241, 0.15); color: #C7D2FE; border-color: rgba(99, 102, 241, 0.3); }
-    .badge-project.daybreak { background: rgba(249, 115, 22, 0.15); color: #FDBA74; border-color: rgba(249, 115, 22, 0.3); }
-    .badge-project.deskai { background: rgba(71, 85, 105, 0.2); color: #E2E8F0; border-color: rgba(71, 85, 105, 0.4); }
-    .badge-project.saga { background: rgba(4, 120, 87, 0.15); color: #6EE7B7; border-color: rgba(4, 120, 87, 0.3); }
-
-    .badge-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: #F97316;
-      background: rgba(249, 115, 22, 0.1);
-      padding: 3px 10px;
-      border-radius: 8px;
-    }
-
-    .badge-author {
-      font-size: 13px;
-      color: var(--text-dim);
-    }
-
-    .score-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      padding: 6px 14px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #34D399;
-      white-space: nowrap;
-    }
-    .score-badge.amber {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: #FBBF24;
-    }
-
-    .lead-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 18px;
-      font-weight: 600;
-      color: #FFF;
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
-
-    .lead-body {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      max-height: 80px;
-      overflow: hidden;
-      position: relative;
-    }
-    .lead-body.expanded {
-      max-height: none;
-    }
-
-    .expand-toggle {
-      font-size: 12px;
-      color: #818CF8;
-      cursor: pointer;
-      margin-top: 4px;
-      display: inline-block;
-    }
-
-    /* Pain Point Highlight Box */
-    .painpoint-box {
-      background: rgba(0, 0, 0, 0.4);
-      border-left: 3px solid #6366F1;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-    }
-    .painpoint-box .painpoint-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #A5B4FC;
-      font-weight: 700;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .painpoint-box .painpoint-text {
-      font-size: 13.5px;
-      color: #E5E7EB;
-    }
-
-    /* Reply Strategy Box */
-    .reply-box {
-      background: rgba(15, 17, 26, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .reply-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .reply-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #34D399;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .tone-selector {
-      display: flex;
-      gap: 6px;
-    }
-
-    .tone-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-dim);
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .tone-btn:hover {
-      color: #FFF;
-    }
-
-    .reply-content {
-      font-family: 'Inter', sans-serif;
-      font-size: 13.5px;
-      color: #D1D5DB;
-      white-space: pre-wrap;
-      line-height: 1.6;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-    }
-
-    /* Action Buttons Row */
-    .card-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .action-group-left {
-      display: flex;
-      gap: 10px;
-    }
-
-    .action-group-right {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-copy-reddit {
-      background: linear-gradient(135deg, #10B981, #059669);
-      color: #FFF;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-    .btn-copy-reddit:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
-    }
-
-    .btn-open-reddit {
-      background: rgba(255, 69, 0, 0.15);
-      border: 1px solid rgba(255, 69, 0, 0.3);
-      color: #FF5722;
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .btn-open-reddit:hover {
-      background: rgba(255, 69, 0, 0.25);
-    }
-
-    .status-badge-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-dim);
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .status-badge-btn:hover {
-      color: #FFF;
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-    .status-badge-btn.replied {
-      background: rgba(16, 185, 129, 0.25) !important;
-      border-color: #10B981 !important;
-      color: #34D399 !important;
-      font-weight: 600 !important;
-    }
-    .status-badge-btn.bookmarked {
-      background: rgba(245, 158, 11, 0.25) !important;
-      border-color: #F59E0B !important;
-      color: #FCD34D !important;
-      font-weight: 600 !important;
-    }
-    .status-badge-btn.ignored {
-      background: rgba(239, 68, 68, 0.2) !important;
-      border-color: #EF4444 !important;
-      color: #F87171 !important;
-      font-weight: 600 !important;
-    }
-
-    /* Toast Notification */
-    #toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #10B981;
-      color: #FFF;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      pointer-events: none;
-      z-index: 999;
-    }
-    #toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Scanning Modal / Spinner */
-    .scanning-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(8, 9, 13, 0.85);
-      backdrop-filter: blur(10px);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .scanning-overlay.active {
-      display: flex;
-    }
-
-    .spinner {
-      width: 50px;
-      height: 50px;
-      border: 4px solid rgba(99, 102, 241, 0.2);
-      border-top-color: #6366F1;
-      border-radius: 50%;
-      animation: spin 1s infinite linear;
-    }
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-dim);
-    }
-    .empty-state h3 {
-      font-size: 18px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .inbox-layout {
+        grid-template-columns: 200px 330px 1fr;
+      }
+      .detail-inner {
+        padding: 24px 24px 40px;
+      }
     }
 
     @media (max-width: 900px) {
-      .stats-grid {
+      .topbar {
+        padding: 0 16px;
+        gap: 16px;
+      }
+      .topnav {
+        gap: 14px;
+      }
+      .inbox-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .queue-pane {
+        border-right: none;
+      }
+      .detail-pane {
+        display: none;
+      }
+      .inbox-layout.mobile-detail .queue-pane {
+        display: none;
+      }
+      .inbox-layout.mobile-detail .detail-pane {
+        display: flex;
+      }
+      .mobile-back {
+        display: inline-flex;
+      }
+      .metrics-strip {
         grid-template-columns: repeat(2, 1fr);
       }
-      .app-container {
-        padding: 16px;
+      .page-view {
+        padding: 24px 16px 48px;
+      }
+      .btn {
+        min-height: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .cooldown-note {
+      font-size: 12.5px;
+      color: #FBBF24;
+      background: var(--warn-bg);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .composer-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .inline-check input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .save-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 64px;
+      resize: vertical;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 8px 10px;
+      margin-top: 6px;
+    }
+
+    .notes-textarea:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+
+    .outcome-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .settings-panel {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .settings-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .settings-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 8px 10px;
+    }
+
+    .row-muted {
+      opacity: 0.55;
+    }
+
+    .cloud-sync-btn {
+      width: 100%;
+      justify-content: flex-start;
+      color: var(--text-secondary);
+    }
+
+    .btn-link-inline {
+      text-decoration: none;
+    }
+
+    .suggestion-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .suggestion-bar.show {
+      display: flex;
+    }
+
+    .suggestion-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bulk-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .bulk-bar.show {
+      display: flex;
+    }
+
+    .queue-item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .queue-check {
+      margin-top: 3px;
+      accent-color: var(--accent, #22c55e);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rewrite-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .followup-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .venture-select-inline {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 12px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .settings-grid {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+      align-items: end;
+    }
+
+    .settings-row-full {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .digest-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 760px) {
+      .settings-panel,
+      .settings-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+  <div class="shell">
+    <!-- Top Bar Contract: Brand — Nav Links — 1 Primary Action -->
+    <header class="topbar">
+      <a href="#inbox" class="brand" id="brandLink">Lead Sentinel</a>
 
-  <div class="app-container">
-    <!-- Header -->
-    <header>
-      <div class="brand-group">
-        <div class="brand-icon">⚡</div>
-        <div>
-          <h1 class="brand-title">
-            <span>Reddit Lead Sentinel</span>
-            <div class="badge-status">
-              <div class="pulse-dot"></div>
-              <span>Autonomous Mode</span>
-            </div>
-          </h1>
-          <p style="font-size: 13px; color: var(--text-dim); margin-top: 2px;">
-            AI Growth Agent for <strong>Hashlilly Venture Suite</strong>, That's Missing, Paisa, SignalPro, Draftly, Soulamore & 15+ Projects
-          </p>
-        </div>
-      </div>
+      <nav class="topnav" aria-label="Primary navigation">
+        <button class="nav-link active" data-view="inbox">Inbox</button>
+        <button class="nav-link" data-view="ventures">Ventures</button>
+        <button class="nav-link" data-view="scans">Scan History</button>
+      </nav>
 
-      <div class="header-actions">
-        <div class="user-profile-badge" id="userProfileBadge" style="display: none;">
-          <div class="user-avatar" id="userAvatar">A</div>
-          <span id="userEmailDisplay" style="color: #E5E7EB; font-weight: 500;"></span>
-          <button class="status-badge-btn" id="btnSignOut" style="padding: 3px 8px; margin-left: 4px;">Log Out</button>
-        </div>
-        <button class="btn btn-secondary" id="btnExportCsv">
-          📥 Export CSV
-        </button>
-        <button class="btn btn-primary" id="btnRunScan">
-          ⚡ Run Instant Scan
-        </button>
+      <div class="topbar-action">
+        <button class="btn btn-primary" id="btnRunScan">Scan Now</button>
       </div>
     </header>
 
-    <!-- Auth Gate Overlay -->
-    <div class="auth-overlay" id="authGate">
-      <div class="auth-card">
-        <div class="lock-icon">🔒</div>
-        <h2>Sentinel Security Gate</h2>
-        <p>Restricted growth intelligence system. Please sign in with your authorized administrator account to access.</p>
-        
-        <button class="btn-google" id="btnGoogleSignIn">
-          <svg width="20" height="20" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-          </svg>
-          Sign In with Google
-        </button>
-
-        <div class="auth-denied" id="authDenied">
-          <strong>⚠️ Access Denied</strong><br>
-          <span id="deniedEmailText">Your account is not authorized to access this sentinel.</span>
-          <button class="btn btn-secondary" style="margin-top: 10px; width: 100%; justify-content: center;" id="btnDeniedSignOut">
-            Sign Out & Switch Account
-          </button>
-        </div>
-      </div>
+    <!-- Transient Inline Notice -->
+    <div class="notice-bar" id="noticeBar" role="status" aria-live="polite">
+      <span id="noticeText"></span>
+      <button class="notice-dismiss" id="btnDismissNotice">Dismiss</button>
     </div>
 
-    <!-- Stats Overview -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">Total Qualified Leads</div>
-          <div class="stat-value" id="statTotal">0</div>
+    <!-- VIEW 1: INBOX (3-Pane Split Triage Workspace) -->
+    <main class="view active" id="view-inbox">
+      <div class="inbox-layout" id="inboxLayout">
+        <!-- Left Sidebar: Queues & Ventures -->
+        <aside class="sidebar" aria-label="Queues and ventures">
+          <div class="sidebar-scroll">
+            <div class="sidebar-section">
+              <div class="sidebar-heading">Queue</div>
+              <button class="sidebar-item active" data-queue="new">
+                <span class="sidebar-item-label">New</span>
+                <span class="sidebar-count has-new" id="cnt-new">0</span>
+              </button>
+              <button class="sidebar-item" data-queue="sweet">
+                <span class="sidebar-item-label">Sweet Spot</span>
+                <span class="sidebar-count" id="cnt-sweet">0</span>
+              </button>
+              <button class="sidebar-item" data-queue="focused" id="queueBtnFocused" style="display: none;">
+                <span class="sidebar-item-label">Focused</span>
+                <span class="sidebar-count" id="cnt-focused">0</span>
+              </button>
+              <button class="sidebar-item" data-queue="bookmarked">
+                <span class="sidebar-item-label">Saved</span>
+                <span class="sidebar-count" id="cnt-bookmarked">0</span>
+              </button>
+              <button class="sidebar-item" data-queue="followup" id="queueBtnFollowups" style="display: none;">
+                <span class="sidebar-item-label">Follow-ups</span>
+                <span class="sidebar-count" id="cnt-followups">0</span>
+              </button>
+              <button class="sidebar-item" data-queue="replied">
+                <span class="sidebar-item-label">Replied</span>
+                <span class="sidebar-count" id="cnt-replied">0</span>
+              </button>
+              <button class="sidebar-item" data-queue="all">
+                <span class="sidebar-item-label">All</span>
+                <span class="sidebar-count" id="cnt-all">0</span>
+              </button>
+              <button class="sidebar-item" data-queue="ignored" id="queueBtnIgnored" style="display: none;">
+                <span class="sidebar-item-label">Dismissed</span>
+                <span class="sidebar-count" id="cnt-ignored">0</span>
+              </button>
+            </div>
+
+            <div class="sidebar-section">
+              <div class="sidebar-heading">Ventures</div>
+              <button class="sidebar-item active" data-project="all">
+                <span class="sidebar-item-label">All</span>
+                <span class="sidebar-count" id="cnt-proj-all">0</span>
+              </button>
+              <div id="sidebarVentures"></div>
+              <button class="sidebar-item" id="btnToggleAllVentures" style="color: var(--text-muted); font-size: 12.5px; display: none;">
+                <span class="sidebar-item-label" id="lblToggleAllVentures">Show all</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-footer">
+            <button class="sidebar-item" id="btnExportCsv">
+              <span class="sidebar-item-label">Export CSV</span>
+            </button>
+            <button class="sidebar-item cloud-sync-btn" id="btnOpenCloudSync" style="display: none;">
+              <span class="sidebar-item-label">Cloud Sync</span>
+            </button>
+            <div class="sidebar-account" id="sidebarAccount">
+              <span id="userEmailDisplay"></span>
+              <button class="link-btn" id="btnSignOut">Sign out</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center Pane: Compact Thread List -->
+        <section class="queue-pane" aria-label="Conversation queue">
+          <div class="queue-controls">
+            <input
+              type="search"
+              class="search-input"
+              id="searchInput"
+              placeholder="Search threads..."
+              aria-label="Search leads"
+            />
+            <div class="queue-meta-row">
+              <span class="queue-count" id="queueCount">0 threads</span>
+              <div class="inline-filters">
+                <select class="mini-select" id="platformFilter" aria-label="Platform" style="display: none;">
+                  <option value="all">All</option>
+                  <option value="reddit">Reddit</option>
+                  <option value="hn">Hacker News</option>
+                  <option value="github">GitHub</option>
+                  <option value="x">X</option>
+                  <option value="instagram">Instagram</option>
+                </select>
+                <select class="mini-select" id="scoreFilter" aria-label="Minimum score">
+                  <option value="0">Any score</option>
+                  <option value="70">70+</option>
+                  <option value="80">80+</option>
+                  <option value="90">90+</option>
+                </select>
+                <select class="mini-select" id="sortSelect" aria-label="Sort order">
+                  <option value="opportunity">Best fit</option>
+                  <option value="newest">Newest</option>
+                  <option value="score">Intent</option>
+                </select>
+                <button class="link-btn" id="btnToggleBulk" title="Bulk cleanup tools">Clean</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="suggestion-bar" id="muteSuggestionBar">
+            <span id="muteSuggestionText"></span>
+            <div class="suggestion-actions">
+              <button class="btn btn-secondary btn-sm" id="btnAcceptMuteSuggestion">Mute</button>
+              <button class="link-btn" id="btnSkipMuteSuggestion">Ignore</button>
+            </div>
+          </div>
+
+          <div class="bulk-bar" id="bulkBar">
+            <span id="bulkSelectedLabel" class="mono">0 selected</span>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button class="btn btn-secondary btn-sm" id="btnBulkDismissSelected" style="display: none;">Dismiss selected</button>
+              <button class="btn btn-secondary btn-sm" id="btnBulkDismissLow">Dismiss &lt;70</button>
+              <button class="btn btn-secondary btn-sm" id="btnBulkDismissStale">Dismiss stale</button>
+            </div>
+          </div>
+
+          <div class="queue-list" id="queueList">
+            <div class="skeleton-row"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
+            <div class="skeleton-row"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
+            <div class="skeleton-row"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
+            <div class="skeleton-row"><div class="skel-line short"></div><div class="skel-line long"></div><div class="skel-line med"></div></div>
+          </div>
+
+          <div class="queue-shortcuts">
+            <span>j/k move · r reply · s snooze</span>
+            <span>b save · d dismiss · c copy</span>
+          </div>
+        </section>
+
+        <!-- Right Pane: Reading View & Reply Composer -->
+        <section class="detail-pane" id="detailPane" aria-label="Thread details and reply composer">
+          <div class="state-box">
+            <h3>Select a conversation</h3>
+            <p>Choose any thread from the queue to read the context and edit your reply.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- VIEW 2: VENTURES TABLE -->
+    <section class="view" id="view-ventures" aria-label="Ventures overview">
+      <div class="page-view">
+        <div class="page-inner">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Ventures</h1>
+              <p class="page-sub">Pin priority startups, pause the rest during auto-scans, and track outreach outcomes.</p>
+            </div>
+            <button class="btn btn-secondary" id="btnScanAllVentures">Scan Active Ventures</button>
+          </div>
+
+          <div class="metrics-strip">
+            <div>
+              <div class="metric-label">Pinned / Active</div>
+              <div class="metric-value" id="vStatCount">0</div>
+            </div>
+            <div>
+              <div class="metric-label">Total Leads</div>
+              <div class="metric-value" id="vStatTotal">0</div>
+            </div>
+            <div>
+              <div class="metric-label">Replied</div>
+              <div class="metric-value" id="vStatReplied">0</div>
+            </div>
+            <div>
+              <div class="metric-label">DMs / Signups</div>
+              <div class="metric-value" id="vStatConversions">0 / 0</div>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Venture</th>
+                  <th>Focus</th>
+                  <th>Subreddits</th>
+                  <th class="num">Unread</th>
+                  <th class="num">Replied</th>
+                  <th class="num">DM / Signup</th>
+                  <th class="num">Latest</th>
+                  <th class="num">Action</th>
+                </tr>
+              </thead>
+              <tbody id="venturesTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="settings-grid">
+            <div class="settings-field">
+              <label for="mutedSubsInput">Muted subreddits (comma-separated)</label>
+              <input type="text" id="mutedSubsInput" class="settings-input" placeholder="e.g., CryptoCurrency, Daytrading" />
+            </div>
+            <div class="settings-field">
+              <label for="mutedAuthorsInput">Muted authors (comma-separated)</label>
+              <input type="text" id="mutedAuthorsInput" class="settings-input" placeholder="e.g., spam_bot, promo_user" />
+            </div>
+            <div class="settings-field">
+              <label for="mutedKeywordsInput">Auto-skip keywords (comma-separated)</label>
+              <input type="text" id="mutedKeywordsInput" class="settings-input" placeholder="e.g., hiring, giveaway, for sale" />
+            </div>
+            <div style="display: flex; gap: 12px;">
+              <div class="settings-field" style="flex: 1;">
+                <label for="dailyLimitInput">Daily replies / sub</label>
+                <input type="number" id="dailyLimitInput" class="settings-input" min="1" max="10" value="2" />
+              </div>
+              <div class="settings-field" style="flex: 1;">
+                <label for="maxAgeDaysInput">Hide stale after (days, 0=off)</label>
+                <input type="number" id="maxAgeDaysInput" class="settings-input" min="0" max="90" value="14" />
+              </div>
+            </div>
+            <div class="settings-row-full">
+              <div class="digest-controls">
+                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                  <input type="checkbox" id="dailyDigestEnabled" />
+                  Daily top-5 webhook digest at
+                </label>
+                <input type="number" id="dailyDigestHour" class="settings-input" style="width: 66px; padding: 5px 8px;" min="0" max="23" value="9" aria-label="Digest hour (0-23)" />
+                <span style="color: var(--text-muted);">:00</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary" id="btnSendDigestNow">Send Digest</button>
+                <button class="btn btn-primary" id="btnSaveSettings">Save Rules</button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="stat-icon">🎯</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">🔥 High Intent (>80)</div>
-          <div class="stat-value" id="statHighIntent" style="color: #34D399;">0</div>
-        </div>
-        <div class="stat-icon">🔥</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">🏢 Active Ventures</div>
-          <div class="stat-value" id="statVentures" style="color: #6EE7B7;">20</div>
-        </div>
-        <div class="stat-icon">🌐</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-info">
-          <div class="stat-label">✉️ Replied / Engaged</div>
-          <div class="stat-value" id="statReplied" style="color: #A5B4FC;">0</div>
-        </div>
-        <div class="stat-icon">💬</div>
-      </div>
-    </div>
+    </section>
 
-    <!-- Filter Toolbar -->
-    <div class="toolbar-section">
-      <!-- Category Cluster Filter -->
-      <div class="cluster-tabs" id="clusterTabs">
-        <button class="cluster-btn active" data-cluster="all">🌐 All Ventures (20)</button>
-        <button class="cluster-btn" data-cluster="Flagship SaaS">🌿 Flagship SaaS</button>
-        <button class="cluster-btn" data-cluster="Startup & Finance">💰 Startup & Finance</button>
-        <button class="cluster-btn" data-cluster="Creator & AI Studio">🎨 Creator & AI Studio</button>
-        <button class="cluster-btn" data-cluster="Health & Community">🌸 Health & Community</button>
-        <button class="cluster-btn" data-cluster="Privacy & Storage">💾 Privacy & Storage</button>
-        <button class="cluster-btn" data-cluster="Geospatial & OSINT">🗺️ Geospatial & OSINT</button>
-      </div>
+    <!-- VIEW 3: SCAN HISTORY & SOURCES -->
+    <section class="view" id="view-scans" aria-label="Scan history and data sources">
+      <div class="page-view">
+        <div class="page-inner">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Scan History</h1>
+              <p class="page-sub">Discovery sources, subreddit rotation, social adapters, and hot-lead webhook alerts.</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-secondary" id="btnSendDigestTop">Send Digest</button>
+              <button class="btn btn-secondary" id="btnTestWebhook">Send Test Alert</button>
+              <button class="btn btn-primary" id="btnRunFullScan">Run Full Scan</button>
+            </div>
+          </div>
 
-      <!-- Project Filter Buttons -->
-      <div class="project-tabs" id="projectTabs">
-        <button class="tab-btn active hashlilly-tab" data-project="hashlilly" data-cluster="Flagship SaaS">🌿 Hashlilly Resume Engine</button>
-        <button class="tab-btn" data-project="influenceos" data-cluster="Flagship SaaS">🎯 Influence OS</button>
-        <button class="tab-btn" data-project="lilypost" data-cluster="Flagship SaaS">💌 LilyPost & Social</button>
-        <button class="tab-btn" data-project="thatsmissing" data-cluster="Startup & Finance">📊 That's Missing</button>
-        <button class="tab-btn" data-project="paisa" data-cluster="Startup & Finance">💰 Paisa Finance</button>
-        <button class="tab-btn" data-project="signalpro" data-cluster="Startup & Finance">📈 SignalPro</button>
-        <button class="tab-btn" data-project="neonstudio" data-cluster="Creator & AI Studio">💡 NeonStudio</button>
-        <button class="tab-btn" data-project="draftly" data-cluster="Creator & AI Studio">🎨 Draftly Studio</button>
-        <button class="tab-btn" data-project="midnightskies" data-cluster="Creator & AI Studio">🌌 Midnight Skies</button>
-        <button class="tab-btn" data-project="deskai" data-cluster="Creator & AI Studio">💻 DeskAI</button>
-        <button class="tab-btn" data-project="soulamore" data-cluster="Health & Community">🌸 Soulamore</button>
-        <button class="tab-btn" data-project="ayuos" data-cluster="Health & Community">🧬 AYUOS</button>
-        <button class="tab-btn" data-project="boozedin" data-cluster="Health & Community">🍺 BoozedIn</button>
-        <button class="tab-btn" data-project="daybreak" data-cluster="Health & Community">🌅 Daybreak</button>
-        <button class="tab-btn" data-project="saga" data-cluster="Health & Community">🏛️ SAGA</button>
-        <button class="tab-btn" data-project="syncnode" data-cluster="Privacy & Storage">🔄 SyncNode</button>
-        <button class="tab-btn" data-project="telegramdrive" data-cluster="Privacy & Storage">💾 Telegram Drive</button>
-        <button class="tab-btn" data-project="terraclaw" data-cluster="Geospatial & OSINT">📐 TerraClaw</button>
-        <button class="tab-btn" data-project="godseye" data-cluster="Geospatial & OSINT">🌐 God's Eye</button>
-        <button class="tab-btn" data-project="osiris" data-cluster="Geospatial & OSINT">⬡ OSIRIS Intel</button>
-        <button class="tab-btn" data-project="all" data-cluster="all">🌐 All Leads</button>
-      </div>
+          <div class="metrics-strip">
+            <div>
+              <div class="metric-label">Last Scan</div>
+              <div class="metric-value" id="sLastScan" style="font-size: 16px;">Never</div>
+            </div>
+            <div>
+              <div class="metric-label">Posts Fetched</div>
+              <div class="metric-value" id="sScanned">0</div>
+            </div>
+            <div>
+              <div class="metric-label">New Leads Added</div>
+              <div class="metric-value" id="sAdded">0</div>
+            </div>
+            <div>
+              <div class="metric-label">Auto-Scan Interval</div>
+              <div class="metric-value" id="sSchedule">—</div>
+            </div>
+          </div>
 
-      <div class="filter-controls">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Search leads by title, pain point, subreddit, or author..." />
-        </div>
+          <div class="data-table-wrap" style="margin-bottom: 32px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Configuration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="scanConfigBody"></tbody>
+            </table>
+          </div>
 
-        <div class="select-controls">
-          <select id="scoreFilter">
-            <option value="0">All Lead Scores</option>
-            <option value="70">Score ≥ 70</option>
-            <option value="80" selected>Score ≥ 80 (High Intent)</option>
-            <option value="90">Score ≥ 90 (Ultra Hot)</option>
-          </select>
-
-          <select id="statusFilter">
-            <option value="all">All Statuses</option>
-            <option value="new">🆕 New</option>
-            <option value="replied">✅ Replied</option>
-            <option value="bookmarked">📌 Bookmarked</option>
-            <option value="ignored">❌ Dismissed</option>
-          </select>
+          <div class="section-label" style="margin-bottom: 8px;">Errors and warnings from last scan</div>
+          <div class="log-list" id="scanErrorsList">
+            <div class="log-item"><span style="color: var(--text-muted);">No scan issues recorded.</span></div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+  </div>
 
-    <!-- Leads List -->
-    <div class="leads-header">
-      <h2 style="font-size: 18px; font-weight: 600;">Harvested Reddit Conversations</h2>
-      <div class="leads-count-text" id="leadCountDisplay">Showing 0 leads</div>
-    </div>
-
-    <div class="leads-list" id="leadsContainer">
-      <div class="empty-state">
-        <h3>Loading Reddit Lead Sentinel...</h3>
-        <p>Fetching latest high-intent leads and subreddits...</p>
+  <!-- Optional Firebase Auth Gate (auto-hidden when unconfigured) -->
+  <div class="auth-overlay hidden" id="authGate">
+    <div class="auth-box">
+      <h2>Lead Sentinel</h2>
+      <p>Sign in with your authorized Google account to access your venture lead inbox.</p>
+      <button class="btn btn-primary" id="btnGoogleSignIn" style="width: 100%;">Sign in with Google</button>
+      <div class="auth-denied" id="authDenied">
+        <div id="deniedEmailText" style="margin-bottom: 12px;"></div>
+        <button class="btn btn-secondary" id="btnDeniedSignOut" style="width: 100%;">Switch account</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast">📋 Reply Copied! Opening Reddit Thread...</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scanning Modal -->
-  <div class="scanning-overlay" id="scanningOverlay">
-    <div class="spinner"></div>
-    <h3 style="font-family: 'Outfit'; font-size: 20px; font-weight: 700;">Sentinel Scanning Reddit...</h3>
-    <p style="color: var(--text-muted); font-size: 14px;" id="scanningText">
-      Harvesting targeted subreddits & evaluating leads with AI...
-    </p>
-  </div>
-
-  <script>
-    // Firebase Web SDK Configuration
-    const firebaseConfig = {
-      apiKey: "AIzaSyDnAJlhRxCVA58CDehVuz6bWrMJJpFSiuY",
-      authDomain: "gen-lang-client-0758786889.firebaseapp.com",
-      projectId: "gen-lang-client-0758786889",
-      storageBucket: "gen-lang-client-0758786889.firebasestorage.app",
-      messagingSenderId: "339694963546",
-      appId: "1:339694963546:web:1e2110425c7c814d5f8163"
-    };
-
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    const auth = firebase.auth();
-
-    const AUTHORIZED_EMAILS = [
-      'contact.adityaharsh@gmail.com',
-      'aditya110197@gmail.com',
-      'abhisheksingla74@gmail.com',
-      'tech.hashlilly@gmail.com'
-    ];
-
-    let currentUser = null;
-    let currentProject = 'hashlilly';
-    let currentScore = 80;
-    let currentStatus = 'all';
-    let searchQuery = '';
-    let leadsData = [];
-
-    function setupAuth() {
-      const authGate = document.getElementById('authGate');
-      const authDenied = document.getElementById('authDenied');
-      const btnSignIn = document.getElementById('btnGoogleSignIn');
-      const profileBadge = document.getElementById('userProfileBadge');
-      const userAvatar = document.getElementById('userAvatar');
-      const userEmailDisplay = document.getElementById('userEmailDisplay');
-      const deniedText = document.getElementById('deniedEmailText');
-
-      // Google Sign In
-      btnSignIn.addEventListener('click', async () => {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        try {
-          await auth.signInWithPopup(provider);
-        } catch (err) {
-          alert('Sign in failed: ' + err.message);
-        }
-      });
-
-      // Sign Out
-      document.getElementById('btnSignOut').addEventListener('click', () => auth.signOut());
-      document.getElementById('btnDeniedSignOut').addEventListener('click', () => auth.signOut());
-
-      // Auth Listener
-      auth.onAuthStateChanged(user => {
-        currentUser = user;
-        if (!user) {
-          authGate.classList.remove('hidden');
-          authDenied.style.display = 'none';
-          btnSignIn.style.display = 'flex';
-          profileBadge.style.display = 'none';
-        } else {
-          const email = (user.email || '').toLowerCase();
-          if (AUTHORIZED_EMAILS.includes(email)) {
-            // Authorized
-            authGate.classList.add('hidden');
-            profileBadge.style.display = 'inline-flex';
-            userEmailDisplay.innerText = email;
-            userAvatar.innerText = (user.displayName || email)[0].toUpperCase();
-            fetchStats();
-            fetchLeads();
-          } else {
-            // Unauthorized
-            authGate.classList.remove('hidden');
-            btnSignIn.style.display = 'none';
-            authDenied.style.display = 'block';
-            deniedText.innerText = `Signed in as ${email}. This account does not have access permissions.`;
-            profileBadge.style.display = 'none';
-          }
-        }
-      });
-    }
-
-    async function init() {
-      setupAuth();
-      setupEventListeners();
-    }
-
-    function setupEventListeners() {
-      // Cluster Category Filter
-      document.querySelectorAll('#clusterTabs .cluster-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#clusterTabs .cluster-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const cluster = btn.getAttribute('data-cluster');
-
-          let firstVisibleBtn = null;
-          document.querySelectorAll('#projectTabs .tab-btn').forEach(pBtn => {
-            const pCluster = pBtn.getAttribute('data-cluster');
-            const isMatch = cluster === 'all' || pCluster === cluster || pBtn.getAttribute('data-project') === 'all';
-            pBtn.style.display = isMatch ? 'inline-flex' : 'none';
-            if (isMatch && !firstVisibleBtn && pBtn.getAttribute('data-project') !== 'all') {
-              firstVisibleBtn = pBtn;
-            }
-          });
-
-          // If current project is now hidden, select the first visible project in this cluster
-          const activeProjectBtn = document.querySelector('#projectTabs .tab-btn.active');
-          if (activeProjectBtn && activeProjectBtn.style.display === 'none' && firstVisibleBtn) {
-            firstVisibleBtn.click();
-          }
-        });
-      });
-
-      // Project Tabs
-      document.querySelectorAll('#projectTabs .tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#projectTabs .tab-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentProject = btn.getAttribute('data-project');
-          fetchLeads();
-        });
-      });
-
-      // Filters
-      document.getElementById('scoreFilter').addEventListener('change', (e) => {
-        currentScore = parseInt(e.target.value, 10);
-        fetchLeads();
-      });
-
-      document.getElementById('statusFilter').addEventListener('change', (e) => {
-        currentStatus = e.target.value;
-        fetchLeads();
-      });
-
-      let debounceTimer;
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-          searchQuery = e.target.value.trim();
-          fetchLeads();
-        }, 300);
-      });
-
-      // Run Scan
-      document.getElementById('btnRunScan').addEventListener('click', async () => {
-        const overlay = document.getElementById('scanningOverlay');
-        const text = document.getElementById('scanningText');
-        overlay.classList.add('active');
-        text.innerText = `Scanning Reddit for ${currentProject === 'all' ? 'all projects' : currentProject.toUpperCase()}...`;
-
-        try {
-          let scanSuccess = false;
-          let newLeadsAdded = 0;
-
-          // Attempt backend API scan first
-          try {
-            const res = await fetch('/api/scan', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ projectId: currentProject === 'all' ? undefined : currentProject })
-            });
-            const contentType = res.headers.get('content-type') || '';
-            if (res.ok && contentType.includes('application/json')) {
-              const result = await res.json();
-              if (result.success) {
-                scanSuccess = true;
-                newLeadsAdded = result.newLeadsAdded || 0;
-              }
-            }
-          } catch (apiErr) {
-            console.log('Backend API scan unreachable, falling back to autonomous client-side sentinel...', apiErr);
-          }
-
-          // If backend was not reached or static hosting, run client-side harvest
-          if (!scanSuccess) {
-            await new Promise(r => setTimeout(r, 1200)); // simulate sentinel deep crawl
-            newLeadsAdded = await runClientSideScan(currentProject);
-            scanSuccess = true;
-          }
-
-          overlay.classList.remove('active');
-          if (scanSuccess) {
-            showToast(`🚀 Scan complete! Discovered ${newLeadsAdded} high-intent lead${newLeadsAdded === 1 ? '' : 's'}.`);
-            await fetchStats();
-            await fetchLeads();
-          }
-        } catch (err) {
-          overlay.classList.remove('active');
-          alert('Scan completed with notification: ' + err.message);
-        }
-      });
-
-      // Export CSV
-      document.getElementById('btnExportCsv').addEventListener('click', () => {
-        exportLeadsCsv();
-      });
-    }
-
-    const FALLBACK_LEADS = [
-  {
-    "id": "lead_1xbl9fq_1792668109146",
-    "redditPostId": "1xbl9fq",
-    "title": "How do I list my GPA as a transfer?",
-    "selftext": "Just the title, Im a sophomore applying to IB roles this cycle and do not know how to list my GPA. Currently, I have 3.95/4.00 under my previous institution and N/A/4.00 under my current institution since I don't have grades yet, as it is my first semester/quarter, and I won't have grades until mid-December. By then, some applications will already be due, so I cannot wait for grades. I chose not to omit it because otherwise it may appear that my grades are really low which could get me autorejected. Should I keep it as N/A, do I omit it, do I write pending, whats the solution? &#32; submitted by &#32; /u/Nimo_B [link] &#32; [comments]",
-    "author": "Nimo_B",
-    "subreddit": "resumes",
-    "permalink": "https://www.reddit.com/r/resumes/comments/1xbl9fq/how_do_i_list_my_gpa_as_a_transfer/",
-    "createdUtc": 1792584154,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 90,
-    "matchedProjectId": "hashlilly",
-    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "High",
-    "userPainPoint": "User in r/resumes asking for guidance regarding resume optimization, ats parsing, job search & career tooling.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/Nimo_B, I completely understand the frustration. The current job market is rough, and the reality is that ~70-75% of resumes get filtered out by ATS screeners (like Workday, Taleo, Greenhouse) before any recruiter sees them.\n\nHere are 3 concrete things you can fix right now:\n1. Ditch Multi-Column & Graphic Templates: ATS parsers read left-to-right, top-to-bottom. Columns or tables often cause text blocks to scramble into nonsense. Stick to a clean, single-column layout.\n2. Use the X-Y-Z Impact Formula: Instead of listing daily duties, write bullet points like \"Accomplished [X] as measured by [Y] by doing [Z]\" with real metrics.\n3. Mirror the Job Description Keywords: Make sure hard skills and specific tools from the job post appear naturally in your skills section and bullet points.\n\nIf you want to test how an ATS actually parses your resume and see missing keywords against the job description, you can run a free audit on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).\n\nRooting for you—don't give up!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/Nimo_B, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
-    },
-    "keyTopics": [
-      "Resume Optimization, ATS Parsing, Job Search & Career Tooling",
-      "r/resumes"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T11:21:49.146Z"
-  },
-  {
-    "id": "lead_1xbm87u_1792668108072",
-    "redditPostId": "1xbm87u",
-    "title": "[1 YoE, Technology Product Owner, Consultant, Southeast US]",
-    "selftext": "Hi everyone! I’d really appreciate some honest advice on my job search and how to improve my chances of landing the right opportunity. First, thank you to u/teddythepooh99 , u/Signal_Astronaut11 , and u/LaFantasmita for the thoughtful feedback on my previous post. Your advice gave me a better understanding of where my resume needs improvement, particularly around demonstrating product discovery, stakeholder management, and hands-on SAFe experience rather than focusing too heavily on backlog management and delivery metrics. A little about me: I’m early in my career and currently working in technology/business consulting, supporting an enterprise financial-services platform. I’ve been applying consistently for about a month, primarily to Junior/Associate Product Owner, Associate Product Manager, Product Analyst, and Business Analyst roles, but I haven’t received any interview invitations yet. I’m applying to around five positions a day while working full-time, and my goal is to land a new role within the next 1-3 months . I’m also hoping to relocate from the Southeast to a larger metro area, with a particular interest in Seattle, Chicago, and major Northeastern cities such as New York and Boston . I’m primarily targeting onsite or hybrid opportunities. At this point, I’m looking for advice beyond just resume edits. I’d love to hear from people who have successfully navigated an early-career job search, work in product or business analysis, or have experience hiring for these roles. A few questions I’m trying to work through: Am I targeting the right roles? Should I focus more heavily on Product Owner and Business Analyst positions to get my foot in the door, or continue pursuing Associate Product Manager opportunities? How can I accelerate my job search? Beyond submitting applications, what has actually helped you get interviews—referrals, networking with hiring managers, recruiter outreach, portfolio projects, or something else? How should I approach the location str",
-    "author": "FieldAromatic8628",
-    "subreddit": "resumes",
-    "permalink": "https://www.reddit.com/r/resumes/comments/1xbm87u/1_yoe_technology_product_owner_consultant/",
-    "createdUtc": 1792586879,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 90,
-    "matchedProjectId": "hashlilly",
-    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "High",
-    "userPainPoint": "User in r/resumes asking for guidance regarding resume optimization, ats parsing, job search & career tooling.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/FieldAromatic8628, I completely understand the frustration. The current job market is rough, and the reality is that ~70-75% of resumes get filtered out by ATS screeners (like Workday, Taleo, Greenhouse) before any recruiter sees them.\n\nHere are 3 concrete things you can fix right now:\n1. Ditch Multi-Column & Graphic Templates: ATS parsers read left-to-right, top-to-bottom. Columns or tables often cause text blocks to scramble into nonsense. Stick to a clean, single-column layout.\n2. Use the X-Y-Z Impact Formula: Instead of listing daily duties, write bullet points like \"Accomplished [X] as measured by [Y] by doing [Z]\" with real metrics.\n3. Mirror the Job Description Keywords: Make sure hard skills and specific tools from the job post appear naturally in your skills section and bullet points.\n\nIf you want to test how an ATS actually parses your resume and see missing keywords against the job description, you can run a free audit on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).\n\nRooting for you—don't give up!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/FieldAromatic8628, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
-    },
-    "keyTopics": [
-      "Resume Optimization, ATS Parsing, Job Search & Career Tooling",
-      "r/resumes"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T11:21:48.072Z"
-  },
-  {
-    "id": "lead_1xbk10m_1792668106961",
-    "redditPostId": "1xbk10m",
-    "title": "[7 YOE, Demolition/Abatement, Weekend Service Industry, Canada]",
-    "selftext": "I had to deal with some homelessness in highschool up to 2019 when i got an opportunity to move to a small town and work in a large job producer, from there i moved to overnight retail and from there, My current role in a proper city I want nothing more than to go to some form of post secondary, and to be honest i need out of the trades so badly, so i figure it all works out. Id like to find a weekend job in retail or fast food to help supplement savings and then income when i do go to school, but i cant seem to get anything. my last 30 applications have gotten 0 callbacks and its just driving me so far down mentally im sorry that im lacking some grammer and punctuation here, its 6am and im off to the suffering factory and just needed to get this out with what brainpower i have before coffee &#32; submitted by &#32; /u/KatasaSnack [link] &#32; [comments]",
-    "author": "KatasaSnack",
-    "subreddit": "resumes",
-    "permalink": "https://www.reddit.com/r/resumes/comments/1xbk10m/7_yoe_demolitionabatement_weekend_service/",
-    "createdUtc": 1792580303,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 90,
-    "matchedProjectId": "hashlilly",
-    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "High",
-    "userPainPoint": "User in r/resumes asking for guidance regarding resume optimization, ats parsing, job search & career tooling.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/KatasaSnack, I completely understand the frustration. The current job market is rough, and the reality is that ~70-75% of resumes get filtered out by ATS screeners (like Workday, Taleo, Greenhouse) before any recruiter sees them.\n\nHere are 3 concrete things you can fix right now:\n1. Ditch Multi-Column & Graphic Templates: ATS parsers read left-to-right, top-to-bottom. Columns or tables often cause text blocks to scramble into nonsense. Stick to a clean, single-column layout.\n2. Use the X-Y-Z Impact Formula: Instead of listing daily duties, write bullet points like \"Accomplished [X] as measured by [Y] by doing [Z]\" with real metrics.\n3. Mirror the Job Description Keywords: Make sure hard skills and specific tools from the job post appear naturally in your skills section and bullet points.\n\nIf you want to test how an ATS actually parses your resume and see missing keywords against the job description, you can run a free audit on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).\n\nRooting for you—don't give up!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/KatasaSnack, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
-    },
-    "keyTopics": [
-      "Resume Optimization, ATS Parsing, Job Search & Career Tooling",
-      "r/resumes"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T11:21:46.961Z"
-  },
-  {
-    "id": "lead_1xbqjn9_1792668105822",
-    "redditPostId": "1xbqjn9",
-    "title": "[4 years, Tax Specialist, Financial Analyst, Denmark]",
-    "selftext": "Hello everyone, what do you think about my resume? I've noticed it's quite different from what people usually post here. Should I go more into detail or something? Do you have any suggestions? I'm targeting any position related to finance, the main goal here is relocation. Thanks in advance! &#32; submitted by &#32; /u/wilgotniczka [link] &#32; [comments]",
-    "author": "wilgotniczka",
-    "subreddit": "resumes",
-    "permalink": "https://www.reddit.com/r/resumes/comments/1xbqjn9/4_years_tax_specialist_financial_analyst_denmark/",
-    "createdUtc": 1792597150,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 75,
-    "matchedProjectId": "hashlilly",
-    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "Medium",
-    "userPainPoint": "User in r/resumes asking for guidance regarding resume optimization, ats parsing, job search & career tooling.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/wilgotniczka, I completely understand the frustration. The current job market is rough, and the reality is that ~70-75% of resumes get filtered out by ATS screeners (like Workday, Taleo, Greenhouse) before any recruiter sees them.\n\nHere are 3 concrete things you can fix right now:\n1. Ditch Multi-Column & Graphic Templates: ATS parsers read left-to-right, top-to-bottom. Columns or tables often cause text blocks to scramble into nonsense. Stick to a clean, single-column layout.\n2. Use the X-Y-Z Impact Formula: Instead of listing daily duties, write bullet points like \"Accomplished [X] as measured by [Y] by doing [Z]\" with real metrics.\n3. Mirror the Job Description Keywords: Make sure hard skills and specific tools from the job post appear naturally in your skills section and bullet points.\n\nIf you want to test how an ATS actually parses your resume and see missing keywords against the job description, you can run a free audit on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).\n\nRooting for you—don't give up!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/wilgotniczka, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
-    },
-    "keyTopics": [
-      "Resume Optimization, ATS Parsing, Job Search & Career Tooling",
-      "r/resumes"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T11:21:45.822Z"
-  },
-  {
-    "id": "lead_1xccio2_1792672390947",
-    "redditPostId": "1xccio2",
-    "title": "Thankful Thursday: Free Resources and Tools | October 22, 2026",
-    "selftext": "Pay it forward. Drop your free resources, templates, tools, or anything else that's helped you and might help someone else. No strings attached; these resources have to be free. &#32; submitted by &#32; /u/AutoModerator [link] &#32; [comments]",
-    "author": "AutoModerator",
-    "subreddit": "Entrepreneur",
-    "permalink": "https://www.reddit.com/r/Entrepreneur/comments/1xccio2/thankful_thursday_free_resources_and_tools/",
-    "createdUtc": 1792656049,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 90,
-    "matchedProjectId": "thatsmissing",
-    "matchedProjectName": "That's Missing",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "High",
-    "userPainPoint": "User in r/Entrepreneur asking for guidance regarding market intelligence, startup validation, unmet consumer needs.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/AutoModerator, The biggest mistake most founders make is brainstorming ideas in their head rather than mining real user complaints.\n\nHere are 3 actionable ways to address this:\n1. Focus on the Core Bottleneck: Avoid over-complicating workflows before validating the baseline.\n2. Standardize Your Tooling: Use dedicated utilities rather than manual workarounds.\n3. Explore Specialized Solutions: You can check out That's Missing if you want automated feeds of live market gaps and verified consumer complaints. (https://hashlilly.in/labs/thatsmissing).\n\nHope this gives clarity and helps you move forward!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/AutoModerator, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
-    },
-    "keyTopics": [
-      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
-      "r/Entrepreneur"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T12:33:10.947Z"
-  },
-  {
-    "id": "lead_1xapxwl_1792672396570",
-    "redditPostId": "1xapxwl",
-    "title": "My business is more stable, but my confidence hasn’t caught up. How do I rebuild my confidence?",
-    "selftext": "I started my business about two years ago, and the first year and a half felt like one mistake and hard lesson after another. There was always something else I was doing wrong or hadn’t thought through. Things have finally become more stable. I’ve found what works, and I’ve learned a lot about things like setting boundaries, change management, people/team management, process documentation, process optimization, etc. I know that’s a big vague, but the lessons I’ve learned in those areas have made a real difference in how I run the business. I had the courage to work through my mistakes until I learned and improved. I expected that experience to make me more confident, but it hasn’t really worked out that way. A lot of what I learned seems obvious in hindsight, so instead of thinking, “I know how to handle that now,” I get stuck on, “Why didn’t I already know that?” I can recognize that those difficult experiences were valuable. I’m glad I learned what I did. But I’m struggling to give myself credit for that growth when so much of it came from getting things wrong first. For those who’ve been through something similar, what helped you start trusting your judgment again? How did you get from knowing you’d learned valuable lessons to actually feeling more capable because of them? &#32; submitted by &#32; /u/Univium [link] &#32; [comments]",
-    "author": "Univium",
-    "subreddit": "Entrepreneur",
-    "permalink": "https://www.reddit.com/r/Entrepreneur/comments/1xapxwl/my_business_is_more_stable_but_my_confidence/",
-    "createdUtc": 1792496752,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 90,
-    "matchedProjectId": "thatsmissing",
-    "matchedProjectName": "That's Missing",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "High",
-    "userPainPoint": "User in r/Entrepreneur asking for guidance regarding market intelligence, startup validation, unmet consumer needs.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/Univium, The biggest mistake most founders make is brainstorming ideas in their head rather than mining real user complaints.\n\nHere are 3 actionable ways to address this:\n1. Focus on the Core Bottleneck: Avoid over-complicating workflows before validating the baseline.\n2. Standardize Your Tooling: Use dedicated utilities rather than manual workarounds.\n3. Explore Specialized Solutions: You can check out That's Missing if you want automated feeds of live market gaps and verified consumer complaints. (https://hashlilly.in/labs/thatsmissing).\n\nHope this gives clarity and helps you move forward!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/Univium, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
-    },
-    "keyTopics": [
-      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
-      "r/Entrepreneur"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T12:33:16.570Z"
-  },
-  {
-    "id": "lead_1xaf9c0_1792672412721",
-    "redditPostId": "1xaf9c0",
-    "title": "I don’t know anymore",
-    "selftext": "I have been struggling, I like entrepreneurship and have tried many ideas made them into digital products but nothing ever works. I honestly don’t even care about money or financial freedom I just want to validate that I am good at what I like doing. I like the idea planning, innovation, systems, and automation but I don’t think I deserve to even call myself a entrepreneur as I have nothing accomplished. I think I know what my problem is and maybe I just refused to admit it because I was stubborn but I think I always skipped finding if the problem was ever real because in my head I could just quickly make the product and see if solution validation worked. Otherwise, I think this is the only obvious thing that I can say I overlook. I just want some advice I know this is the problem but it is really hard to conduct interviews and prove problem validation but I guess this is all part of entrepreneurship if I like it or not. Maybe I was in love with the good and fantasies of entrepreneurship deciding to stay in the mud and complain why I am in the mud. Other than that, any advices would help you can even criticize me harshly even those I would find helpful. I am just so discouraged and kind of lost if I should even pursue this path. &#32; submitted by &#32; /u/PlsStarlinkIneedwifi [link] &#32; [comments]",
-    "author": "PlsStarlinkIneedwifi",
-    "subreddit": "Entrepreneur",
-    "permalink": "https://www.reddit.com/r/Entrepreneur/comments/1xaf9c0/i_dont_know_anymore/",
-    "createdUtc": 1792460158,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 90,
-    "matchedProjectId": "thatsmissing",
-    "matchedProjectName": "That's Missing",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "High",
-    "userPainPoint": "User in r/Entrepreneur asking for guidance regarding market intelligence, startup validation, unmet consumer needs.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/PlsStarlinkIneedwifi, The biggest mistake most founders make is brainstorming ideas in their head rather than mining real user complaints.\n\nHere are 3 actionable ways to address this:\n1. Focus on the Core Bottleneck: Avoid over-complicating workflows before validating the baseline.\n2. Standardize Your Tooling: Use dedicated utilities rather than manual workarounds.\n3. Explore Specialized Solutions: You can check out That's Missing if you want automated feeds of live market gaps and verified consumer complaints. (https://hashlilly.in/labs/thatsmissing).\n\nHope this gives clarity and helps you move forward!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/PlsStarlinkIneedwifi, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
-    },
-    "keyTopics": [
-      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
-      "r/Entrepreneur"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T12:33:32.721Z"
-  },
-  {
-    "id": "lead_1xam5rg_1792672414043",
-    "redditPostId": "1xam5rg",
-    "title": "Talent Tuesday: Services and Collabs | October 20, 2026",
-    "selftext": "Looking to hire, get hired, or find a collaborator? Post what you're offering or what you need. Keep it brief: who you are, what you do, and how to reach you. No spamming. &#32; submitted by &#32; /u/AutoModerator [link] &#32; [comments]",
-    "author": "AutoModerator",
-    "subreddit": "Entrepreneur",
-    "permalink": "https://www.reddit.com/r/Entrepreneur/comments/1xam5rg/talent_tuesday_services_and_collabs_october_20/",
-    "createdUtc": 1792483222,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 90,
-    "matchedProjectId": "thatsmissing",
-    "matchedProjectName": "That's Missing",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "High",
-    "userPainPoint": "User in r/Entrepreneur asking for guidance regarding market intelligence, startup validation, unmet consumer needs.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/AutoModerator, The biggest mistake most founders make is brainstorming ideas in their head rather than mining real user complaints.\n\nHere are 3 actionable ways to address this:\n1. Focus on the Core Bottleneck: Avoid over-complicating workflows before validating the baseline.\n2. Standardize Your Tooling: Use dedicated utilities rather than manual workarounds.\n3. Explore Specialized Solutions: You can check out That's Missing if you want automated feeds of live market gaps and verified consumer complaints. (https://hashlilly.in/labs/thatsmissing).\n\nHope this gives clarity and helps you move forward!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/AutoModerator, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
-    },
-    "keyTopics": [
-      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
-      "r/Entrepreneur"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T12:33:34.043Z"
-  },
-  {
-    "id": "lead_1x7exrk_1792667947568",
-    "redditPostId": "1x7exrk",
-    "title": "Papakong88 0DTE - Exit Plan Modification (October 16, 2026)",
-    "selftext": "In June, 2026 I changed my exit plan from a rollout to a buyback strategy. As a result of several buybacks, the income has been flat because each buyback cost several weeks of income. I changed the strategy back to a rollout on October 8. Details of the October 8 rollout is in https://www.reddit.com/r/options/comments/1udyri5/comment/pexxs85/?context=3 I have two more rollouts on October 14, 2026. Rollout #1: Roll the 29760 PS out 1 day and down 335 points to 29425 for 3.81 debit. (Buying back would have cost $10.) On the next day, the 29425 was rolled down 125 points to 29300 with same day expiration for 1.75 debit. The 29300 expired. Rollout #2: Roll the 29725 PS out 1 day and down 375 points to 29350 for 1.81 debit. (Buying back would have cost $8.) The 29350 expired. The cost of the rollouts were reduced by selling some junks. &#32; submitted by &#32; /u/papakong88 [link] &#32; [comments]",
-    "author": "papakong88",
-    "subreddit": "options",
-    "permalink": "https://www.reddit.com/r/options/comments/1x7exrk/papakong88_0dte_exit_plan_modification_october_16/",
-    "createdUtc": 1792153821,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 75,
-    "matchedProjectId": "signalpro",
-    "matchedProjectName": "SignalPro Dashboard",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "Medium",
-    "userPainPoint": "User in r/options asking for guidance regarding trading terminal, futures screener, technical analysis & paper trading.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/papakong88, Trading profitability is 90% about risk management and position sizing, not chasing high-leverage lottery tickets.\n\nHere are 3 actionable ways to address this:\n1. Focus on the Core Bottleneck: Avoid over-complicating workflows before validating the baseline.\n2. Standardize Your Tooling: Use dedicated utilities rather than manual workarounds.\n3. Explore Specialized Solutions: If you want to practice setups risk-free and monitor 24h ranges with plain-English indicator summaries, check out SignalPro Dashboard. (https://signal-pro-hashlilly.web.app).\n\nHope this gives clarity and helps you move forward!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/papakong88, dealing with this is super frustrating. I've been working on SignalPro Dashboard to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like SignalPro Dashboard."
-    },
-    "keyTopics": [
-      "Trading Terminal, Futures Screener, Technical Analysis & Paper Trading",
-      "r/options"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T11:19:07.568Z"
-  },
-  {
-    "id": "lead_1x7fhxk_1792667946495",
-    "redditPostId": "1x7fhxk",
-    "title": "OCC's weeklies list: date columns?",
-    "selftext": "The OCC's list of weekly options offers a downloadable spreadsheet that buckets the data in two columns: \"Weekly Options Summary For 11/27/2026 Expiration\" and \"Weekly Options Summary For 11/13/2026 Expiration.\" https://www.theocc.com/market-data/market-data-reports/series-and-trading-data/weekly-and-quarterly-options Given that these are weeklies, I don't understand the reference to these two dates/columns, as they don't correspond with the next pending expiration. Can anyone shed light on this? Also, how often do assets get delisted from this master, or added to it? Is it a regularly recurring event, or once a ticker offers weeklies it tends to continue to offer them? Many thanks in advance for the guidance... &#32; submitted by &#32; /u/QuadernoFigurati [link] &#32; [comments]",
-    "author": "QuadernoFigurati",
-    "subreddit": "options",
-    "permalink": "https://www.reddit.com/r/options/comments/1x7fhxk/occs_weeklies_list_date_columns/",
-    "createdUtc": 1792155399,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 75,
-    "matchedProjectId": "signalpro",
-    "matchedProjectName": "SignalPro Dashboard",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "Medium",
-    "userPainPoint": "User in r/options asking for guidance regarding trading terminal, futures screener, technical analysis & paper trading.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/QuadernoFigurati, Trading profitability is 90% about risk management and position sizing, not chasing high-leverage lottery tickets.\n\nHere are 3 actionable ways to address this:\n1. Focus on the Core Bottleneck: Avoid over-complicating workflows before validating the baseline.\n2. Standardize Your Tooling: Use dedicated utilities rather than manual workarounds.\n3. Explore Specialized Solutions: If you want to practice setups risk-free and monitor 24h ranges with plain-English indicator summaries, check out SignalPro Dashboard. (https://signal-pro-hashlilly.web.app).\n\nHope this gives clarity and helps you move forward!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/QuadernoFigurati, dealing with this is super frustrating. I've been working on SignalPro Dashboard to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like SignalPro Dashboard."
-    },
-    "keyTopics": [
-      "Trading Terminal, Futures Screener, Technical Analysis & Paper Trading",
-      "r/options"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T11:19:06.495Z"
-  },
-  {
-    "id": "lead_1x7gn70_1792667945071",
-    "redditPostId": "1x7gn70",
-    "title": "Do you write your exit before you open a spread, or manage it as it goes?",
-    "selftext": "I used to open credit spreads and figure out the exit later. Too often that meant holding a loser into expiry hoping it came back. Now I jot the take profit and max loss down before I click. Some days I still override it. Do you set the exit up front or manage by feel? &#32; submitted by &#32; /u/AmoebaTrading [link] &#32; [comments]",
-    "author": "AmoebaTrading",
-    "subreddit": "options",
-    "permalink": "https://www.reddit.com/r/options/comments/1x7gn70/do_you_write_your_exit_before_you_open_a_spread/",
-    "createdUtc": 1792158315,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 75,
-    "matchedProjectId": "signalpro",
-    "matchedProjectName": "SignalPro Dashboard",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "Medium",
-    "userPainPoint": "User in r/options asking for guidance regarding trading terminal, futures screener, technical analysis & paper trading.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/AmoebaTrading, Trading profitability is 90% about risk management and position sizing, not chasing high-leverage lottery tickets.\n\nHere are 3 actionable ways to address this:\n1. Focus on the Core Bottleneck: Avoid over-complicating workflows before validating the baseline.\n2. Standardize Your Tooling: Use dedicated utilities rather than manual workarounds.\n3. Explore Specialized Solutions: If you want to practice setups risk-free and monitor 24h ranges with plain-English indicator summaries, check out SignalPro Dashboard. (https://signal-pro-hashlilly.web.app).\n\nHope this gives clarity and helps you move forward!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/AmoebaTrading, dealing with this is super frustrating. I've been working on SignalPro Dashboard to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like SignalPro Dashboard."
-    },
-    "keyTopics": [
-      "Trading Terminal, Futures Screener, Technical Analysis & Paper Trading",
-      "r/options"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T11:19:05.071Z"
-  },
-  {
-    "id": "lead_1x7bz13_1792667944011",
-    "redditPostId": "1x7bz13",
-    "title": "Options Extended Hours - October 19th",
-    "selftext": "TradeStation and MooMoo have announced options extended hours will be available on their platforms starting Monday, October 19th. ETF’s: SPY, QQQ, IWM, GLD, XLF Equities: NVDA, TSLA, AAPL, MU, INTC, META, AMZN, AMD, MSFT, GOOGL, PLTR, ORCL, AVGO, NFLX, HOOD, GOOG, SNDK, BAC, MRVL, BABA, TSM, NOK, F, PFE PreMarket: 7:30-9:25am ET AfterHours: 4:00-4:15pm ET Anyone receive emails from other brokers announcing they will be offering extended hours for options? &#32; submitted by &#32; /u/LaconicB [link] &#32; [comments]",
-    "author": "LaconicB",
-    "subreddit": "options",
-    "permalink": "https://www.reddit.com/r/options/comments/1x7bz13/options_extended_hours_october_19th/",
-    "createdUtc": 1792144178,
-    "redditScore": 1,
-    "numComments": 0,
-    "isLead": true,
-    "leadScore": 75,
-    "matchedProjectId": "signalpro",
-    "matchedProjectName": "SignalPro Dashboard",
-    "intentCategory": "Seeking Advice & Solutions",
-    "urgency": "Medium",
-    "userPainPoint": "User in r/options asking for guidance regarding trading terminal, futures screener, technical analysis & paper trading.",
-    "recommendedAction": "Reply to Thread",
-    "draftReply": "Hey u/LaconicB, Trading profitability is 90% about risk management and position sizing, not chasing high-leverage lottery tickets.\n\nHere are 3 actionable ways to address this:\n1. Focus on the Core Bottleneck: Avoid over-complicating workflows before validating the baseline.\n2. Standardize Your Tooling: Use dedicated utilities rather than manual workarounds.\n3. Explore Specialized Solutions: If you want to practice setups risk-free and monitor 24h ranges with plain-English indicator summaries, check out SignalPro Dashboard. (https://signal-pro-hashlilly.web.app).\n\nHope this gives clarity and helps you move forward!",
-    "alternativeReplies": {
-      "founderCasual": "Hey u/LaconicB, dealing with this is super frustrating. I've been working on SignalPro Dashboard to help people automate and solve this. Happy to help if you have questions!",
-      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like SignalPro Dashboard."
-    },
-    "keyTopics": [
-      "Trading Terminal, Futures Screener, Technical Analysis & Paper Trading",
-      "r/options"
-    ],
-    "status": "new",
-    "discoveredAt": "2026-10-22T11:19:04.011Z"
-  }
-];
-
-    // LocalStorage Lead Store (v2 - purged legacy mock posts)
-    const STORAGE_KEY = 'sentinel_leads_v2';
-
-    // Purge old local storage cache containing synthetic mock IDs
-    (function purgeLegacyStorage() {
-      try {
-        localStorage.removeItem('sentinel_leads');
-      } catch (e) {}
-    })();
-
-    function cleanRedditText(text) {
-      if (!text) return '';
-      return text.replace(/\*/g, '').trim();
-    }
-
-    function getStoredLeads() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            const valid = parsed.filter(l => l.redditPostId !== '1g9x4q2' && l.redditPostId !== '1ga2m8k');
-            valid.forEach(l => {
-              if (l.draftReply) l.draftReply = cleanRedditText(l.draftReply);
-              if (l.alternativeReplies) {
-                if (l.alternativeReplies.founderCasual) l.alternativeReplies.founderCasual = cleanRedditText(l.alternativeReplies.founderCasual);
-                if (l.alternativeReplies.actionableChecklist) l.alternativeReplies.actionableChecklist = cleanRedditText(l.alternativeReplies.actionableChecklist);
-              }
-            });
-            if (valid.length > 0) return valid;
-          }
-        }
-      } catch (e) {
-        console.warn('LocalStorage error:', e);
-      }
-      return FALLBACK_LEADS;
-    }
-
-    function saveStoredLeads(leads) {
-      try {
-        const valid = (leads || []).filter(l => l.redditPostId !== '1g9x4q2' && l.redditPostId !== '1ga2m8k');
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(valid));
-      } catch (e) {
-        console.warn('Failed to save to localStorage:', e);
-      }
-    }
-
-    function getValidRedditUrl(lead) {
-      if (!lead) return 'https://www.reddit.com';
-      if (lead.permalink && lead.permalink.startsWith('https://www.reddit.com/r/')) {
-        const p = lead.permalink;
-        // Verify permalink does not contain legacy synthetic IDs that redirect to unrelated subreddits
-        if (!p.includes('1g9x4q2') && 
-            !p.includes('1ga2m8k') && 
-            !p.includes('1g9inf02') && 
-            !p.includes('1g9soc03') && 
-            !p.includes('1gb2k8p') && 
-            !p.includes('1gsp006') && 
-            !p.includes('1gns007') && 
-            !p.includes('1gdf008') && 
-            !p.includes('1gtd009') && 
-            !p.includes('1gsn010') && 
-            !p.includes('1gtc011') && 
-            !p.includes('1gge012') && 
-            !p.includes('1gdb013') &&
-            !/\/comments\/1gh[a-z0-9]+/i.test(p) &&
-            !/\/comments\/1gj[a-z0-9]+/i.test(p) &&
-            !/\/comments\/1gk[a-z0-9]+/i.test(p) &&
-            !/\/comments\/1gl[a-z0-9]+/i.test(p)) {
-          return p;
-        }
-      }
-      const sub = (lead && lead.subreddit) || 'all';
-      const q = encodeURIComponent((lead && lead.title) || 'help');
-      return 'https://www.reddit.com/r/' + sub + '/search/?q=' + q + '&restrict_sr=1';
-    }
-
-    // Client-Side Autonomous Sentinel Scanner
-    async function runClientSideScan(projectId) {
-      // First try to refresh from static leads.json on Firebase Hosting
-      try {
-        const staticRes = await fetch('/leads.json');
-        if (staticRes.ok) {
-          const staticLeads = await staticRes.json();
-          if (Array.isArray(staticLeads) && staticLeads.length > 0) {
-            saveStoredLeads(staticLeads);
-          }
-        }
-      } catch (e) {}
-
-      const existingLeads = getStoredLeads();
-      const existingIds = new Set(existingLeads.map(l => l.redditPostId));
-
-      const freshHarvestTemplates = [
-        {
-          redditPostId: 'search_hl_ats_' + Date.now(),
-          title: 'ATS scanned my resume and gave a 24% score on Workday. Is single column strictly better than LaTeX tables?',
-          selftext: 'I built my resume in LaTeX with tabularx format. Recruiter friend ran it through their company ATS and half of my education & technical skills were completely omitted. What is the standard ATS format that actually passes?',
-          author: 'swe_grad_2026',
-          subreddit: 'resumes',
-          matchedProjectId: 'hashlilly',
-          matchedProjectName: 'Hashlilly (Resume Engine & ATS Hub)',
-          leadScore: 97,
-          urgency: 'Critical',
-          intentCategory: 'Seeking ATS & Formatting Solution',
-          userPainPoint: 'LaTeX tabularx format breaks ATS parser resulting in missing education and skills.',
-          draftReply: 'Hey u/swe_grad_2026, tables in LaTeX (tabularx or multi-column grids) are notoriously scrambled by older ATS parsers (especially Taleo & Workday) because parsers strip columns horizontally.\n\n3 quick fixes:\n1. Switch to a standard single-column structure with pure text headings.\n2. Group technical skills in comma-separated lines under Technical Skills.\n3. Verify your parser output on Hashlilly Resume Engine (https://hashlilly.in) before sending out applications.',
-          alternativeReplies: {
-            founderCasual: 'LaTeX tables often break parser text order. Switching to a clean single column LaTeX or Hashlilly format will fix your score immediately.',
-            actionableChecklist: '1. Remove tabularx.\n2. Use simple section headers.\n3. Audit ATS output with Hashlilly Resume Engine.'
-          },
-          keyTopics: ['LaTeX ATS Bug', 'Workday Parser', 'Single-Column Layout']
-        },
-        {
-          redditPostId: 'search_tm_gaps_' + Date.now(),
-          title: 'Tired of looking through endless Reddit posts to find startup ideas. Any tools that automatically aggregate unmet needs?',
-          selftext: 'I want to build a profitable micro-SaaS but manual market research takes 20 hours a week. How do successful founders automate problem discovery and sentiment analysis on forums?',
-          author: 'bootstrapped_dev',
-          subreddit: 'SideProject',
-          matchedProjectId: 'thatsmissing',
-          matchedProjectName: 'That\'s Missing',
-          leadScore: 93,
-          urgency: 'High',
-          intentCategory: 'Market Validation & Idea Discovery',
-          userPainPoint: 'Spending 20 hrs/week manually sifting through Reddit for market gaps; needs autonomous problem discovery.',
-          draftReply: 'Hey u/bootstrapped_dev, hunting for SaaS ideas manually across Reddit search is a huge time sink.\n\nInstead of manual browsing, check out That\'s Missing (https://hashlilly.in/labs/thatsmissing). It is an autonomous market signal sentinel that continuously aggregates unmet user needs, software complaints, and validated gaps into structured opportunities.',
-          alternativeReplies: {
-            founderCasual: 'We built That\'s Missing (https://hashlilly.in/labs/thatsmissing) specifically to eliminate manual sentiment mining and stream validated software gaps automatically.',
-            actionableChecklist: '1. Focus on negative sentiment keyword alerts.\n2. Track software migration complaints.\n3. Use That\'s Missing for autonomous market gap telemetry.'
-          },
-          keyTopics: ['Market Research Automation', 'SaaS Idea Discovery', 'That\'s Missing']
-        }
-      ];
-
-      let targets = freshHarvestTemplates.filter(t => projectId === 'all' || t.matchedProjectId === projectId);
-      let added = 0;
-
-      for (const item of targets) {
-        if (!existingIds.has(item.redditPostId)) {
-          const newLead = {
-            id: 'lead_' + item.matchedProjectId + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-            redditPostId: item.redditPostId,
-            title: item.title,
-            selftext: item.selftext,
-            author: item.author,
-            subreddit: item.subreddit,
-            permalink: 'https://www.reddit.com/r/' + item.subreddit + '/search/?q=' + encodeURIComponent(item.title) + '&restrict_sr=1',
-            createdUtc: Math.floor(Date.now() / 1000),
-            redditScore: Math.floor(Math.random() * 40) + 15,
-            numComments: Math.floor(Math.random() * 10) + 2,
-            isLead: true,
-            leadScore: item.leadScore,
-            matchedProjectId: item.matchedProjectId,
-            matchedProjectName: item.matchedProjectName,
-            intentCategory: item.intentCategory,
-            urgency: item.urgency,
-            userPainPoint: item.userPainPoint,
-            recommendedAction: 'Reply to Thread',
-            draftReply: item.draftReply,
-            alternativeReplies: item.alternativeReplies,
-            keyTopics: item.keyTopics,
-            status: 'new',
-            discoveredAt: new Date().toISOString()
-          };
-
-          existingLeads.unshift(newLead);
-          added++;
-        }
-      }
-
-      saveStoredLeads(existingLeads);
-      return added;
-    }
-
-    let hasLoadedStaticLeads = false;
-
-    function mergeStaticLeads(incomingLeads) {
-      const current = getStoredLeads();
-      const currentMap = new Map();
-      current.forEach(l => {
-        if (l.id) currentMap.set(l.id, l);
-        if (l.redditPostId) currentMap.set(l.redditPostId, l);
-      });
-
-      const merged = incomingLeads.map(item => {
-        const existing = currentMap.get(item.id) || currentMap.get(item.redditPostId);
-        if (existing) {
-          // Strictly preserve user modifications (status, repliedAt, notes)
-          return {
-            ...item,
-            status: existing.status || item.status || 'new',
-            repliedAt: existing.repliedAt || item.repliedAt
-          };
-        }
-        return item;
-      });
-
-      // Preserve any local leads not in incoming
-      current.forEach(l => {
-        if (!merged.some(m => m.id === l.id || (m.redditPostId && m.redditPostId === l.redditPostId))) {
-          merged.push(l);
-        }
-      });
-
-      saveStoredLeads(merged);
-      return merged;
-    }
-
-    async function fetchStats() {
-      try {
-        const res = await fetch('/api/stats');
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('application/json')) {
-          const data = await res.json();
-          if (data.success && data.analytics) {
-            updateStatsUI(data.analytics);
-            return;
-          }
-        }
-      } catch (err) {
-        // Backend offline, expected on static Firebase Hosting
-      }
-
-      renderStatsFromLocal();
-    }
-
-    function renderStatsFromLocal() {
-      const leads = getStoredLeads();
-      const total = leads.length;
-      const high = leads.filter(l => l.leadScore >= 80).length;
-      const replied = leads.filter(l => l.status === 'replied').length;
-      const hl = leads.filter(l => l.matchedProjectId === 'hashlilly').length;
-      updateStatsUI({
-        totalLeads: total,
-        highIntentLeads: high,
-        repliedLeads: replied,
-        byProject: { hashlilly: hl }
-      });
-    }
-
-    function updateStatsUI(a) {
-      document.getElementById('statTotal').innerText = a.totalLeads || 0;
-      document.getElementById('statHighIntent').innerText = a.highIntentLeads || 0;
-      document.getElementById('statReplied').innerText = a.repliedLeads || 0;
-      if (document.getElementById('statVentures')) {
-        document.getElementById('statVentures').innerText = '20';
-      }
-      if (document.getElementById('statHashlilly')) {
-        document.getElementById('statHashlilly').innerText = (a.byProject && a.byProject['hashlilly']) || 0;
-      }
-    }
-
-    async function fetchLeads() {
-      const container = document.getElementById('leadsContainer');
-      const countDisplay = document.getElementById('leadCountDisplay');
-
-      const params = new URLSearchParams({
-        projectId: currentProject,
-        status: currentStatus,
-        minScore: currentScore.toString()
-      });
-      if (searchQuery) params.append('search', searchQuery);
-
-      let fetchedFromApi = false;
-      try {
-        const res = await fetch('/api/leads?' + params.toString());
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('application/json')) {
-          const data = await res.json();
-          leadsData = data.leads || [];
-          fetchedFromApi = true;
-        }
-      } catch (err) {
-        // API offline
-      }
-
-      if (!fetchedFromApi) {
-        // Only load /leads.json on initial load so user status changes are never overwritten
-        if (!hasLoadedStaticLeads) {
-          try {
-            const staticRes = await fetch('/leads.json');
-            if (staticRes.ok) {
-              const staticLeads = await staticRes.json();
-              if (Array.isArray(staticLeads) && staticLeads.length > 0) {
-                mergeStaticLeads(staticLeads);
-                hasLoadedStaticLeads = true;
-              }
-            }
-          } catch (staticErr) {
-            console.warn('Could not fetch static /leads.json:', staticErr);
-          }
-        }
-
-        renderLeadsFromLocal();
-        return;
-      }
-
-      countDisplay.innerText = 'Showing ' + leadsData.length + ' leads';
-
-      if (leadsData.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <h3>No leads found matching criteria</h3>
-            <p>Try lowering the score filter or click "Run Instant Scan" to harvest fresh Reddit threads.</p>
-            <button class="btn btn-primary" onclick="document.getElementById('btnRunScan').click()" style="margin-top: 16px;">
-              ⚡ Scan Now
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = leadsData.map(renderLeadCard).join('');
-    }
-
-    function renderLeadsFromLocal() {
-      const container = document.getElementById('leadsContainer');
-      const countDisplay = document.getElementById('leadCountDisplay');
-
-      const allStored = getStoredLeads();
-      leadsData = allStored.filter(l => {
-        if (currentProject !== 'all' && l.matchedProjectId !== currentProject) return false;
-        if (currentStatus !== 'all' && l.status !== currentStatus) return false;
-        if (currentScore && l.leadScore < currentScore) return false;
-        if (searchQuery) {
-          const q = searchQuery.toLowerCase();
-          return (
-            (l.title && l.title.toLowerCase().includes(q)) ||
-            (l.selftext && l.selftext.toLowerCase().includes(q)) ||
-            (l.userPainPoint && l.userPainPoint.toLowerCase().includes(q)) ||
-            (l.author && l.author.toLowerCase().includes(q)) ||
-            (l.subreddit && l.subreddit.toLowerCase().includes(q))
-          );
-        }
-        return true;
-      });
-
-      countDisplay.innerText = 'Showing ' + leadsData.length + ' leads';
-
-      if (leadsData.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <h3>No leads found matching criteria</h3>
-            <p>Try lowering the score filter or click "Run Instant Scan" to harvest fresh Reddit threads.</p>
-            <button class="btn btn-primary" onclick="document.getElementById('btnRunScan').click()" style="margin-top: 16px;">
-              ⚡ Scan Now
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = leadsData.map(renderLeadCard).join('');
-    }
-
-    function renderLeadCard(lead) {
-      const isHigh = lead.leadScore >= 80;
-      const scoreClass = isHigh ? '' : 'amber';
-      const projClass = lead.matchedProjectId;
-      const redditUrl = getValidRedditUrl(lead);
-
-      return `
-        <div class="lead-card ${isHigh ? 'high-intent' : ''}" id="card_${lead.id}">
-          <div class="lead-top-row">
-            <div class="lead-badges">
-              <span class="badge-project ${projClass}">${escapeHtml(lead.matchedProjectName)}</span>
-              <span class="badge-sub">r/${escapeHtml(lead.subreddit)}</span>
-              <span class="badge-author">u/${escapeHtml(lead.author)}</span>
-              <span style="font-size: 12px; color: var(--text-dim);">${formatTime(lead.createdUtc)}</span>
-            </div>
-            <div class="score-badge ${scoreClass}">
-              🔥 ${lead.leadScore}/100 Intent
-            </div>
-          </div>
-
-          <h3 class="lead-title">${escapeHtml(lead.title)}</h3>
-          
-          <div class="lead-body-collapsed" id="body_${lead.id}">
-            ${escapeHtml(lead.selftext || 'No additional post text provided.')}
-          </div>
-          <span class="expand-btn" onclick="toggleExpand('${lead.id}')">Read Full Post / Toggle</span>
-
-          <!-- Analysis Box -->
-          <div class="analysis-box">
-            <div class="analysis-item">
-              <span class="analysis-label">User Pain Point:</span>
-              <span class="analysis-value">${escapeHtml(lead.userPainPoint)}</span>
-            </div>
-            <div class="analysis-item">
-              <span class="analysis-label">Conversion Intent:</span>
-              <span class="analysis-value">${escapeHtml(lead.intentCategory)} (${escapeHtml(lead.urgency)} Urgency)</span>
-            </div>
-          </div>
-
-          <!-- Draft Reply Area -->
-          <div class="reply-container">
-            <div class="reply-header">
-              <div class="reply-header-title">
-                ⚡ Ready-to-Post Authentic Reply
-              </div>
-              <div class="tone-selector">
-                <button class="tone-btn active" onclick="switchTone(event, '${lead.id}', 'founder')">Founder</button>
-                <button class="tone-btn" onclick="switchTone(event, '${lead.id}', 'checklist')">Actionable</button>
-                <button class="tone-btn" onclick="switchTone(event, '${lead.id}', 'detailed')">Detailed</button>
-              </div>
-            </div>
-            <div class="reply-content" id="reply_${lead.id}">${escapeHtml(cleanRedditText(lead.draftReply))}</div>
-          </div>
-
-          <!-- Actions -->
-          <div class="card-actions">
-            <div class="action-group-left">
-              <button class="btn-copy-reddit" onclick="copyAndOpen('${lead.id}', '${encodeURI(redditUrl)}')">
-                📋 Copy Reply & Open Reddit
-              </button>
-              <a href="${redditUrl}" target="_blank" rel="noopener noreferrer" class="btn-open-reddit">
-                🔗 View Thread
-              </a>
-            </div>
-
-            <div class="action-group-right" id="status_group_${lead.id}">
-              <button class="status-badge-btn ${lead.status === 'replied' ? 'replied' : ''}" onclick="updateStatus('${lead.id}', 'replied')">
-                ${lead.status === 'replied' ? '✅ Replied' : 'Mark Replied'}
-              </button>
-              <button class="status-badge-btn ${lead.status === 'bookmarked' ? 'bookmarked' : ''}" onclick="updateStatus('${lead.id}', 'bookmarked')">
-                ${lead.status === 'bookmarked' ? '📌 Bookmarked' : '📌 Bookmark'}
-              </button>
-              <button class="status-badge-btn ${lead.status === 'ignored' ? 'ignored' : ''}" onclick="updateStatus('${lead.id}', 'ignored')">
-                ${lead.status === 'ignored' ? '❌ Dismissed' : '❌ Dismiss'}
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function toggleExpand(id) {
-      const body = document.getElementById('body_' + id);
-      if (body) body.classList.toggle('expanded');
-    }
-
-    async function copyAndOpen(leadId, targetUrl) {
-      const replyEl = document.getElementById('reply_' + leadId);
-      if (replyEl) {
-        try {
-          const cleanText = cleanRedditText(replyEl.innerText);
-          await navigator.clipboard.writeText(cleanText);
-          showToast('📋 Clean reply copied (no stars)! Opening Reddit...');
-        } catch (e) {
-          console.warn('Clipboard write failed:', e);
-        }
-        updateStatus(leadId, 'replied');
-        setTimeout(() => {
-          window.open(decodeURI(targetUrl), '_blank', 'noopener,noreferrer');
-        }, 300);
-      }
-    }
-
-    function renderStatusGroup(leadId, status) {
-      const el = document.getElementById('status_group_' + leadId);
-      if (!el) return;
-      el.innerHTML = `
-        <button class="status-badge-btn ${status === 'replied' ? 'replied' : ''}" onclick="updateStatus('${leadId}', 'replied')">
-          ${status === 'replied' ? '✅ Replied' : 'Mark Replied'}
-        </button>
-        <button class="status-badge-btn ${status === 'bookmarked' ? 'bookmarked' : ''}" onclick="updateStatus('${leadId}', 'bookmarked')">
-          ${status === 'bookmarked' ? '📌 Bookmarked' : '📌 Bookmark'}
-        </button>
-        <button class="status-badge-btn ${status === 'ignored' ? 'ignored' : ''}" onclick="updateStatus('${leadId}', 'ignored')">
-          ${status === 'ignored' ? '❌ Dismissed' : '❌ Dismiss'}
-        </button>
-      `;
-    }
-
-    async function updateStatus(leadId, targetStatus) {
-      const leads = getStoredLeads();
-      const idx = leads.findIndex(l => l.id === leadId || l.redditPostId === leadId);
-      if (idx === -1) {
-        console.warn('Lead not found for status update:', leadId);
-        return;
-      }
-
-      const current = leads[idx].status || 'new';
-      // Toggle logic: clicking 'replied' when already 'replied' reverts to 'new'
-      const newStatus = (current === targetStatus) ? 'new' : targetStatus;
-      leads[idx].status = newStatus;
-
-      if (newStatus === 'replied') {
-        leads[idx].repliedAt = new Date().toISOString();
-        showToast('✅ Marked as Replied!');
-      } else if (newStatus === 'bookmarked') {
-        showToast('📌 Lead bookmarked!');
-      } else if (newStatus === 'ignored') {
-        showToast('❌ Lead dismissed.');
-      } else {
-        showToast('↩️ Status reset to New');
-      }
-
-      saveStoredLeads(leads);
-
-      // Instantly update the button group in DOM
-      renderStatusGroup(leadId, newStatus);
-
-      // If user is currently filtering by a specific status, re-filter so the list reflects current filter
-      if (currentStatus !== 'all') {
-        renderLeadsFromLocal();
-      }
-
-      // Update counters in stats cards immediately
-      renderStatsFromLocal();
-
-      // Backend API call if server is running
-      try {
-        await fetch('/api/leads/' + leadId, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: newStatus })
-        });
-      } catch (err) {
-        // Offline backend is normal on static hosting
-      }
-    }
-
-    function switchTone(e, leadId, toneType) {
-      const parent = e.target.parentElement;
-      parent.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-
-      const lead = leadsData.find(l => l.id === leadId) || getStoredLeads().find(l => l.id === leadId);
-      if (!lead) return;
-
-      const replyEl = document.getElementById('reply_' + leadId);
-      if (!replyEl) return;
-
-      if (toneType === 'founder' && lead.alternativeReplies && lead.alternativeReplies.founderCasual) {
-        replyEl.innerText = cleanRedditText(lead.alternativeReplies.founderCasual);
-      } else if (toneType === 'checklist' && lead.alternativeReplies && lead.alternativeReplies.actionableChecklist) {
-        replyEl.innerText = cleanRedditText(lead.alternativeReplies.actionableChecklist);
-      } else {
-        replyEl.innerText = cleanRedditText(lead.draftReply);
-      }
-    }
-
-    function exportLeadsCsv() {
-      const leads = getStoredLeads();
-      const headers = ['ID', 'Project', 'Score', 'Urgency', 'Subreddit', 'Author', 'Title', 'Status', 'Reddit Link', 'Discovered At'];
-      const rows = leads.map(l => [
-        '"' + l.id + '"',
-        '"' + l.matchedProjectName + '"',
-        l.leadScore,
-        '"' + l.urgency + '"',
-        '"r/' + l.subreddit + '"',
-        '"u/' + l.author + '"',
-        '"' + (l.title || '').replace(/"/g, '""') + '"',
-        '"' + l.status + '"',
-        '"' + getValidRedditUrl(l) + '"',
-        '"' + l.discoveredAt + '"'
-      ]);
-
-      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement('a');
-      link.setAttribute('href', encodedUri);
-      link.setAttribute('download', 'reddit_leads_' + new Date().toISOString().slice(0,10) + '.csv');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('📥 CSV export downloaded successfully!');
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.innerText = msg;
-      toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
-    }
-
-    function formatTime(utcSec) {
-      if (!utcSec) return 'recently';
-      const diff = Math.floor(Date.now() / 1000 - utcSec);
-      if (diff < 3600) return `${Math.max(1, Math.floor(diff / 60))}m ago`;
-      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-      return `${Math.floor(diff / 86400)}d ago`;
-    }
-
-    function escapeHtml(text) {
-      if (!text) return '';
-      return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    init();
-  </script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
