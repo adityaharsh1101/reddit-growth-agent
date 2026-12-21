@@ -5,7 +5,7 @@ let cachedKey = '';
 let disabledUntil = 0;
 let lastError: string | null = null;
 
-export const GEMINI_MODEL = 'gemini-helium';
+export const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
 
 export function hasGeminiKey(): boolean {
   return Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim());
@@ -49,13 +49,10 @@ export function getGeminiClient(): GoogleGenAI | null {
   if (!apiKey) return null;
 
   if (cachedKey !== apiKey) {
+    const customUa = process.env.GEMINI_USER_AGENT?.trim();
     cachedClient = new GoogleGenAI({
       apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build'
-        }
-      }
+      ...(customUa ? { httpOptions: { headers: { 'User-Agent': customUa } } } : {})
     });
     cachedKey = apiKey;
     disabledUntil = 0;

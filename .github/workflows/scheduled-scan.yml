@@ -4,6 +4,15 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+    inputs:
+      include_social:
+        description: 'Also scan public Hacker News and GitHub Issues signals'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
 
 permissions:
   contents: write
@@ -11,6 +20,8 @@ permissions:
 jobs:
   scan_and_sync:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit_leads.outputs.changed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,17 +37,27 @@ jobs:
       - name: Run Live Reddit Lead Scan
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           LLM_HUB_API_KEY: ${{ secrets.LLM_HUB_API_KEY }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
           REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
-        run: npm run scan
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          ALERT_MIN_SCORE: ${{ secrets.ALERT_MIN_SCORE || '85' }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.include_social }}" = "true" ]; then
+            npm run scan -- --include-social
+          else
+            npm run scan
+          fi
 
       - name: Sync Public Leads Bundle
         run: npm run build
 
       - name: Commit Fresh Leads
+        id: commit_leads
         run: |
           if [ -n "$(git status --porcelain data/leads.json data/seen_posts.json data/scan_state.json public/leads.json)" ]; then
             git config user.name "reddit-sentinel-bot"
@@ -44,6 +65,40 @@ jobs:
             git add data/leads.json data/seen_posts.json data/scan_state.json public/leads.json
             git commit -m "chore: automated Reddit lead scan update"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No new leads discovered in this cycle."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+  deploy_live:
+    needs: scan_and_sync
+    if: needs.scan_and_sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout updated repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GEN_LANG_CLIENT_0758786889 }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Build Production Bundle
+        run: npm run build
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Deploy to Firebase Hosting
+        run: firebase deploy --only hosting:reddit-lead-sentinel --project gen-lang-client-0758786889 --non-interactive
