@@ -206,7 +206,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 84,
+    "opportunityScore": 78,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.732Z"
@@ -242,7 +242,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.732Z"
@@ -278,7 +278,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.223Z"
@@ -313,7 +313,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 80,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.406Z"
@@ -348,7 +348,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 84,
+    "opportunityScore": 78,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.250Z"
