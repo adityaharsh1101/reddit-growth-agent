@@ -2,16 +2,20 @@ import { PROJECTS_CONFIG } from '../config/projects.js';
 import { AIClassifier } from './aiClassifier.js';
 import { LeadStorage } from './leadStorage.js';
 import { RedditScanner, ScanReport } from './redditScanner.js';
+import { SocialAdapters } from './socialAdapters.js';
+import { WebhookNotifier } from './webhookNotifier.js';
 
 const scanner = new RedditScanner();
+const socialAdapters = new SocialAdapters();
 const classifier = new AIClassifier();
 const storage = new LeadStorage();
+const webhooks = new WebhookNotifier();
 
-async function runScan(targetProjectId?: string, targetCluster?: string) {
+async function runScan(targetProjectId?: string, targetCluster?: string, includeSocial = false) {
   console.log('================================================================');
   console.log('🤖 REDDIT GROWTH & LEAD SENTINEL AGENT — SCANNER INITIATED');
   console.log(`⏰ Time: ${new Date().toISOString()}`);
-  console.log(`📡 Sources: ${scanner.getConfiguredSources().join(', ')}`);
+  console.log(`📡 Sources: ${scanner.getConfiguredSources().join(', ')}${includeSocial ? ', hackernews, github' : ''}`);
   if (targetProjectId) {
     console.log(`🎯 Target Project: ${targetProjectId.toUpperCase()}`);
   } else if (targetCluster) {
@@ -22,15 +26,47 @@ async function runScan(targetProjectId?: string, targetCluster?: string) {
   console.log('================================================================');
 
   const seenIds = storage.getSeenPostIds();
+  const prevState = storage.getScanState();
+  const existingPostIds = new Set(storage.getLeads().map(l => l.redditPostId));
+  const settings = storage.getWorkspaceSettings();
+  const scanOpts = {
+    cursors: prevState.subredditCursors || {},
+    pausedProjectIds: settings.pausedProjectIds,
+    pinnedProjectIds: settings.pinnedProjectIds,
+    mutedSubreddits: settings.mutedSubreddits
+  };
   let report: ScanReport;
 
   if (targetProjectId && PROJECTS_CONFIG[targetProjectId]) {
     const project = PROJECTS_CONFIG[targetProjectId];
-    report = await scanner.scanForProjectWithReport(project, 5);
+    report = await scanner.scanForProjectWithReport(project, 5, 12, scanOpts);
   } else if (targetCluster) {
     report = await scanner.scanClusterWithReport(targetCluster, 2);
   } else {
-    report = await scanner.scanAllProjectsWithReport(2);
+    report = await scanner.scanAllProjectsWithReport(2, 5, scanOpts);
+  }
+
+  if (includeSocial) {
+    const socialTargets = targetProjectId && PROJECTS_CONFIG[targetProjectId]
+      ? [PROJECTS_CONFIG[targetProjectId]]
+      : (settings.pinnedProjectIds.length > 0
+          ? settings.pinnedProjectIds.map(id => PROJECTS_CONFIG[id]).filter(Boolean)
+          : ['hashlilly', 'thatsmissing', 'soulamore'].map(id => PROJECTS_CONFIG[id]).filter(Boolean)
+        ).slice(0, 3);
+
+    for (const proj of socialTargets) {
+      const [hnRes, ghRes] = await Promise.all([
+        socialAdapters.scanHackerNewsForProject(proj, 5),
+        socialAdapters.scanGitHubIssuesForProject(proj, 4)
+      ]);
+      for (const res of [hnRes, ghRes]) {
+        report.posts.push(...res.posts);
+        report.errors.push(...res.errors);
+        for (const s of res.sourcesUsed) {
+          if (!report.sourcesUsed.includes(s)) report.sourcesUsed.push(s);
+        }
+      }
+    }
   }
 
   const unseenPosts = report.posts.filter(p => !seenIds.has(p.id));
@@ -46,11 +82,13 @@ async function runScan(targetProjectId?: string, targetCluster?: string) {
   }
 
   const classification = await classifier.classifyBatchWithReport(unseenPosts, targetProjectId);
+  const newlyAddedLeads = classification.leads.filter(l => !existingPostIds.has(l.redditPostId));
   const savedCount = storage.saveLeads(classification.leads);
   storage.markPostsAsSeen(unseenPosts.map(p => p.id));
 
   storage.saveScanState({
     lastScanTime: new Date().toISOString(),
+    subredditCursors: report.nextCursors || prevState.subredditCursors || {},
     lastScanSummary: {
       trigger: 'cli',
       scannedCount: report.posts.length,
@@ -62,6 +100,16 @@ async function runScan(targetProjectId?: string, targetCluster?: string) {
       aiErrors: classification.aiErrors
     }
   });
+
+  if (newlyAddedLeads.length > 0) {
+    const alertResult = await webhooks.sendHotLeadAlerts(newlyAddedLeads);
+    if (alertResult.sent > 0) {
+      console.log(`📣 Hot-lead alerts sent (${alertResult.sent}) via: ${alertResult.channels.join(', ')}`);
+    }
+    if (alertResult.errors.length > 0) {
+      alertResult.errors.forEach(e => console.warn(`   ⚠️  ${e}`));
+    }
+  }
 
   if (report.posts.length === 0 && report.errors.length > 0) {
     console.error('\n❌ SCAN FAILED: All sources returned errors with 0 posts fetched.');
@@ -120,18 +168,20 @@ async function main() {
     clusterArg = args[clusterIdx + 1];
   }
 
+  const includeSocial = args.includes('--include-social');
+
   if (args.includes('--watch')) {
     console.log('🔄 Starting Reddit Growth Sentinel in continuous watch mode (every 30 mins)...');
-    await runScan(projectArg, clusterArg);
+    await runScan(projectArg, clusterArg, includeSocial);
     setInterval(async () => {
       try {
-        await runScan(projectArg, clusterArg);
+        await runScan(projectArg, clusterArg, includeSocial);
       } catch (err: any) {
         console.error('❌ Error during scheduled scan cycle:', err.message);
       }
     }, 30 * 60 * 1000);
   } else {
-    await runScan(projectArg, clusterArg);
+    await runScan(projectArg, clusterArg, includeSocial);
   }
 }
 
