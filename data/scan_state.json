@@ -1,15 +1,40 @@
 {
-  "lastScanTime": "2026-12-21T04:18:06.975Z",
+  "lastScanTime": "2026-12-21T14:27:27.459Z",
   "lastScanSummary": {
     "trigger": "cli",
-    "scannedCount": 133,
+    "scannedCount": 117,
     "unseenCount": 0,
     "newLeadsAdded": 0,
     "sourcesUsed": [
       "arctic-shift"
     ],
     "classificationModes": [],
-    "errors": [],
+    "errors": [
+      {
+        "subreddit": "startups",
+        "source": "arctic-shift",
+        "status": 422,
+        "message": "Timeout. Maybe slow down a bit"
+      },
+      {
+        "subreddit": "CryptoCurrency",
+        "source": "arctic-shift",
+        "status": 422,
+        "message": "Timeout. Maybe slow down a bit"
+      },
+      {
+        "subreddit": "urbanplanning",
+        "source": "arctic-shift",
+        "status": 422,
+        "message": "Timeout. Maybe slow down a bit"
+      },
+      {
+        "subreddit": "astronomy",
+        "source": "arctic-shift",
+        "status": 422,
+        "message": "Timeout. Maybe slow down a bit"
+      }
+    ],
     "aiErrors": []
   }
 }
