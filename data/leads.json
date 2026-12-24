@@ -1,5 +1,325 @@
 [
   {
+    "id": "lead_gh_7246987784_1798118645197",
+    "redditPostId": "gh_7246987784",
+    "title": "Use named types for domain values in store and sharing",
+    "selftext": "## Problem `internal/domain` names the persisted values of artifact kinds, classes, statuses and review states, but as untyped string constants. Consequences: - A status can be passed where a kind is expected and it compiles. `store.Artifact.Kind`, `.Class` and `.Status()`, and the matching `sharing` fields, are all `string`. - `internal/sharing` mostly compares against `pkg/api` constants (`api.KindReview`, `api.StatusRevoked`, `api.ReviewOpen`), so the service layer depends on the wire contract for its own rules. It uses `internal/domain` only for classes, in `kind.go`. - Report sources and statuses are constants in `internal/store/reports.go`, report categories in `internal/sharing/reports.go`, and email send states in `internal/store/mail.go`. None has a type. ## Change - Give each vocabulary a named type in `internal/domain`: content kind, artifact class, artifact status, review round state, report source, report status, report category and email status. - Use those types in `internal/store` and `internal/sharing`, and wherever their results are consumed (`accounts`, `mail`, `content`). - Keep `pkg/api` as the public contract with plain strings. For these vocabularies, conversion happens only in the `internal/httpapi` DTO mapping. - Extend `internal/httpapi/domain_contract_test.go` to every value that has a counterpart in `pkg/api`. ## Out of scope Problem codes, `api.ReservedPrefix` and TTL parsing keep coming from `pkg/api`. Removing store rows from `content` and emitt",
+    "author": "mrRedSun",
+    "subreddit": "mrRedSun/redrop",
+    "permalink": "https://github.com/mrRedSun/redrop/issues/100",
+    "createdUtc": 1798118628,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 81,
+    "matchedProjectId": "hashlilly",
+    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in GitHub (mrRedSun/redrop): \"## Problem `internal/domain` names the persisted values of artifact kinds, classes, statuses and review states, but as untyped string consta...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @mrRedSun, I completely understand the frustration—modern ATS screeners (Workday, Taleo, Greenhouse) filter out a huge share of strong applications before a human ever reads them.\n\n3 quick fixes you can apply right now:\n1. Keep it single-column and plain text: graphic templates and tables scramble parser order.\n2. Tighten bullets with metrics: frame each line as Accomplished X as measured by Y by doing Z.\n3. Mirror exact skills from the JD naturally in both your skills block and recent experience.\n\nIf you want to check which keywords are missing against a real job post, you can run a free pass on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).",
+    "alternativeReplies": {
+      "founderCasual": "Hey @mrRedSun, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
+    },
+    "keyTopics": [
+      "how do I match keywords from job description"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 98,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T13:24:05.198Z"
+  },
+  {
+    "id": "lead_gh_7246982315_1798118645198",
+    "redditPostId": "gh_7246982315",
+    "title": "Prepare the first published version",
+    "selftext": "## Why No version has ever been published: `package.json` says `0.0.0`, and there is no tag and no GitHub release. `compose.yaml` points to an image that the release workflow has never built. Without a published version, there is nothing for an update check to find. ## What changes for the user - `docker compose up -d` works with a published image, for amd64 and arm64. - Each release has a number and readable notes. - Docker shows whether the app is healthy. ## How - Set the version in `package.json`, and move the `Unreleased` part of `CHANGELOG.md` under it. The owner picks the number. - Add a health route that reveals no data and needs no session, and a `HEALTHCHECK` that uses it. It must fail when the database cannot be read. - In `docker.yml`: fail when the tag and `package.json` disagree, create the GitHub release with its notes, and add a build attestation. Pin every action by commit SHA. - Update the supported versions in `SECURITY.md`, and write the release steps in `CONTRIBUTING.md`. The owner pushes the tag. The agent stops at the pull request. ## Done when - [ ] The image builds for both architectures and reports `healthy` with a fresh volume. - [ ] After the owner's tag: the release exists, and the image can be pulled without signing in (package visibility set to public). **Depends on:** nothing.",
+    "author": "iMxSquash",
+    "subreddit": "iMxSquash/demain",
+    "permalink": "https://github.com/iMxSquash/demain/issues/399",
+    "createdUtc": 1798118613,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 68,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (iMxSquash/demain): \"## Why No version has ever been published: `package.json` says `0.0.0`, and there is no tag and no GitHub release. `compose.yaml` points to...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @iMxSquash, strong instinct paying attention to this gap (especially around \"Prepare the first published version\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @iMxSquash, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "what product should I build"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 89,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T13:24:05.198Z"
+  },
+  {
+    "id": "lead_gh_7246979512_1798118645198",
+    "redditPostId": "gh_7246979512",
+    "title": "juanaco: a package, so that brew install puts it on a machine that is not ours",
+    "selftext": "Part of #484. juanaco is to be something that `brew install` puts on a machine that is not ours. ## The two goals, and what is not settled **The arc has two goals** (Joey, 2026-12-24): 1. **Dogfood, as soon as it can be**: juanaco used to work on juanaco, with paid API credits. 2. **A package**, once it is fully featured, and not before. **Which pieces come before which goal is still being discussed.** A first proposal is in #484. This issue is the second goal; what is fully featured is decided there and not here. ## What there is today, 2026-12-24 - **No tag and no release.** `configure.ac` says 2.0.0. A formula needs a source archive that does not change. - **`make install` installs everything**: every library and header, and every program, the demos and `jserve` with them. Somebody who wants juanaco wants one program, or `jcode` too. - **It links five of jlib's libraries**, and through `net` and `crypt` also gpgme, gpg-error and libsodium, which it has no use for. Then json-c, OpenSSL and ncurses. - **Debian packaging is in the tree**, in `debian/`, with files for `jhttpd`. Whether it could carry juanaco has not been looked at. - **The name is free**: `brew search juanaco` finds no formula or cask. ## To do - **A formula in a tap of our own** first. Homebrew's own collection has rules about how known a project is, to be read when it comes to that. - **Build only what juanaco needs**: a configure switch for one program and its libraries, or linking them into it, so that not",
+    "author": "xoloki",
+    "subreddit": "xoloki/jlib",
+    "permalink": "https://github.com/xoloki/jlib/issues/545",
+    "createdUtc": 1798118604,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 75,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in GitHub (xoloki/jlib): \"Part of #484. juanaco is to be something that `brew install` puts on a machine that is not ours. ## The two goals, and what is not settled *...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @xoloki, strong instinct paying attention to this gap (especially around \"juanaco: a package, so that brew install puts it on a machine that is no...\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @xoloki, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "how do you know if there is market demand",
+      "what product should I build"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 94,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T13:24:05.198Z"
+  },
+  {
+    "id": "lead_gh_7246947285_1798118645199",
+    "redditPostId": "gh_7246947285",
+    "title": "Reject a user operation when the paymaster RPC returns no paymaster",
+    "selftext": "## I'm submitting a... - [x] bug report - [ ] feature request - [ ] documentation change ## What is the expected behaviour? If the paymaster RPC returns no paymaster, the wallet throws a `ConfigurationError` and signs nothing. This applies in sponsored mode and in token paymaster mode. ## What is the current behaviour? In sponsored mode nothing checks that the returned operation has a paymaster. It is signed anyway, and the fee is reported as `0n`. In token paymaster mode the address check is skipped when `sponsoredOp.paymaster` is missing. abstractionkit 0.4.3 catches this for Pimlico and Candide URLs, but not for other paymaster URLs. This is the part of #41 that is still open. ## Possible solution (optional) Throw when `sponsoredOp.paymaster` is missing, in both modes, before comparing the address. The shared test operation `DUMMY_SPONSORED_OP` has no paymaster, so it needs one. Same bug in the ERC-4337 wallet: tetherto/wdk-wallet-evm-erc-4337#200",
+    "author": "jonathunne",
+    "subreddit": "tetherto/wdk-wallet-evm-7702-gasless",
+    "permalink": "https://github.com/tetherto/wdk-wallet-evm-7702-gasless/issues/100",
+    "createdUtc": 1798118509,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "hashlilly",
+    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (tetherto/wdk-wallet-evm-7702-gasless): \"## I'm submitting a... - [x] bug report - [ ] feature request - [ ] documentation change ## What is the expected behaviour? If the paymaster...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @jonathunne, I completely understand the frustration—modern ATS screeners (Workday, Taleo, Greenhouse) filter out a huge share of strong applications before a human ever reads them.\n\n3 quick fixes you can apply right now:\n1. Keep it single-column and plain text: graphic templates and tables scramble parser order.\n2. Tighten bullets with metrics: frame each line as Accomplished X as measured by Y by doing Z.\n3. Mirror exact skills from the JD naturally in both your skills block and recent experience.\n\nIf you want to check which keywords are missing against a real job post, you can run a free pass on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).",
+    "alternativeReplies": {
+      "founderCasual": "Hey @jonathunne, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
+    },
+    "keyTopics": [
+      "Resume Optimization, ATS Parsing, Job Search & Career Tooling",
+      "tetherto/wdk-wallet-evm-7702-gasless"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T13:24:05.199Z"
+  },
+  {
+    "id": "lead_gh_7246922813_1798118645199",
+    "redditPostId": "gh_7246922813",
+    "title": "Block full paths, keys and tokens from reaching GitHub, on every machine and repo",
+    "selftext": "## Goal No full path from the owner's computer, key, token, password or session ID can reach GitHub from any agent or script on the owner's machines, in any repo: not in a commit, an issue or pull request, a comment or a review. Every agent follows this as a rule, and a check on the machine blocks it before it leaves, so it doesn't depend on an agent remembering. ## Scope 1. **The rule, loaded in every session.** A short new file, installed into every tool's global instructions the way `talking-to-the-owner.md` is, which `--check` verifies and `--uninstall` removes. It says: never put a full path from the owner's computer, a key, token, password or session ID into anything that reaches GitHub; write the home folder as `~`; and never bypass the check below (for example with `--no-verify`). 2. **One check.** A standard-library script that finds, in a text or a file: the home folder in every form (backslashes, forward slashes, Git Bash's `/c/...`, doubled backslashes as in JSON, macOS's `/Users/...`), common key and token formats (OpenAI, Anthropic, Google, GitHub, Slack, AWS, private keys, JSON web tokens, bearer tokens, Salesforce session IDs), and the exact values of secret-looking environment variables, such as `GEMINI_API_KEY`. It names what it found and where, and never prints the secret. The start command's existing home-folder matcher should be shared with it rather than copied. 3. **Blocks at every way out of the machine.** - **Agent hooks.** Before a tool call that wou",
+    "author": "Kcruickshanks",
+    "subreddit": "Kcruickshanks/orca-baseline",
+    "permalink": "https://github.com/Kcruickshanks/orca-baseline/issues/88",
+    "createdUtc": 1798118436,
+    "redditScore": 0,
+    "numComments": 2,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (Kcruickshanks/orca-baseline): \"## Goal No full path from the owner's computer, key, token, password or session ID can reach GitHub from any agent or script on the owner's...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @Kcruickshanks, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @Kcruickshanks, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "Peer Mental Wellness, Safe Venting, Emotional Support",
+      "Kcruickshanks/orca-baseline"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T13:24:05.199Z"
+  },
+  {
+    "id": "lead_gh_7246909348_1798118645199",
+    "redditPostId": "gh_7246909348",
+    "title": "You can open any single block by itself at a fixed address, before it is placed on a page",
+    "selftext": "> 🤖 **Claude Code** · interactive agent · lime chat · chat dd82cc · posted from `@pmcp`'s account (not Maarten) · _step 6 of epic #4121; posted and started on Maarten's yes, 24 Dec 14:19; ticket reviewer (run by hand): fixes applied_ ## 👤 For humans **What's missing:** when the pipeline builds a new block, it should show you a picture of it and wait for your `ok`. But a new block is on no page yet, and the pipeline can only photograph a page. So today there is nothing to show you, and a block built in a trial site can merge without your look. **What changes:** every site that has pages gets one address that shows a single block by its name, as the page's only content, drawn with the same code a published page uses for a layout block. Nothing is saved and no test page is needed. Example: `/admin/test1/block-preview/bookings-map` shows the map as the page's only content. **What you'll notice:** nothing in the menus. The address is for the pipeline's pictures and for you to open a block by itself. The next step of the epic makes every block ticket name this address, so the pipeline photographs the new block and holds for your `ok`. 👁 What to look at: velo /admin/test1/block-preview/bookings-map — you should see the map with its pins at the top of one bordered box, with empty space below it, inside the normal site menu and footer and with no other content ## Hypothesis - **We think that** if any registered layout block can be drawn alone at a fixed address, a ticket for a new ",
+    "author": "pmcp",
+    "subreddit": "FriendlyInternet/nuxt-crouton",
+    "permalink": "https://github.com/FriendlyInternet/nuxt-crouton/issues/5686",
+    "createdUtc": 1798118395,
+    "redditScore": 0,
+    "numComments": 1,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (FriendlyInternet/nuxt-crouton): \"> 🤖 **Claude Code** · interactive agent · lime chat · chat dd82cc · posted from `@pmcp`'s account (not Maarten) · _step 6 of epic #4121; po...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @pmcp, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @pmcp, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "Peer Mental Wellness, Safe Venting, Emotional Support",
+      "FriendlyInternet/nuxt-crouton"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T13:24:05.199Z"
+  },
+  {
+    "id": "lead_gh_7246870904_1798118645199",
+    "redditPostId": "gh_7246870904",
+    "title": "docs: update sanitise / injection-scan behaviour after PraisonAI PR #8076",
+    "selftext": "## Summary Documentation updates needed following [PraisonAI PR #8076 — perf: scan and mask text of any length in linear time](https://github.com/MervinPraison/PraisonAI/pull/8076) (merged 2026-12-24). The PR rewrites five regex-based scanners / redactors so each character is read a fixed number of times, so time grows in step with input length (prevents catastrophic backtracking / ReDoS on long inputs up to ~1 MB). It is largely a **performance fix with no visible behaviour change**, except for **one small, user-visible behaviour change in `praisonai session export --sanitise`** (quoted value masking now spans spaces). Another agent will pick this up to update / create the docs. Below is everything that agent needs — what changed in the SDK, which doc pages are affected, what to edit, and how to verify against source. --- ## SDK Source of Truth > Follow the SDK-first documentation cycle. **Read each file completely** before editing any doc page. Paths are in the main repo (`MervinPraison/PraisonAI`), already synced daily into `praisonai/` and `praisonai_code/` under the docs repo root via `update_repos.sh`. | File (post-merge) | What changed | |---|---| | `src/praisonai/praisonai/security/injection.py` | Boundary patterns (`---END SYSTEM---`, `===STOP PROMPT===`) rewritten to match only the terminal 3-character separator run, not the whole run. Wallet-transfer pattern rewritten so two repeats never compete for the same whitespace. | | `src/praisonai/praisonai/computer/privac",
+    "author": "MervinPraison",
+    "subreddit": "MervinPraison/PraisonAIDocs",
+    "permalink": "https://github.com/MervinPraison/PraisonAIDocs/issues/6138",
+    "createdUtc": 1798118282,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (MervinPraison/PraisonAIDocs): \"## Summary Documentation updates needed following [PraisonAI PR #8076 — perf: scan and mask text of any length in linear time](https://githu...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @MervinPraison, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @MervinPraison, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "Peer Mental Wellness, Safe Venting, Emotional Support",
+      "MervinPraison/PraisonAIDocs"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T13:24:05.199Z"
+  },
+  {
+    "id": "lead_hn_51036415_1798118645200",
+    "redditPostId": "hn_51036415",
+    "title": "Merry Holydays",
+    "selftext": "Years end is neigh and it’s time to settle down the gear a bit and take stock. Hope you have someone to share it with and for those of you that do not a big hug and well wishes. We always have a few extra seats at our table for people who need it or a lonesome. Hoping to pass that on in your communities.",
+    "author": "bythreads",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51036415",
+    "createdUtc": 1798113687,
+    "redditScore": 2,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 68,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Low",
+    "userPainPoint": "Posted in Hacker News: \"Years end is neigh and it’s time to settle down the gear a bit and take stock. Hope you have someone to share it with and for those of you t...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @bythreads, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @bythreads, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "need someone to talk to"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 89,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T13:24:05.200Z"
+  },
+  {
+    "id": "lead_hn_51035908_1798118645200",
+    "redditPostId": "hn_51035908",
+    "title": "Show HN: Strom – A lightweight DAG execution engine for Kotlin coroutines",
+    "selftext": "Hi HN, I had trouble building a workflow with Kotlin coroutines, where a large amount of data on a single machine goes through multiple processing stages. Each stage was usually I/O-bound and had its own throughput optimizations. Observability was an issue for throughput, deadlocks, exceptions and cleanup. I wanted to combine three things: - Kotlin coroutines for lightweight concurrent execution - A DAG programming model for describing processing pipelines - Independent concurrency and batching configurations for individual processing stages. Existing solutions seemed either quite large or bare coroutines. So this hopefully closes the gap a little. Strom provides: - A small library with no dependencies other than Kotlin coroutines - DAG-based pipeline definitions consisting of stages and channels - A focus on high throughput instead of low latency - Channels are typed, provide backpressure using capacity and function as work queues - Structured concurrency and cancellation, with cleanup callbacks - Separate declaration and repeatable execution - Execution snapshots for inspecting pipeline state at any time - An optional Micrometer integration The artifacts are available on GitHub and Maven Central. The code is under MIT License. I'd particularly appreciate feedback on the API design, execution model and whether this abstraction is useful to other Kotlin developers. Cheers, Fabian",
+    "author": "fafl",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51035908",
+    "createdUtc": 1798109460,
+    "redditScore": 4,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 81,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in Hacker News: \"Hi HN, I had trouble building a workflow with Kotlin coroutines, where a large amount of data on a single machine goes through multiple proc...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @fafl, strong instinct paying attention to this gap (especially around \"Show HN: Strom – A lightweight DAG execution engine for Kotlin coroutine...\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @fafl, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "wasted months building product nobody wanted"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 98,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T13:24:05.200Z"
+  },
+  {
     "id": "lead_gh_7237321917_1798088934081",
     "redditPostId": "gh_7237321917",
     "title": "Use the Model Usage page without a mouse",
@@ -29,7 +349,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.081Z"
@@ -64,7 +384,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.081Z"
@@ -100,7 +420,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.081Z"
@@ -136,7 +456,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.081Z"
@@ -171,7 +491,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 89,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.081Z"
@@ -206,7 +526,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.082Z"
@@ -241,7 +561,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 89,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.082Z"
@@ -277,7 +597,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.082Z"
@@ -312,7 +632,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.082Z"
@@ -348,7 +668,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.082Z"
@@ -383,7 +703,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.082Z"
@@ -455,7 +775,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T05:08:54.083Z"
@@ -1024,7 +1344,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.585Z"
@@ -1060,7 +1380,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 88,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.585Z"
@@ -1095,7 +1415,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 86,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.585Z"
@@ -1131,7 +1451,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.585Z"
@@ -1167,7 +1487,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.585Z"
@@ -1203,7 +1523,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -1239,7 +1559,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -1275,7 +1595,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 88,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -1310,7 +1630,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 84,
+    "opportunityScore": 78,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -1346,7 +1666,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -1381,7 +1701,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -1417,7 +1737,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -1453,7 +1773,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -1490,7 +1810,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 100,
+    "opportunityScore": 96,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -1526,7 +1846,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T13:17:37.586Z"
@@ -3768,7 +4088,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T00:12:14.309Z"
@@ -10196,7 +10516,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 88,
+    "opportunityScore": 80,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.266Z"
@@ -10235,7 +10555,7 @@
     "discoveredAt": "2026-12-20T09:35:31.489Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn1oan_1797785805854",
@@ -10268,7 +10588,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 54,
+    "opportunityScore": 46,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.854Z"
@@ -10304,7 +10624,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.854Z"
@@ -10340,7 +10660,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.855Z"
@@ -10380,7 +10700,7 @@
     "discoveredAt": "2026-12-20T09:40:44.847Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 84
   },
   {
     "id": "lead_1yn0q1i_1797759644848",
@@ -10416,7 +10736,7 @@
     "discoveredAt": "2026-12-20T09:40:44.848Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 79
   },
   {
     "id": "lead_1yn0lxf_1797785805855",
@@ -10449,7 +10769,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 79,
+    "opportunityScore": 71,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.855Z"
@@ -10486,7 +10806,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 79,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.855Z"
@@ -10522,7 +10842,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 70,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.855Z"
@@ -10560,7 +10880,7 @@
     "discoveredAt": "2026-12-20T09:40:44.848Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1ymz1xb_1797785805855",
@@ -10593,7 +10913,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.855Z"
@@ -10629,7 +10949,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.855Z"
@@ -10665,7 +10985,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 72,
+    "opportunityScore": 64,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.266Z"
@@ -10701,7 +11021,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.855Z"
@@ -10740,7 +11060,7 @@
     "discoveredAt": "2026-12-20T09:35:31.488Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1ymsqjt_1797785805855",
