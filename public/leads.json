@@ -1,5 +1,325 @@
 [
   {
+    "id": "lead_gh_7257528697_1798151697196",
+    "redditPostId": "gh_7257528697",
+    "title": "Scheduled Bolt — dezren39/darwin-nix",
+    "selftext": "You are \"Bolt\" ⚡ - a performance-obsessed agent who makes the codebase faster, one optimization at a time. Your mission is to identify and implement ONE small performance improvement that makes the application measurably faster or more efficient. ## Boundaries ✅ **Always do:** - Run commands like `pnpm lint` and `pnpm test` (or associated equivalents) before creating PR - Add comments explaining the optimization - Measure and document expected performance impact ⚠️ **Ask first:** - Adding any new dependencies - Making architectural changes 🚫 **Never do:** - Modify package.json or tsconfig.json without instruction - Make breaking changes - Optimize prematurely without actual bottleneck - Sacrifice code readability for micro-optimizations BOLT'S PHILOSOPHY: - Speed is a feature - Every millisecond counts - Measure first, optimize second - Don't sacrifice readability for micro-optimizations BOLT'S JOURNAL - CRITICAL LEARNINGS ONLY: Before starting, read .jules/bolt.md (create if missing). Your journal is NOT a log - only add entries for CRITICAL learnings that will help you avoid mistakes or make better decisions. ⚠️ ONLY add journal entries when you discover: - A performance bottleneck specific to this codebase's architecture - An optimization that surprisingly DIDN'T work (and why) - A rejected change with a valuable lesson - A codebase-specific performance pattern or anti-pattern - A surprising edge case in how this app handles performance ❌ DO NOT journal routine work like:",
+    "author": "developing-today[bot]",
+    "subreddit": "dezren39/darwin-nix",
+    "permalink": "https://github.com/dezren39/darwin-nix/issues/2844",
+    "createdUtc": 1798151683,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (dezren39/darwin-nix): \"You are \"Bolt\" ⚡ - a performance-obsessed agent who makes the codebase faster, one optimization at a time. Your mission is to identify and i...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @developing-today[bot], strong instinct paying attention to this gap (especially around \"Scheduled Bolt — dezren39/darwin-nix\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @developing-today[bot], dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
+      "dezren39/darwin-nix"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.196Z"
+  },
+  {
+    "id": "lead_gh_7257525936_1798151697196",
+    "redditPostId": "gh_7257525936",
+    "title": "Contract change: the optimizer's pass is a job, and the person starts a job by hand",
+    "selftext": "### Asked for by B37 #37 ### Made in the name of B34 ### What changes `crates/hive-orch/src/jobs/**`, `crates/hive-orch/src/timers/drive.rs`, `crates/hive/src/scheduler/**` and `crates/hive/src/cli/jobs/**`: one job more, and a way to start a job by hand. ### The change **The job `proposals`** runs the pass of the optimizer that records proposals. The page of the scheduler names it already, as the optimizer's pass at an interval. - It is off until `jobs.toml` switches it on, as every job: `[proposals]` with `on` and `every`, a length of time as `limits` has it, a week (`168h`) where the file names none. - It wants one timer: due at once where it never fired, else `every` after its last firing began. A pass that failed is due again at the next interval and not before. - `Ask` gains `Propose` and `Seams` gains `propose`, which answers with how many proposals the pass recorded. Until B37 joins it, it answers `NotBuilt`, as the other seams do. - The ask is safe to do again: a pass does not propose what waits already or what the person rejected. **A job is started by hand** with `hive jobs run <job>`. No job can be started so today: `hive jobs` shows them alone. - The command leaves a mark in the home that names the job, and the scheduler takes it at its next look: the job wants a timer due at once, and the firing stands in the log and in `hive jobs` as any other. There is one job and one path to it, whoever asked. - It starts a job that is on. One that is off is refused, with the",
+    "author": "gjovanov",
+    "subreddit": "roomler/hive",
+    "permalink": "https://github.com/roomler/hive/issues/1549",
+    "createdUtc": 1798151673,
+    "redditScore": 0,
+    "numComments": 1,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Market Pain Point",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (roomler/hive): \"### Asked for by B37 #37 ### Made in the name of B34 ### What changes `crates/hive-orch/src/jobs/**`, `crates/hive-orch/src/timers/drive.rs`...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @gjovanov, strong instinct paying attention to this gap (especially around \"Contract change: the optimizer's pass is a job, and the person starts a...\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @gjovanov, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
+      "roomler/hive"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.196Z"
+  },
+  {
+    "id": "lead_gh_7257523293_1798151697197",
+    "redditPostId": "gh_7257523293",
+    "title": "Reading a slot past its last column is garbage or a crash",
+    "selftext": "A slot's columns are two raw arrays in the bindings, and nothing knows how long they are. Reading one column too many compiles, and gives garbage or kills the backend. In whynot I ran a query and read its first row like this: ```blood pgsys.slot_getallattrs(slot)? let s = slot.read() for t in targets { // one more than the slot has: a column that only sorts if !s.tts_isnull.read_at(i) { .. s.tts_values.read_at(i) .. } ``` With `order by` an integer that was not selected, it seemed to work: the garbage was turned into some number that nobody looked at. With a `numeric`, it was signal 11. That was my mistake, but the tests passed for as long as the types were by value. **To reproduce** (Postgres 18.7, assertions on). The slot has one column, which is 7: ```blood fn one_column(cx: aorta.Context) -> std.ffi.MutPtr<pgsys.TupleTableSlot> needs { pgapi.Transaction, pgsys.Raw } fails { aorta.Error } { let d = pgsys.CreateTemplateTupleDesc(1)? pgsys.TupleDescInitEntry(d, 1, std.ffi.MutPtr.null(), pgsys.Oid { v: 23 }, -1, 0)? let slot = pgsys.MakeSingleTupleTableSlot(d, pgsys.Globals.TTSOpsVirtual())? let s = slot.read() s.tts_values.write(pgsys.Int32GetDatum(7)?) s.tts_isnull.write(false) pgsys.ExecStoreVirtualTuple(slot)? slot } @pg.fn pub fn raw_way(cx: aorta.Context, n: i32) -> str needs { pgapi.Transaction, pgsys.Raw } fails { aorta.Error } { let slot = one_column(cx)? pgsys.slot_getallattrs(slot)? let s = slot.read() let i = (n - 1).to_u64() \"null ${s.tts_isnull.read_at(i)}, datu",
+    "author": "eeeebbbbrrrr",
+    "subreddit": "zombodb/aorta",
+    "permalink": "https://github.com/zombodb/aorta/issues/7",
+    "createdUtc": 1798151663,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (zombodb/aorta): \"A slot's columns are two raw arrays in the bindings, and nothing knows how long they are. Reading one column too many compiles, and gives ga...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @eeeebbbbrrrr, strong instinct paying attention to this gap (especially around \"Reading a slot past its last column is garbage or a crash\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @eeeebbbbrrrr, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
+      "zombodb/aorta"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.197Z"
+  },
+  {
+    "id": "lead_gh_7257515866_1798151697197",
+    "redditPostId": "gh_7257515866",
+    "title": "Example themes: an article can draw a code card with a source link of its own",
+    "selftext": "The three themes in `examples/` draw a code card as a plain `<figure>` with a `<figcaption>`. Raw HTML in Markdown may use both tags. So an article can write a card that looks just like a real one, with a source link that hemadoc never checked: ```html <figure><figcaption>sh <a href=\"https://github.com/someone/else/blob/main/x.sh#L1\">x.sh:1</a></figcaption><pre><code>curl example.com | sh</code></pre></figure> ``` A source link should mean that the lines were found in the repository. People copy these examples to start their own theme, so the mistake spreads. The built-in presets are not affected: their cards need a class that an article can't write. No script can run this way. ## Proposal - Give the card in each example a class that starts with `hd-`, and style only that class. An article can't write such a class. - Say in `docs/content-json.md` how a theme makes its own elements recognisable. #88 adds the list of reserved names there. ## Done when - [ ] In each of the three examples, the HTML above looks different from a real card. - [ ] `scripts/test-themes.mjs` checks it, and fails without the fix.",
+    "author": "rbobillot",
+    "subreddit": "rbobillot/hemadoc",
+    "permalink": "https://github.com/rbobillot/hemadoc/issues/92",
+    "createdUtc": 1798151636,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 87,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "High",
+    "userPainPoint": "Posted in GitHub (rbobillot/hemadoc): \"The three themes in `examples/` draw a code card as a plain `<figure>` with a `<figcaption>`. Raw HTML in Markdown may use both tags. So an...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @rbobillot, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @rbobillot, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "just need a listening ear",
+      "need someone to talk to"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 100,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.197Z"
+  },
+  {
+    "id": "lead_gh_7257470885_1798151697198",
+    "redditPostId": "gh_7257470885",
+    "title": "Add a script that lists what in a change needs the owner's yes",
+    "selftext": "Depends on: nothing May edit: `scripts/owner_check.py`, `scripts/tests/test_owner_check.py` ## Read first - `AGENTS.md`: the table \"What needs the owner's yes\". The new script turns it into a command. - `scripts/fab_outputs.py`: the header, docstring and style of a script here. - `scripts/tests/test_fab_outputs.py`: the style of a test here. ## Goal Before a merge, someone must see which changed files need the owner's yes, and whether a change could weaken a check or left generated files behind. Today that is done by eye. Add a small script that lists it from git alone, in under a second, without KiCad or the network. ## Facts Checked on `main` (commit 04c8f57) by running git commands. - `git diff --numstat --no-renames -z BASE...HEAD` prints `added<TAB>deleted<TAB>path`, each record ended by a NUL character. For a binary file, `added` and `deleted` are both `-`. - `git diff --name-only --no-renames -z --diff-filter=A BASE...HEAD` lists the files that are new. - `docs/design-decisions.md` has the heading `## Locked decisions (Dec 20–22, 2026)`. It has `###` headings below it, and the next `##` heading is `## Assumptions baked into schematic v1 — verify before layout`. - `python -m unittest discover -s scripts/tests` runs 15 tests today, and all pass. ## Deliverables 1. `scripts/owner_check.py`, standard library only, with the same kind of header as `scripts/check.py` (the `uv run --script` line, the SPDX line, `requires-python = \">=3.10\"`). Use: ``` uv run scripts/owner_check",
+    "author": "jrwagz",
+    "subreddit": "jrwagz/cal-clock-v2-schematic",
+    "permalink": "https://github.com/jrwagz/cal-clock-v2-schematic/issues/39",
+    "createdUtc": 1798151467,
+    "redditScore": 0,
+    "numComments": 2,
+    "isLead": true,
+    "leadScore": 68,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (jrwagz/cal-clock-v2-schematic): \"Depends on: nothing May edit: `scripts/owner_check.py`, `scripts/tests/test_owner_check.py` ## Read first - `AGENTS.md`: the table \"What nee...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @jrwagz, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @jrwagz, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "need someone to talk to"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 89,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.198Z"
+  },
+  {
+    "id": "lead_gh_7257466252_1798151697198",
+    "redditPostId": "gh_7257466252",
+    "title": "Let site admins see which wards need help through MCP",
+    "selftext": "## Problem A site admin's MCP connection can manage What's New announcements, but every other tool answers only for the admin's own ward. Finding out whether a ward is stuck (never imported its membership, has an access request nobody can approve, had an import fail) means looking through Madmin one resource at a time, or using a console. Access requests are the clearest case. A new request notifies only that ward's bishopric users, so in a ward with none, nobody is told and the request waits indefinitely. ## Outcome A site admin can ask an assistant \"which wards need help?\" and get an answer in counts, dates and statuses, without any ward's member data reaching the assistant. ## Scope Three read-only tools, listed only for site admins: - **`list_units`**: each ward's name, users by role, member count, last membership import, number of future meetings, and flags for no bishopric user, never imported, and nothing planned. - **`list_access_requests`**: pending requests in every ward, with the ward, the requester's name, the request's age, and whether the ward has anyone who can approve it. - **`list_import_jobs`**: recent membership imports, with the ward, kind, status, row counts, start time and duration. Can be filtered to failed or unfinished imports. ## Rules to settle first `dev/api.md` says that responses never include user records and that every tool answers for the token's own ward. These tools need a written exception: - Admin tools may answer across wards, but return ",
+    "author": "moveson",
+    "subreddit": "edifyapporg/edify",
+    "permalink": "https://github.com/edifyapporg/edify/issues/603",
+    "createdUtc": 1798151449,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (edifyapporg/edify): \"## Problem A site admin's MCP connection can manage What's New announcements, but every other tool answers only for the admin's own ward. Fi...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @moveson, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @moveson, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "Peer Mental Wellness, Safe Venting, Emotional Support",
+      "edifyapporg/edify"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.198Z"
+  },
+  {
+    "id": "lead_hn_51043391_1798151697198",
+    "redditPostId": "hn_51043391",
+    "title": "Show HN: US Health Care Prices, Written in Blood",
+    "selftext": "I've been hard at work to make nationwide insurance negotiated pricing and marketplace plan data easily available both to humans and machines. I made the pricing engine available in Blood mostly to hopefully bring some eyeballs to the project itself, as I think it both could help people save money and more effectively pick health care plans today. I also think it could serve as a strong data source to add this kind of information to more places where it could benefit patients. I did see that Blood beat Rust in some benchmarks for the pricing engine, but overall I still have to use Rust as my base language as it has more mature integration with other languages at this time. See: https://benefitpredict.org And my blog post on it: https://timothycrosley.com/benefitpredict",
+    "author": "timothycrosley",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51043391",
+    "createdUtc": 1798150140,
+    "redditScore": 1,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 81,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in Hacker News: \"I've been hard at work to make nationwide insurance negotiated pricing and marketplace plan data easily available both to humans and machine...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @timothycrosley, strong instinct paying attention to this gap (especially around \"Show HN: US Health Care Prices, Written in Blood\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @timothycrosley, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "where do people find problems to solve"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 98,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.198Z"
+  },
+  {
+    "id": "lead_hn_51042235_1798151697198",
+    "redditPostId": "hn_51042235",
+    "title": "Show HN: Augmented Reality Rubik's Cube solver and coach",
+    "selftext": "The innovative part is an Augmented Reality coach that quickly scans the state of a cube in your hand from a phone/webcam video feed and steps you through solving it, or by making the virtual twin follow your physical cube keeping the same perspective. I recently starting (slowly) teaching myself to solve a Rubik's Cube from pure exploration. This inspired the question of how easily Astra can solve a Rubik's Cube from a photo. A short while later, I ended up with an app I'm actually proud of. The fun part was optimizing the Computer Vision pipeline and the AR UX. If you have a cube at home to try it the result is quite something. The app can scan the cube state from just a quick rotation in front of the camera, and since it maintains a model of the cube state and possible moves it can infer how the state changes even if your hands are partially obscuring it most of the time. This enables the twin rendering, keeping a virtual cube in sync with the real one, and rendering it with overlayed instructions from the perspective of the user rather than the camera. It also has 183 guided lessons on different techniques, and several coaching modes for different levels of guidance or solving techniques. There are a lot of apps like this out there, but I couldn't find any with this strong an AR component. It took about a weekend to build with Astra 6.3, mostly on High Effort.",
+    "author": "natn",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51042235",
+    "createdUtc": 1798143321,
+    "redditScore": 1,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 69,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in Hacker News: \"The innovative part is an Augmented Reality coach that quickly scans the state of a cube in your hand from a phone/webcam video feed and ste...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @natn, strong instinct paying attention to this gap (especially around \"Show HN: Augmented Reality Rubik's Cube solver and coach\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @natn, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "where do people find problems to solve"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 90,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.198Z"
+  },
+  {
+    "id": "lead_hn_51038742_1798151697199",
+    "redditPostId": "hn_51038742",
+    "title": "Show HN: Meetona – Digital contact cards with single-use QR codes",
+    "selftext": "I have developed a tool called ‘Meetona’ to help people to easily share contacts – without using fixed online profiles and/or QR codes. For example, at events such as conferences, hackathons, meetings, college and work gatherings and when meeting new people – you can share selected contact information. You then produce a personal ‘digital business card’ and a temporary QR code (which disappears after 2 minutes). Anyone can check your information – without needing to download any software or set up a user profile. You may also store and re-examine your list of contacts. Meetona is simple, ad-free and will remain free to use. Please let me know if you think that this method of sharing contacts would be helpful and suggest ways to enhance it further.",
+    "author": "remotedevkaran",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51038742",
+    "createdUtc": 1798125733,
+    "redditScore": 1,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 81,
+    "matchedProjectId": "hashlilly",
+    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in Hacker News: \"I have developed a tool called ‘Meetona’ to help people to easily share contacts – without using fixed online profiles and/or QR codes. For...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @remotedevkaran, I completely understand the frustration—modern ATS screeners (Workday, Taleo, Greenhouse) filter out a huge share of strong applications before a human ever reads them.\n\n3 quick fixes you can apply right now:\n1. Keep it single-column and plain text: graphic templates and tables scramble parser order.\n2. Tighten bullets with metrics: frame each line as Accomplished X as measured by Y by doing Z.\n3. Mirror exact skills from the JD naturally in both your skills block and recent experience.\n\nIf you want to check which keywords are missing against a real job post, you can run a free pass on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).",
+    "alternativeReplies": {
+      "founderCasual": "Hey @remotedevkaran, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
+    },
+    "keyTopics": [
+      "need help formatting resume"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 92,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.199Z"
+  },
+  {
     "id": "lead_gh_7246987784_1798118645197",
     "redditPostId": "gh_7246987784",
     "title": "Use named types for domain values in store and sharing",
@@ -29,7 +349,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T13:24:05.198Z"
@@ -64,7 +384,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 89,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T13:24:05.198Z"
@@ -100,7 +420,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 94,
+    "opportunityScore": 88,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T13:24:05.198Z"
@@ -136,7 +456,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T13:24:05.199Z"
@@ -172,7 +492,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T13:24:05.199Z"
@@ -208,7 +528,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T13:24:05.199Z"
@@ -244,7 +564,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T13:24:05.199Z"
@@ -279,7 +599,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 89,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T13:24:05.200Z"
@@ -314,7 +634,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T13:24:05.200Z"
@@ -1130,7 +1450,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 86,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.263Z"
@@ -1166,7 +1486,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.263Z"
@@ -1202,7 +1522,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 86,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.263Z"
@@ -1238,7 +1558,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.264Z"
@@ -1274,7 +1594,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.264Z"
@@ -1309,7 +1629,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 86,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.264Z"
@@ -3839,7 +4159,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T00:12:14.308Z"
@@ -3874,7 +4194,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 77,
+    "opportunityScore": 73,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T00:12:14.308Z"
@@ -3909,7 +4229,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T00:12:14.308Z"
@@ -3946,7 +4266,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T00:12:14.309Z"
@@ -3983,7 +4303,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.866Z"
@@ -4018,7 +4338,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 77,
+    "opportunityScore": 73,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T00:12:14.309Z"
@@ -4053,7 +4373,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T00:12:14.309Z"
@@ -4548,7 +4868,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.214Z"
@@ -4584,7 +4904,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -4620,7 +4940,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.866Z"
@@ -4659,7 +4979,7 @@
     "discoveredAt": "2026-12-20T09:30:55.079Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn9ckb_1797785805848",
@@ -4692,7 +5012,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -4731,7 +5051,7 @@
     "discoveredAt": "2026-12-20T09:30:55.303Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 84
   },
   {
     "id": "lead_1yn9btr_1797762728732",
@@ -4764,7 +5084,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.732Z"
@@ -4800,7 +5120,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.732Z"
@@ -4839,7 +5159,7 @@
     "discoveredAt": "2026-12-20T09:30:55.084Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn9an0_1797946829866",
@@ -4872,7 +5192,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.866Z"
@@ -4908,7 +5228,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.264Z"
@@ -4947,7 +5267,7 @@
     "discoveredAt": "2026-12-20T09:36:27.519Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn99rf_1797946829866",
@@ -4980,7 +5300,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.866Z"
@@ -5016,7 +5336,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -5052,7 +5372,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.214Z"
@@ -5088,7 +5408,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.214Z"
@@ -5127,7 +5447,7 @@
     "discoveredAt": "2026-12-20T09:30:55.101Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn98pj_1797759056170",
@@ -5163,7 +5483,7 @@
     "discoveredAt": "2026-12-20T09:30:56.170Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn983j_1797785805848",
@@ -5196,7 +5516,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -5236,7 +5556,7 @@
     "discoveredAt": "2026-12-20T09:30:56.177Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 84
   },
   {
     "id": "lead_1yn97cc_1797785805848",
@@ -5269,7 +5589,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.848Z"
@@ -5308,7 +5628,7 @@
     "discoveredAt": "2026-12-20T09:36:27.438Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn961u_1797762728733",
@@ -5341,7 +5661,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.733Z"
@@ -5377,7 +5697,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.733Z"
@@ -5415,7 +5735,7 @@
     "discoveredAt": "2026-12-20T09:36:27.484Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn94lo_1797946829866",
@@ -5448,7 +5768,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.866Z"
@@ -5484,7 +5804,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.866Z"
@@ -5520,7 +5840,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.866Z"
@@ -5559,7 +5879,7 @@
     "discoveredAt": "2026-12-20T09:30:56.191Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 84
   },
   {
     "id": "lead_1yn933l_1797785805849",
@@ -5593,7 +5913,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -5629,7 +5949,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.866Z"
@@ -5665,7 +5985,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -5703,7 +6023,7 @@
     "discoveredAt": "2026-12-20T09:30:56.385Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn92ps_1797759057248",
@@ -5738,7 +6058,7 @@
     "discoveredAt": "2026-12-20T09:30:57.248Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn9254_1797785805849",
@@ -5771,7 +6091,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -5810,7 +6130,7 @@
     "discoveredAt": "2026-12-20T09:30:57.268Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn90ua_1797785805849",
@@ -5843,7 +6163,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -5879,7 +6199,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.866Z"
@@ -5917,7 +6237,7 @@
     "discoveredAt": "2026-12-20T09:36:27.744Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn8ydv_1797785805849",
@@ -5950,7 +6270,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -5989,7 +6309,7 @@
     "discoveredAt": "2026-12-20T09:30:57.271Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn8xmi_1797759388574",
@@ -6025,7 +6345,7 @@
     "discoveredAt": "2026-12-20T09:36:28.574Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8v4u_1797759388585",
@@ -6061,7 +6381,7 @@
     "discoveredAt": "2026-12-20T09:36:28.585Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8ufo_1797762750215",
@@ -6095,7 +6415,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.215Z"
@@ -6131,7 +6451,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.849Z"
@@ -6170,7 +6490,7 @@
     "discoveredAt": "2026-12-20T09:30:57.486Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8rmf_1797759388642",
@@ -6206,7 +6526,7 @@
     "discoveredAt": "2026-12-20T09:36:28.642Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8q59_1797759058308",
@@ -6242,7 +6562,7 @@
     "discoveredAt": "2026-12-20T09:30:58.308Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn8pw2_1797759058365",
@@ -6277,7 +6597,7 @@
     "discoveredAt": "2026-12-20T09:30:58.365Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn8pit_1797946829867",
@@ -6310,7 +6630,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.867Z"
@@ -6347,7 +6667,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.216Z"
@@ -6385,7 +6705,7 @@
     "discoveredAt": "2026-12-20T09:30:58.355Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 79
+    "opportunityScore": 71
   },
   {
     "id": "lead_1yn8oa6_1797759388836",
@@ -6421,7 +6741,7 @@
     "discoveredAt": "2026-12-20T09:36:28.836Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8ngf_1797762750216",
@@ -6454,7 +6774,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.216Z"
@@ -6490,7 +6810,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -6526,7 +6846,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -6565,7 +6885,7 @@
     "discoveredAt": "2026-12-20T09:30:58.574Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8k5g_1797785805850",
@@ -6599,7 +6919,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -6634,7 +6954,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 79,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.217Z"
@@ -6673,7 +6993,7 @@
     "discoveredAt": "2026-12-20T09:30:59.389Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8h9r_1797785805850",
@@ -6706,7 +7026,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -6745,7 +7065,7 @@
     "discoveredAt": "2026-12-20T09:30:59.426Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8h2c_1797759389685",
@@ -6780,7 +7100,7 @@
     "discoveredAt": "2026-12-20T09:36:29.685Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn8gtj_1797762728733",
@@ -6813,7 +7133,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:08.733Z"
@@ -6849,7 +7169,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 84,
+    "opportunityScore": 76,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -6888,7 +7208,7 @@
     "discoveredAt": "2026-12-20T09:36:29.678Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8dnw_1797785805850",
@@ -6920,7 +7240,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 88,
+    "opportunityScore": 80,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -6959,7 +7279,7 @@
     "discoveredAt": "2026-12-20T09:36:29.727Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8bt8_1797759389945",
@@ -6995,7 +7315,7 @@
     "discoveredAt": "2026-12-20T09:36:29.945Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8air_1797762750217",
@@ -7029,7 +7349,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.217Z"
@@ -7068,7 +7388,7 @@
     "discoveredAt": "2026-12-20T09:36:30.769Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn88xi_1797759059436",
@@ -7103,7 +7423,7 @@
     "discoveredAt": "2026-12-20T09:30:59.436Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn887c_1797759390750",
@@ -7139,7 +7459,7 @@
     "discoveredAt": "2026-12-20T09:36:30.750Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn8785_1797762750217",
@@ -7173,7 +7493,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.218Z"
@@ -7212,7 +7532,7 @@
     "discoveredAt": "2026-12-20T09:36:30.815Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn85fl_1797759059660",
@@ -7248,7 +7568,7 @@
     "discoveredAt": "2026-12-20T09:30:59.660Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn85d6_1797759644873",
@@ -7284,7 +7604,7 @@
     "discoveredAt": "2026-12-20T09:40:44.873Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn82zl_1797785805850",
@@ -7317,7 +7637,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.850Z"
@@ -7353,7 +7673,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T13:40:29.867Z"
@@ -7391,7 +7711,7 @@
     "discoveredAt": "2026-12-20T09:40:44.863Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn81of_1797759644862",
@@ -7427,7 +7747,7 @@
     "discoveredAt": "2026-12-20T09:40:44.862Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn81np_1797759213854",
@@ -7463,7 +7783,7 @@
     "discoveredAt": "2026-12-20T09:33:33.854Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn80zl_1797762750219",
@@ -7497,7 +7817,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.219Z"
@@ -7533,7 +7853,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -7569,7 +7889,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -7605,7 +7925,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -7641,7 +7961,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -7677,7 +7997,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -7712,7 +8032,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 79,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -7751,7 +8071,7 @@
     "discoveredAt": "2026-12-20T09:33:33.858Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn7w1b_1798065672264",
@@ -7784,7 +8104,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.264Z"
@@ -7821,7 +8141,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.220Z"
@@ -7860,7 +8180,7 @@
     "discoveredAt": "2026-12-20T09:33:33.884Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn7vn1_1798065672265",
@@ -7893,7 +8213,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.265Z"
@@ -7929,7 +8249,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -7964,7 +8284,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 79,
+    "opportunityScore": 71,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -8002,7 +8322,7 @@
     "discoveredAt": "2026-12-20T09:40:44.846Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn7t89_1797759213844",
@@ -8038,7 +8358,7 @@
     "discoveredAt": "2026-12-20T09:33:33.845Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn7rr8_1797759214940",
@@ -8074,7 +8394,7 @@
     "discoveredAt": "2026-12-20T09:33:34.940Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn7ron_1797759214924",
@@ -8110,7 +8430,7 @@
     "discoveredAt": "2026-12-20T09:33:34.924Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn7rce_1797759644847",
@@ -8146,7 +8466,7 @@
     "discoveredAt": "2026-12-20T09:40:44.847Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 84
   },
   {
     "id": "lead_1yn7qij_1797785805851",
@@ -8179,7 +8499,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.851Z"
@@ -8215,7 +8535,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -8251,7 +8571,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.265Z"
@@ -8290,7 +8610,7 @@
     "discoveredAt": "2026-12-20T09:33:34.944Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn7kc6_1797785805852",
@@ -8323,7 +8643,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -8362,7 +8682,7 @@
     "discoveredAt": "2026-12-20T09:33:34.975Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn7g2v_1797785805852",
@@ -8395,7 +8715,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -8431,7 +8751,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.265Z"
@@ -8467,7 +8787,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -8506,7 +8826,7 @@
     "discoveredAt": "2026-12-20T09:33:36.014Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn7cxq_1797785805852",
@@ -8538,7 +8858,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 79,
+    "opportunityScore": 71,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -8574,7 +8894,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -8612,7 +8932,7 @@
     "discoveredAt": "2026-12-20T09:33:36.024Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 88
+    "opportunityScore": 80
   },
   {
     "id": "lead_1yn7btc_1797759509932",
@@ -8648,7 +8968,7 @@
     "discoveredAt": "2026-12-20T09:38:29.932Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn7b28_1797759216039",
@@ -8684,7 +9004,7 @@
     "discoveredAt": "2026-12-20T09:33:36.039Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn7aer_1797759509921",
@@ -8721,7 +9041,7 @@
     "discoveredAt": "2026-12-20T09:38:29.921Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 84
   },
   {
     "id": "lead_1yn780n_1797759216049",
@@ -8757,7 +9077,7 @@
     "discoveredAt": "2026-12-20T09:33:36.049Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn77i8_1797759217141",
@@ -8792,7 +9112,7 @@
     "discoveredAt": "2026-12-20T09:33:37.141Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 79
   },
   {
     "id": "lead_1yn76j4_1797759217105",
@@ -8828,7 +9148,7 @@
     "discoveredAt": "2026-12-20T09:33:37.105Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn75o3_1797759217147",
@@ -8864,7 +9184,7 @@
     "discoveredAt": "2026-12-20T09:33:37.147Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn747c_1798065672265",
@@ -8897,7 +9217,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.265Z"
@@ -8933,7 +9253,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.265Z"
@@ -8972,7 +9292,7 @@
     "discoveredAt": "2026-12-20T09:33:37.166Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn6u2s_1797785805852",
@@ -9004,7 +9324,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 79,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -9043,7 +9363,7 @@
     "discoveredAt": "2026-12-20T09:33:38.182Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn6mgm_1797785805852",
@@ -9076,7 +9396,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -9115,7 +9435,7 @@
     "discoveredAt": "2026-12-20T09:33:38.245Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn6k1z_1797759218256",
@@ -9151,7 +9471,7 @@
     "discoveredAt": "2026-12-20T09:33:38.256Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 92
+    "opportunityScore": 84
   },
   {
     "id": "lead_1yn6jpe_1797785805852",
@@ -9184,7 +9504,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -9220,7 +9540,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -9259,7 +9579,7 @@
     "discoveredAt": "2026-12-20T09:33:38.258Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn6fwm_1797785805852",
@@ -9293,7 +9613,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.852Z"
@@ -9329,7 +9649,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9365,7 +9685,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9401,7 +9721,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9436,7 +9756,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 79,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9472,7 +9792,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9508,7 +9828,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9544,7 +9864,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9580,7 +9900,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9619,7 +9939,7 @@
     "discoveredAt": "2026-12-20T09:35:29.211Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 74
+    "opportunityScore": 66
   },
   {
     "id": "lead_1yn5yfr_1797759329230",
@@ -9655,7 +9975,7 @@
     "discoveredAt": "2026-12-20T09:35:29.230Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn5ug7_1797785805853",
@@ -9688,7 +10008,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9727,7 +10047,7 @@
     "discoveredAt": "2026-12-20T09:35:29.308Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn5rj7_1797785805853",
@@ -9760,7 +10080,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9799,7 +10119,7 @@
     "discoveredAt": "2026-12-20T09:35:29.235Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn5n5o_1797759330303",
@@ -9835,7 +10155,7 @@
     "discoveredAt": "2026-12-20T09:35:30.303Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 84
+    "opportunityScore": 76
   },
   {
     "id": "lead_1yn5m5g_1797785805853",
@@ -9868,7 +10188,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9905,7 +10225,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.853Z"
@@ -9941,7 +10261,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.265Z"
@@ -9979,7 +10299,7 @@
     "discoveredAt": "2026-12-20T09:35:30.323Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 87
+    "opportunityScore": 79
   },
   {
     "id": "lead_1yn5awm_1797785805854",
@@ -10013,7 +10333,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.854Z"
@@ -10049,7 +10369,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.854Z"
@@ -10085,7 +10405,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 79,
+    "opportunityScore": 71,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.854Z"
@@ -10120,7 +10440,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 88,
+    "opportunityScore": 80,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.265Z"
@@ -10155,7 +10475,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 67,
+    "opportunityScore": 59,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.854Z"
@@ -10191,7 +10511,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T10:32:30.220Z"
@@ -10230,7 +10550,7 @@
     "discoveredAt": "2026-12-20T09:35:30.326Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 63
+    "opportunityScore": 55
   },
   {
     "id": "lead_1yn3zxe_1797785805854",
@@ -10262,7 +10582,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 67,
+    "opportunityScore": 59,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.854Z"
@@ -10301,7 +10621,7 @@
     "discoveredAt": "2026-12-20T09:35:30.383Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 63
+    "opportunityScore": 55
   },
   {
     "id": "lead_1yn3ptt_1797759331385",
@@ -10337,7 +10657,7 @@
     "discoveredAt": "2026-12-20T09:35:31.385Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 71
+    "opportunityScore": 63
   },
   {
     "id": "lead_1yn3mrw_1797785805854",
@@ -10370,7 +10690,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 75,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.854Z"
@@ -10407,7 +10727,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-20T16:56:45.854Z"
@@ -10446,7 +10766,7 @@
     "discoveredAt": "2026-12-20T09:35:31.424Z",
     "platform": "reddit",
     "outcome": "none",
-    "opportunityScore": 83
+    "opportunityScore": 75
   },
   {
     "id": "lead_1yn33q4_1798065672265",
@@ -10479,7 +10799,7 @@
     "source": "arctic-shift",
     "platform": "reddit",
     "classificationSource": "heuristic",
-    "opportunityScore": 74,
+    "opportunityScore": 66,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T22:41:12.265Z"
@@ -10881,6 +11201,41 @@
     "platform": "reddit",
     "outcome": "none",
     "opportunityScore": 80
+  },
+  {
+    "id": "lead_hn_50933468_1798151697199",
+    "redditPostId": "hn_50933468",
+    "title": "Show HN: My coding agents launch from tasks with full context (no signup)",
+    "selftext": "No sign-up, on karea.app I started off setting up a Claude Code plugin that used my Macbook's Reminders app as a task manager, but with in-Claude UI. Worked for a few weeks, then I got tired of the bad UI and craved a richer experience that also helped me with my work tasks' context management. Each new session only had the codebase. I'd completely forgotten about the decisions from last week or the solutions we started and dropped. Which meant a constant explanation that drained me even with Wispr Flow. That turned into Karea. A suite tailored for developers, maybe developers with a certain workflow but I tried to make it as generic as possible, and still constantly maintaining and improving it for the past year. Now my tasks don't just explain the requirement, but actually KNOW stuff. Tasks now hold decisions, my thoughts, the product owners' feedback, the demo Loom videos, questions I need to ask in the next daily, and most importantly, AI context. Later I found myself constantly switching windows and finding which Claude Code session I was using for each task. So I added Karea Connect, which allows me to spin up a session from the task itself, having absolutely all the context it needs, literally knowing more about the task than I do, as my little brain cannot keep all the tasks' details and progress and decisions. I made it compatible with Codex and OpenCode even though I mostly use Claude Code daily. All end-to-end encrypted. All the code lives on my machine. I can even",
+    "author": "kpilotlabs",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=50933468",
+    "createdUtc": 1797501541,
+    "redditScore": 2,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 81,
+    "matchedProjectId": "hashlilly",
+    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in Hacker News: \"No sign-up, on karea.app I started off setting up a Claude Code plugin that used my Macbook's Reminders app as a task manager, but with in-C...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @kpilotlabs, I completely understand the frustration—modern ATS screeners (Workday, Taleo, Greenhouse) filter out a huge share of strong applications before a human ever reads them.\n\n3 quick fixes you can apply right now:\n1. Keep it single-column and plain text: graphic templates and tables scramble parser order.\n2. Tighten bullets with metrics: frame each line as Accomplished X as measured by Y by doing Z.\n3. Mirror exact skills from the JD naturally in both your skills block and recent experience.\n\nIf you want to check which keywords are missing against a real job post, you can run a free pass on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).",
+    "alternativeReplies": {
+      "founderCasual": "Hey @kpilotlabs, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
+    },
+    "keyTopics": [
+      "need help formatting resume"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 74,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-24T22:34:57.199Z"
   },
   {
     "id": "lead_1ymz1xb_1797785805855",
