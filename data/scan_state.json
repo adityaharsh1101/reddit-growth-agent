@@ -1,32 +1,32 @@
 {
-  "lastScanTime": "2026-12-25T13:11:38.133Z",
+  "lastScanTime": "2026-12-25T22:34:21.704Z",
   "subredditCursors": {
-    "hashlilly": 4,
-    "influenceos": 4,
-    "lilypost": 2,
-    "thatsmissing": 4,
-    "paisa": 4,
-    "signalpro": 4,
-    "neonstudio": 4,
-    "draftly": 4,
-    "soulamore": 6,
-    "ayuos": 1,
-    "boozedin": 4,
-    "syncnode": 2,
-    "telegramdrive": 2,
-    "terraclaw": 2,
-    "godseye": 2,
-    "osiris": 2,
-    "midnightskies": 2,
-    "daybreak": 2,
-    "deskai": 2,
-    "saga": 2
+    "hashlilly": 6,
+    "influenceos": 0,
+    "lilypost": 4,
+    "thatsmissing": 6,
+    "paisa": 0,
+    "signalpro": 0,
+    "neonstudio": 0,
+    "draftly": 0,
+    "soulamore": 0,
+    "ayuos": 3,
+    "boozedin": 0,
+    "syncnode": 4,
+    "telegramdrive": 4,
+    "terraclaw": 4,
+    "godseye": 4,
+    "osiris": 4,
+    "midnightskies": 4,
+    "daybreak": 4,
+    "deskai": 0,
+    "saga": 0
   },
   "lastScanSummary": {
     "trigger": "cli",
-    "scannedCount": 30,
-    "unseenCount": 17,
-    "newLeadsAdded": 13,
+    "scannedCount": 36,
+    "unseenCount": 24,
+    "newLeadsAdded": 20,
     "sourcesUsed": [
       "arctic-shift",
       "hacker-news",
@@ -37,170 +37,165 @@
     ],
     "errors": [
       {
-        "subreddit": "careerguidance",
+        "subreddit": "cscareerquestions",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "recruitinghell",
+        "subreddit": "EngineeringResumes",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "socialmediamarketing",
+        "subreddit": "influencermarketing",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "smallbusiness",
+        "subreddit": "ecommerce",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "socialmedia",
+        "subreddit": "content_marketing",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "Emailmarketing",
+        "subreddit": "sales",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "SideProject",
-        "source": "arctic-shift",
-        "message": "Maximum number of redirects exceeded"
-      },
-      {
-        "subreddit": "SaaS",
-        "source": "arctic-shift",
-        "message": "Maximum number of redirects exceeded"
-      },
-      {
-        "subreddit": "IndianStockMarket",
+        "subreddit": "IndieHackers",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "stocks",
+        "subreddit": "roastmystartup",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "midjourney",
+        "subreddit": "FinTech",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "StableDiffusion",
-        "source": "arctic-shift",
-        "message": "Maximum number of redirects exceeded"
-      },
-      {
-        "subreddit": "generativeAI",
-        "source": "arctic-shift",
-        "message": "Maximum number of redirects exceeded"
-      },
-      {
-        "subreddit": "ArtificialInteligence",
+        "subreddit": "bootstrapped",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "KindVoice",
+        "subreddit": "ContentCreators",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "CasualConversation",
+        "subreddit": "Instagram",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "diabetes",
-        "source": "arctic-shift",
-        "message": "Maximum number of redirects exceeded"
-      },
-      {
-        "subreddit": "Biohackers",
-        "source": "arctic-shift",
-        "message": "Maximum number of redirects exceeded"
-      },
-      {
-        "subreddit": "beer",
-        "source": "arctic-shift",
-        "message": "Maximum number of redirects exceeded"
-      },
-      {
-        "subreddit": "wine",
-        "source": "arctic-shift",
-        "message": "Maximum number of redirects exceeded"
-      },
-      {
-        "subreddit": "selfhosted",
-        "source": "arctic-shift",
-        "message": "Maximum number of redirects exceeded"
-      },
-      {
-        "subreddit": "privacy",
+        "subreddit": "videography",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "Telegram",
+        "subreddit": "vfx",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "datahoarder",
+        "subreddit": "Needafriend",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "architecture",
+        "subreddit": "therapy",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "urbanplanning",
+        "subreddit": "QuantifiedSelf",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "OSINT",
+        "subreddit": "HealthIT",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "aviation",
+        "subreddit": "brewing",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "cybersecurity",
+        "subreddit": "barowners",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "astronomy",
+        "subreddit": "databasedevelopment",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "cloudstorage",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "stargazing",
+        "subreddit": "windows",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "iosapps",
+        "subreddit": "gis",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "apple",
+        "subreddit": "BIM",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "geopolitics",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "mapping",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "netsec",
+        "source": "arctic-shift",
+        "message": "Maximum number of redirects exceeded"
+      },
+      {
+        "subreddit": "gifts",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "graphicdesign",
+        "source": "arctic-shift",
+        "message": "Maximum number of redirects exceeded"
+      },
+      {
+        "subreddit": "sleep",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       },
@@ -210,7 +205,17 @@
         "message": "Maximum number of redirects exceeded"
       },
       {
-        "subreddit": "automation",
+        "subreddit": "LocalLLaMA",
+        "source": "arctic-shift",
+        "message": "Maximum number of redirects exceeded"
+      },
+      {
+        "subreddit": "expats",
+        "source": "arctic-shift",
+        "message": "Maximum number of redirects exceeded"
+      },
+      {
+        "subreddit": "Indian_Academia",
         "source": "arctic-shift",
         "message": "Maximum number of redirects exceeded"
       }
