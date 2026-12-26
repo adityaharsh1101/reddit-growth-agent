@@ -1,5 +1,254 @@
 [
   {
+    "id": "lead_gh_7284348195_1798260774556",
+    "redditPostId": "gh_7284348195",
+    "title": "Experiment: Can per-player FGA and 3PA help the policy adapt during a game?",
+    "selftext": "## When to revisit Defer until the current autoregressive run shows a sustained plateau in head-to-head play against fixed checkpoints. The question is whether a policy can use an opponent’s shot history to adjust its defense during the game. ## Proposed observations Add two optional inputs to each player token on both teams: - **FGA** — the player’s total field-goal attempts so far in the current game, including three-point attempts. - **3PA** — the subset of those attempts taken from three. Use the same shot events and attribution as the box score. Start at zero at tip-off, carry counts across possessions and rebounds, and clear them at the next game. The observation for a decision may include only attempts recorded before that decision. Preserve volume so the policy can distinguish one three in two attempts from ten threes in twenty. ## Experiment Train a control using the existing observations and a treatment with the two extra fields. Hold the architecture, reward, league, and PPO settings fixed apart from the change in input width. Record the observation schema in the checkpoint so training, evaluation, and the dev UI each supply the inputs that policy expects. - **Strength:** Play sampled, same-roster head-to-head games on a shared seeded schedule. Each policy receives its own observation schema under identical game rules. Compare win rate and point differential at matched updates and report elapsed training time. - **Strategy:** In Situation mode, hold the checkpoint,",
+    "author": "EvanZ",
+    "subreddit": "EvanZ/basketworld",
+    "permalink": "https://github.com/EvanZ/basketworld/issues/100",
+    "createdUtc": 1798260754,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 81,
+    "matchedProjectId": "hashlilly",
+    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in GitHub (EvanZ/basketworld): \"## When to revisit Defer until the current autoregressive run shows a sustained plateau in head-to-head play against fixed checkpoints. The...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @EvanZ, I completely understand the frustration—modern ATS screeners (Workday, Taleo, Greenhouse) filter out a huge share of strong applications before a human ever reads them.\n\n3 quick fixes you can apply right now:\n1. Keep it single-column and plain text: graphic templates and tables scramble parser order.\n2. Tighten bullets with metrics: frame each line as Accomplished X as measured by Y by doing Z.\n3. Mirror exact skills from the JD naturally in both your skills block and recent experience.\n\nIf you want to check which keywords are missing against a real job post, you can run a free pass on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).",
+    "alternativeReplies": {
+      "founderCasual": "Hey @EvanZ, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
+    },
+    "keyTopics": [
+      "how do I match keywords from job description"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 98,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-26T04:52:54.556Z"
+  },
+  {
+    "id": "lead_gh_7284344093_1798260774556",
+    "redditPostId": "gh_7284344093",
+    "title": "chore(ci): deploy releases to railway #35",
+    "selftext": "### Pre-flight Checklist - [x] I have searched existing issues to ensure this is not a duplicate - [x] I have read the contributing guidelines ### Chore Type CI/CD ### What Needs to Be Done Deploy each version published by Release Please to the configured Railway service. ### Why Is This Needed? The service should follow published versions automatically. ### Acceptance Criteria - When Release Please publishes a version, the workflow shall deploy the source at that release's Git tag. - If Release Please opens or updates a release PR or finds no new release, the workflow shall skip deployment. - If deployment configuration is missing or deployment fails, the workflow shall report the failure. - The deployment guide shall explain how to configure GitHub credentials and keep observation files on a persistent Railway volume. ### Priority Medium - Would be helpful",
+    "author": "piyuo",
+    "subreddit": "piyuo/piyuo-counter-server",
+    "permalink": "https://github.com/piyuo/piyuo-counter-server/issues/35",
+    "createdUtc": 1798260734,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 80,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in GitHub (piyuo/piyuo-counter-server): \"### Pre-flight Checklist - [x] I have searched existing issues to ensure this is not a duplicate - [x] I have read the contributing guidelin...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @piyuo, strong instinct paying attention to this gap (especially around \"chore(ci): deploy releases to railway #35\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @piyuo, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "what product should I build"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 98,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-26T04:52:54.556Z"
+  },
+  {
+    "id": "lead_gh_7284339457_1798260774556",
+    "redditPostId": "gh_7284339457",
+    "title": "Advanced Access Control Solutions for Businesses Across Oman",
+    "selftext": "An [Access Control System in Oman](https://tektronixglobal.com/solution-access-control.html) helps Omani organisations decide who may enter a building, which areas they can reach and when that permission applies. As offices, industrial sites, schools and healthcare facilities become more connected, keys and paper registers struggle to provide the control that managers need. Modern platforms combine readers, controllers, locks, credentials and management software. Why an Access Control System Matters in Oman Businesses in Muscat, Salalah, Sohar and Duqm operate very different premises, from multi-tenant towers to logistics yards and process plants. Each has employees, contractors and visitors with different reasons to be on site. A Physical Access Control System turns those differences into clear rules. A warehouse supervisor may enter the dispatch area during a scheduled shift, while a maintenance contractor receives temporary access to one plant room. Permissions can be changed or withdrawn without replacing locks. How a Physical Access Control System Works A user presents a credential, such as a smart card, smartphone, fingerprint or face, to a reader. The controller checks it against assigned permissions, then releases the lock or denies entry. Management software records the event and displays relevant alarms. Good design goes beyond the reader. Door contacts, exit devices, backup power, network resilience and fire alarm interfaces all affect performance. HID Aero Solutio",
+    "author": "shazu3435-cmd",
+    "subreddit": "shazu3435-cmd/Access-Control",
+    "permalink": "https://github.com/shazu3435-cmd/Access-Control/issues/11",
+    "createdUtc": 1798260711,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (shazu3435-cmd/Access-Control): \"An [Access Control System in Oman](https://tektronixglobal.com/solution-access-control.html) helps Omani organisations decide who may enter...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @shazu3435-cmd, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @shazu3435-cmd, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "Peer Mental Wellness, Safe Venting, Emotional Support",
+      "shazu3435-cmd/Access-Control"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-26T04:52:54.557Z"
+  },
+  {
+    "id": "lead_gh_7284319046_1798260774557",
+    "redditPostId": "gh_7284319046",
+    "title": "Plan an MS-01 restart from the chat",
+    "selftext": "## Goal Plan a restart of the `MS-01` by replying in the chat from #139, such as \"go ahead and plan that tonight at 3am\". ## Why - #138 creates a task when a restart is needed, but someone still has to do it at a quiet time - a restart at night disturbs nobody, if something checks first that it is safe ## How it could work `n8n` runs on the `MS-01`, so it does not get control over the host. It only leaves a request with a time. A small job on the host checks the request and does the restart. That job can do nothing else. ## Tasks ### 1. Research - [ ] choose how `n8n` passes the request to the host. A file in a shared folder, watched by `systemd`, needs no SSH key and no open port - [ ] list what runs at night, such as the backup from #130 and the updates by Renovate and `doco-cd`, and choose allowed hours - [ ] find out how to see if someone is streaming from `Plex` - [ ] decide how to pause alerts during the restart, without hiding one that goes wrong ### 2. Plan it - [ ] add the action to the list in #139 - [ ] always ask for a second yes with the full date and time, such as \"Sat 26 Dec at 3:00 AM\" - [ ] support \"cancel\" and \"when is the restart?\" ### 3. Restart - [ ] add the host job with Ansible. It only accepts a time within the allowed hours and the next few days, and only one request at a time - [ ] check right before the restart: the ZFS module is ready for the new kernel, the pool is healthy, no backup or deployment is running, and nobody is streaming - [ ] cancel a",
+    "author": "ZinkNotTheMetal",
+    "subreddit": "ZinkNotTheMetal/condolab",
+    "permalink": "https://github.com/ZinkNotTheMetal/condolab/issues/140",
+    "createdUtc": 1798260605,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 86,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "High",
+    "userPainPoint": "Posted in GitHub (ZinkNotTheMetal/condolab): \"## Goal Plan a restart of the `MS-01` by replying in the chat from #139, such as \"go ahead and plan that tonight at 3am\". ## Why - #138 crea...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @ZinkNotTheMetal, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @ZinkNotTheMetal, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "need someone to talk to",
+      "peer support mental health app"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 100,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-26T04:52:54.557Z"
+  },
+  {
+    "id": "lead_hn_51057430_1798260774557",
+    "redditPostId": "hn_51057430",
+    "title": "Show HN: Scuro – A lightweight, security-focused MicroVM engine for Linux",
+    "selftext": "Hello, I want to share a project I've been working on called Scuro, it's a lightweight security-focused microVM engine for Linux and Scuro Desktop, an optional desktop client for Linux and Windows (WSL2). Today I'm releasing the first alpha, it includes CPU support with one additional step for building the GPU kernel (NVIDIA only). I developed it in private and started with fresh repos for the public release. Originally, this was going to be a tool I could use to help manage personal side projects in isolation, but as it became more complex, I figured I should see how far I could take it then share it as open source. The goal was to be able to run untrusted code locally inside a sandbox that had full access to my GPU, encrypted storage, secrets management, and secure routing. A good example is running a harness inside a secure sandbox on one machine, and serving the model from a separate secure sandbox on a different machine with secure routing between them over a local network. As it turns out, this is harder to accomplish than it seems on the surface, at least in a secure and reliable way. My initial idea to keep the project from getting too heavy was to stick to the Go standard library, no third party dependencies, rely heavily on trusted existing utilities like QEMU and SSH. The alpha includes hybrid post-quantum TLS on Scuro's own channels, dual-signed images, and Landlock-sandboxed disk imports. The optional desktop client uses Wails. It requires the core Scuro engine t",
+    "author": "frizzx",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51057430",
+    "createdUtc": 1798259529,
+    "redditScore": 1,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 80,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in Hacker News: \"Hello, I want to share a project I've been working on called Scuro, it's a lightweight security-focused microVM engine for Linux and Scuro D...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @frizzx, strong instinct paying attention to this gap (especially around \"Show HN: Scuro – A lightweight, security-focused MicroVM engine for Linu...\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @frizzx, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "what product should I build"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 98,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-26T04:52:54.557Z"
+  },
+  {
+    "id": "lead_hn_51055881_1798260774557",
+    "redditPostId": "hn_51055881",
+    "title": "Tell HN: Tesla is installing Grok in Tesla cars. I don't want that shit",
+    "selftext": "Why is Tesla allowed to install this Grok Bot stuff into my car during car software upgrades? They make it opt out also, with dark patterns to find out how to fully opt out. This should be illegal.",
+    "author": "dogscatstrees",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51055881",
+    "createdUtc": 1798246547,
+    "redditScore": 41,
+    "numComments": 32,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Low",
+    "userPainPoint": "Posted in Hacker News: \"Why is Tesla allowed to install this Grok Bot stuff into my car during car software upgrades? They make it opt out also, with dark patterns...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @dogscatstrees, strong instinct paying attention to this gap (especially around \"Tell HN: Tesla is installing Grok in Tesla cars. I don't want that shit\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @dogscatstrees, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
+      "Hacker News"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 73,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-26T04:52:54.557Z"
+  },
+  {
+    "id": "lead_hn_51055143_1798260774558",
+    "redditPostId": "hn_51055143",
+    "title": "Show HN: KVMate, a Mac App for the KVM Built (AMT) into Some Intel PCs",
+    "selftext": "Many business/pro PCs have Intel AMT, which can show you the screen, take keyboard input and control the power over the network, even in BIOS setup or when the OS won't boot. I have an HP with AMT as a home server and wanted a native Mac app for it. KVMate began as a port of MeshCommander. The protocol code is now Swift, with no third-party packages. Several ideas also came from QuMesh, which runs on Windows and Linux too. It does the remote screen, power control, boot to BIOS setup and a serial text console. It's free, Apache 2.0, and has no account or analytics brew install --cask s7i-labs/tap/kvmate How to check for AMT and set it up: https://kvmate.s7i.dev/setup Link to repo: https://github.com/s7i-labs/kvmate",
+    "author": "shirhatti",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51055143",
+    "createdUtc": 1798241765,
+    "redditScore": 1,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in Hacker News: \"Many business/pro PCs have Intel AMT, which can show you the screen, take keyboard input and control the power over the network, even in BIO...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @shirhatti, strong instinct paying attention to this gap (especially around \"Show HN: KVMate, a Mac App for the KVM Built (AMT) into Some Intel PCs\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @shirhatti, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
+      "Hacker News"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2026-12-26T04:52:54.558Z"
+  },
+  {
     "id": "lead_gh_7279481479_1798238061675",
     "redditPostId": "gh_7279481479",
     "title": "After the second round, a rare case goes to a follow-up issue, in any file",
@@ -29,7 +278,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.676Z"
@@ -65,7 +314,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.676Z"
@@ -100,7 +349,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 89,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.676Z"
@@ -135,7 +384,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 90,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.676Z"
@@ -171,7 +420,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.677Z"
@@ -206,7 +455,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.677Z"
@@ -241,7 +490,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.677Z"
@@ -277,7 +526,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.677Z"
@@ -313,7 +562,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.677Z"
@@ -348,7 +597,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 90,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.678Z"
@@ -384,7 +633,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.678Z"
@@ -420,7 +669,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 100,
+    "opportunityScore": 97,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.678Z"
@@ -456,7 +705,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.678Z"
@@ -492,7 +741,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 88,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T22:34:21.678Z"
@@ -1167,7 +1416,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T04:54:28.954Z"
@@ -1202,7 +1451,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 83,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T04:54:28.954Z"
@@ -1238,7 +1487,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T04:54:28.954Z"
@@ -1274,7 +1523,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T04:54:28.954Z"
@@ -1309,7 +1558,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 86,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-25T04:54:28.954Z"
@@ -1345,7 +1594,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T22:34:57.196Z"
@@ -1381,7 +1630,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T22:34:57.196Z"
@@ -1417,7 +1666,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-24T22:34:57.197Z"
@@ -3869,7 +4118,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T05:04:21.216Z"
@@ -3904,7 +4153,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T05:04:21.217Z"
@@ -3941,7 +4190,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T05:04:21.217Z"
@@ -3977,7 +4226,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T05:04:21.217Z"
@@ -4012,7 +4261,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-23T05:04:21.217Z"
@@ -4047,7 +4296,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.463Z"
@@ -4082,7 +4331,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.463Z"
@@ -4117,7 +4366,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.463Z"
@@ -4152,7 +4401,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 77,
+    "opportunityScore": 73,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.463Z"
@@ -4187,7 +4436,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.464Z"
@@ -4223,7 +4472,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.464Z"
@@ -4259,7 +4508,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.464Z"
@@ -4294,7 +4543,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 77,
+    "opportunityScore": 73,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.464Z"
@@ -4330,7 +4579,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 91,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.464Z"
@@ -4366,7 +4615,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-22T22:51:54.464Z"
