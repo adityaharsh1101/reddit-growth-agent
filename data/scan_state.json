@@ -1,30 +1,30 @@
 {
-  "lastScanTime": "2027-01-02T05:08:22.686Z",
+  "lastScanTime": "2027-01-02T13:13:49.367Z",
   "subredditCursors": {
-    "hashlilly": 3,
-    "influenceos": 0,
-    "lilypost": 1,
-    "thatsmissing": 3,
-    "paisa": 0,
-    "signalpro": 0,
-    "neonstudio": 0,
-    "draftly": 0,
-    "soulamore": 2,
-    "ayuos": 3,
-    "boozedin": 0,
-    "syncnode": 1,
-    "telegramdrive": 1,
-    "terraclaw": 1,
-    "godseye": 1,
-    "osiris": 1,
-    "midnightskies": 1,
-    "daybreak": 1,
-    "deskai": 2,
-    "saga": 2
+    "hashlilly": 5,
+    "influenceos": 2,
+    "lilypost": 3,
+    "thatsmissing": 5,
+    "paisa": 2,
+    "signalpro": 2,
+    "neonstudio": 2,
+    "draftly": 2,
+    "soulamore": 4,
+    "ayuos": 5,
+    "boozedin": 2,
+    "syncnode": 3,
+    "telegramdrive": 3,
+    "terraclaw": 3,
+    "godseye": 3,
+    "osiris": 3,
+    "midnightskies": 3,
+    "daybreak": 3,
+    "deskai": 0,
+    "saga": 0
   },
   "lastScanSummary": {
     "trigger": "cli",
-    "scannedCount": 27,
+    "scannedCount": 23,
     "unseenCount": 17,
     "newLeadsAdded": 11,
     "sourcesUsed": [
@@ -36,37 +36,49 @@
     ],
     "errors": [
       {
-        "subreddit": "jobs",
+        "subreddit": "recruitinghell",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "careerguidance",
+        "subreddit": "cscareerquestions",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "influencermarketing",
+        "subreddit": "Instagrammarketing",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "ecommerce",
+        "subreddit": "marketing",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "entrepreneurridealong",
+        "subreddit": "Emailmarketing",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "socialmedia",
+        "subreddit": "content_marketing",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "SaaS",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "IndieHackers",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
@@ -78,91 +90,91 @@
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "SideProject",
+        "subreddit": "Entrepreneur",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "FinTech",
+        "subreddit": "CryptoCurrency",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "bootstrapped",
+        "subreddit": "Daytrading",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "options",
+        "subreddit": "photoshop",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "algotrading",
+        "subreddit": "photography",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "ContentCreators",
+        "subreddit": "StableDiffusion",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "Instagram",
+        "subreddit": "comfyui",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "videography",
+        "subreddit": "lonely",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "vfx",
+        "subreddit": "depression_help",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "mentalhealth",
+        "subreddit": "digitalhealth",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "anxiety",
+        "subreddit": "Fitness",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "QuantifiedSelf",
+        "subreddit": "bartenders",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "HealthIT",
+        "subreddit": "cocktails",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "brewing",
+        "subreddit": "privacy",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "barowners",
+        "subreddit": "sysadmin",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
@@ -174,85 +186,91 @@
         "message": "Technical difficulties"
       },
       {
+        "subreddit": "cloudstorage",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "urbanplanning",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "gis",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "aviation",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "geopolitics",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "cybersecurity",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "netsec",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "stargazing",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "gifts",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "apple",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
+        "subreddit": "sleep",
+        "source": "arctic-shift",
+        "status": 500,
+        "message": "Technical difficulties"
+      },
+      {
         "subreddit": "selfhosted",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "freemediaheckfire",
+        "subreddit": "LocalLLaMA",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "Telegram",
+        "subreddit": "expats",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"
       },
       {
-        "subreddit": "civilengineering",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "architecture",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "space",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "OSINT",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "worldnews",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "astronomy",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "mindfulness",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "iosapps",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "productivity",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "automation",
-        "source": "arctic-shift",
-        "status": 500,
-        "message": "Technical difficulties"
-      },
-      {
-        "subreddit": "germany",
+        "subreddit": "Indian_Academia",
         "source": "arctic-shift",
         "status": 500,
         "message": "Technical difficulties"

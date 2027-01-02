@@ -1,5 +1,396 @@
 [
   {
+    "id": "lead_gh_7449105614_1798895629318",
+    "redditPostId": "gh_7449105614",
+    "title": "Flaky Postgres test: small-workspace search sometimes misses one of the exact nearest three",
+    "selftext": "> ⭐ **Find answerLoops useful?** [Star the repo](https://github.com/answerLoops/answerLoops). It helps other people find it. ## What happened The \"Postgres tests\" job failed once on #1042, which doesn't change search, and passed when the failed job was rerun with no code change. The test seems to be flaky and needs to be looked into. - File: `tests/unit/kb-search-skew.postgres.test.ts` - Test: `returns the exact nearest three in the small workspace for every query` - [Failed run](https://github.com/answerLoops/answerLoops/actions/runs/53299663692/job/165062542539) on commit `48d76430` ``` AssertionError: expected [ 2245, 4625, 3977 ] to deeply equal [ 2245, 4625, 2793 ] ``` The first list is what search returned and the second is what an exact scan returned. Only the third result differs. It passed 5 out of 5 times locally on the same commit, and the recent runs on `main` were green. ## Where to start These are leads, not a confirmed cause. - The test builds its articles and queries with `random()`, so every run has different data and a failure can't be replayed as it is. - Search orders results through a half-precision nearest-neighbour index, while the test compares them with a full-precision exact scan and expects the same three in the same order. A close call for third place, or the index skipping a neighbour, could explain the difference. Please work out whether the test expects more than search promises, or whether search is returning a worse result than it should. ## D",
+    "author": "NathanTarbert",
+    "subreddit": "answerLoops/answerLoops",
+    "permalink": "https://github.com/answerLoops/answerLoops/issues/1051",
+    "createdUtc": 1798895611,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 87,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "High",
+    "userPainPoint": "Posted in GitHub (answerLoops/answerLoops): \"> ⭐ **Find answerLoops useful?** [Star the repo](https://github.com/answerLoops/answerLoops). It helps other people find it. ## What happene...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @NathanTarbert, strong instinct paying attention to this gap (especially around \"Flaky Postgres test: small-workspace search sometimes misses one of the...\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @NathanTarbert, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "where do people find problems to solve",
+      "what product should I build"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 100,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.318Z"
+  },
+  {
+    "id": "lead_gh_7449101456_1798895629318",
+    "redditPostId": "gh_7449101456",
+    "title": "check: report a path that only Windows or macOS finds",
+    "selftext": "Windows and macOS find a file whatever the case of its name, and Windows takes `\\` for `/`. So each of these passes `seeitfail check` on a Windows machine, and is stale in CI on Linux, for the file `billing/refunds.py`: ```text file: Billing/Refunds.py file: billing\\refunds.py ``` On Linux both then read *file not found*, which helps little when you can see the file right there. **What to do:** 1. `check` reports both on every system, and says how to write the path: `STALE a refund needs approval: the file is billing/refunds.py, not Billing/Refunds.py`. The same for `cwd`. 2. It belongs in `problems()` in `src/seeitfail/check.py`. What a file is really called is what `os.listdir()` says of the folder above it, for each part of the path. 3. `check` reads thousands of mutations in seconds, and many name the same file: list each folder once. 4. A file that is really gone stays *file not found*, and a path that is right is never reported, a link in it included. 5. Tests in `tests/test_check.py` that pass on all three systems: on Linux, a folder can hold `refunds.py` and `Refunds.py` at once. Then a mutation in `seeitfail/` for each of the two, and a line in `docs/01_guide/05_when_code_moves.md`. Not part of this: the paths inside `cmd` and `expect`, and making `run` take such a path on Linux.",
+    "author": "Marshal-GG",
+    "subreddit": "Marshal-GG/seeitfail",
+    "permalink": "https://github.com/Marshal-GG/seeitfail/issues/90",
+    "createdUtc": 1798895592,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 81,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in GitHub (Marshal-GG/seeitfail): \"Windows and macOS find a file whatever the case of its name, and Windows takes `\\` for `/`. So each of these passes `seeitfail check` on a W...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @Marshal-GG, strong instinct paying attention to this gap (especially around \"check: report a path that only Windows or macOS finds\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @Marshal-GG, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "where do people find problems to solve"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 98,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.318Z"
+  },
+  {
+    "id": "lead_gh_7449097904_1798895629319",
+    "redditPostId": "gh_7449097904",
+    "title": "Feature request: an add-on interface for connecting your own component sources, data sources and services",
+    "selftext": "### What is missing? Altidumb covers more and more of what Altium does in the editors. One part of Altium that many professional users rely on has no counterpart yet: **the ability to extend the tool yourself.** Altium has several layers for this (see [Automating Design Tasks with Scripting](https://www.altium.com/documentation/altium-designer/scripting), [Scripting Language Support](https://www.altium.com/documentation/altium-designer/scripting/language-support) and the [System API](https://www.altium.com/documentation/altium-dxp-developer/system-api)): - **A built-in scripting system.** It is mainly DelphiScript; older VBScript and JScript scripts still run. It has access to the Client, PCB, Schematic, Workspace Manager and Integrated Library APIs. Scripts can be started from menus, buttons and shortcuts, and they can have forms of their own. - **An SDK for extensions** (server DLLs). These can add commands, panels and whole features. - **Database libraries (DbLib).** They link components to records in an external database. Teams use these for everything the vendor can't foresee: - company-specific checks and outputs; - batch edits; - linking components to internal part databases; - keeping projects and libraries in step with company systems; - generating reports. Many people who move from Altium have a collection of such scripts, or depend on such integrations. Without a way to extend Altidumb, each of them is a reason not to switch, and each one becomes a feature request ",
+    "author": "Michabn",
+    "subreddit": "sirchatalot/altidumb",
+    "permalink": "https://github.com/sirchatalot/altidumb/issues/79",
+    "createdUtc": 1798895577,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (sirchatalot/altidumb): \"### What is missing? Altidumb covers more and more of what Altium does in the editors. One part of Altium that many professional users rely...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @Michabn, strong instinct paying attention to this gap (especially around \"Feature request: an add-on interface for connecting your own component s...\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @Michabn, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "Market Intelligence, Startup Validation, Unmet Consumer Needs",
+      "sirchatalot/altidumb"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.319Z"
+  },
+  {
+    "id": "lead_gh_7449094856_1798895629319",
+    "redditPostId": "gh_7449094856",
+    "title": "Reading questions from Persist: a file row by a signer without a seat, and a small disclosure set whose row waits (CC 3.1.3.3, 2.6.1.10)",
+    "selftext": "Two questions of reading from Persist, both from CIRISAI/CIRISPersist#1451. Neither is urgent; each decides one line of a mend planned for Persist 64.0.0. ## 1. A file row by someone with no seat in the room: has it \"not concluded\"? - CC 3.1.3.3: \"A row that has not concluded, or that is withdrawn, taken down or lapsed, is no row the bytes are held under.\" - CC 3.1.3.2: a row by someone with no seat in the room is never in the room's content; and replication returns every row held; and a blob's bytes follow the row that carries them. No blob gate in Persist asks about the seat of a file row's signer today. Is a `file:v1` row in a room, signed by a key that has no seat there, a row that \"has not concluded\" in the sense of 3.1.3.3, so that its bytes are kept and not offered? Or do its bytes follow it to whoever may receive the row, as 3.1.3.2 reads? ## 2. A small disclosure set whose row waits CC 2.6.1.10 puts a disclosure set over 16 KiB under the gates of CC 3.1.3.3. For a set of 16 KiB or less: must a node also hold the set back while its row waits for a row that is not held (CC 2.7.3), or is the rule of the row's family alone enough there? If the text already answers either and we misread it, a pointer to the sentence is all we need. 🤖 Generated with [Claude Code](https://claude.com/claude-code) https://claude.ai/code/session_012q7dLfMUFcV3oxf8tRiS5C",
+    "author": "emooreatx",
+    "subreddit": "CIRISAI/CIRISConstitution",
+    "permalink": "https://github.com/CIRISAI/CIRISConstitution/issues/348",
+    "createdUtc": 1798895564,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 80,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Medium",
+    "userPainPoint": "Posted in GitHub (CIRISAI/CIRISConstitution): \"Two questions of reading from Persist, both from CIRISAI/CIRISPersist#1451. Neither is urgent; each decides one line of a mend planned for P...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @emooreatx, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @emooreatx, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "need someone to talk to"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 98,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.319Z"
+  },
+  {
+    "id": "lead_gh_7449091667_1798895629319",
+    "redditPostId": "gh_7449091667",
+    "title": "Proposal: Overview pages",
+    "selftext": "I've put LOOM in front of a couple of people recently, and I've noticed that people can have trouble orientating themselves with regard to what is going on on the different tracks, across the different features. A bit of pontificating here, before my suggestions: LOOM is largely sliced up by feature, rather than by track. For instance, on the Steps page, it is much more simpler to navigate to another track's Steps page (turn ALGO) than it is to explore what else is available for the current track. You can start pressing square buttons, but for each one you won't see everything that lives under it without also turning SELECT. What's more, FX, ENV, LFO, EDIT, GLO, ARP and SEQ all behave much the same way, but SEL, SAVE, PLAY/STOP and REC all do something unique, so if you're just pressing buttons, you'll quickly be disrupted by something very different. My assumption is that this is the result of prioritising connection between the hardware text and LOOM's functionality, and I agree with those decisions, but I think it does mean we need to do some extra work to guide new users through some of this \"lumpiness\". I suggest that we add a handful of Overview pages to HOME, which are purely informational, and which teach you where things live: ### Tracks <img width=\"480\" height=\"480\" alt=\"loom-8-home-tracks\" src=\"https://github.com/user-attachments/assets/37ced237-e9d7-4876-9d7d-0842ac51d769\" /> This is designed to summarise what engine each kit has on it, and give the user an entry ",
+    "author": "samfleury",
+    "subreddit": "charlesvestal/fm1-loom",
+    "permalink": "https://github.com/charlesvestal/fm1-loom/issues/209",
+    "createdUtc": 1798895550,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 69,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (charlesvestal/fm1-loom): \"I've put LOOM in front of a couple of people recently, and I've noticed that people can have trouble orientating themselves with regard to w...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @samfleury, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @samfleury, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "just need a listening ear"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 90,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.319Z"
+  },
+  {
+    "id": "lead_gh_7449074038_1798895629319",
+    "redditPostId": "gh_7449074038",
+    "title": "[Engine] Implement Retry & Exponential Backoff + Jitter policy helper",
+    "selftext": "## Summary Implement a pure **Retry & Exponential Backoff with Jitter** helper in `src/sim/retry.js` for simulation components and request replay logic. ## Scope & Requirements - Export `computeBackoffMs(attempt, options, rng)` and `createRetryPolicy(options)`. - Support configurable `baseDelayMs`, `maxDelayMs`, `maxAttempts`, `jitterMode` (`\"none\" | \"full\" | \"equal\"`), and `retryableReasons`. - Compute delays deterministically using the passed `rng()` function and clamp safely to `[0, maxDelayMs]` with validation for invalid inputs. - Provide `shouldRetry(attempt, reason)` helper checking retry budget and retryable error reasons (e.g. `timeout`, `queue_overflow`, `node_down`). ## Acceptance Criteria - `src/sim/retry.js` has zero DOM or non-deterministic global calls. - Unit tests in `tests/retry.test.js` cover exponential growth, `maxDelayMs` capping, `none`/`full`/`equal` jitter determinism, and `shouldRetry` edge cases. - `npm run check` passes cleanly.",
+    "author": "devprashant19",
+    "subreddit": "MeridionLabs/NodeFlow",
+    "permalink": "https://github.com/MeridionLabs/NodeFlow/issues/100",
+    "createdUtc": 1798895472,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "hashlilly",
+    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (MeridionLabs/NodeFlow): \"## Summary Implement a pure **Retry & Exponential Backoff with Jitter** helper in `src/sim/retry.js` for simulation components and request r...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @devprashant19, I completely understand the frustration—modern ATS screeners (Workday, Taleo, Greenhouse) filter out a huge share of strong applications before a human ever reads them.\n\n3 quick fixes you can apply right now:\n1. Keep it single-column and plain text: graphic templates and tables scramble parser order.\n2. Tighten bullets with metrics: frame each line as Accomplished X as measured by Y by doing Z.\n3. Mirror exact skills from the JD naturally in both your skills block and recent experience.\n\nIf you want to check which keywords are missing against a real job post, you can run a free pass on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).",
+    "alternativeReplies": {
+      "founderCasual": "Hey @devprashant19, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
+    },
+    "keyTopics": [
+      "Resume Optimization, ATS Parsing, Job Search & Career Tooling",
+      "MeridionLabs/NodeFlow"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.319Z"
+  },
+  {
+    "id": "lead_gh_7449053603_1798895629319",
+    "redditPostId": "gh_7449053603",
+    "title": "With a very large font, a long error covers the colour buttons when the phone is turned",
+    "selftext": "## Need Someone who reads with a very large font and turns the phone on its side cannot pick some colours while a long error message shows. ## Example Mia uses font size 2.0 and holds the phone sideways. The camera fails, and the long camera error shows. For about 4 seconds, four of the colour buttons do not answer her taps. Mia must wait for the message to leave. ## Steps to reproduce 1. Set Android's font size to 2.0 and turn the phone on its side (a window of 780x360, 851x393 or 640x360). 2. Open TraceGlass and show a long error (camera, video or export). 3. Tap each colour button while the message shows. ## Expected - Every button on the screen answers while the message shows. - The message can be read whole. - The \"Tracking\" badge can be read. ## Actual - Four colour buttons lie under the message and do not answer, about 4 seconds. - On a window of 480x320, most of the lock button is covered too. - On short windows, the message hides part of the \"Tracking\" badge: a thin edge at normal font, about half of it at 640x360 with font 2.0. ## Version Pull request #122 at 34abc2d, not merged when this was written. Before it, the message covers the lock button instead. ## Validation - **Colours, large font, phone turned**: Given font size 2.0 and a window of 780x360, When a long camera error shows, Then a tap on each colour button picks that colour. - **Lock, tiny window**: Given font size 2.0 and a window of 480x320, When a long camera error shows, Then a tap on the lock button ",
+    "author": "JN0V",
+    "subreddit": "JN0V/TraceGlass",
+    "permalink": "https://github.com/JN0V/TraceGlass/issues/135",
+    "createdUtc": 1798895381,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 68,
+    "matchedProjectId": "soulamore",
+    "matchedProjectName": "Soulamore",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (JN0V/TraceGlass): \"## Need Someone who reads with a very large font and turns the phone on its side cannot pick some colours while a long error message shows....\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @JN0V, appreciate you being honest about this—carrying it alone makes everything feel twice as heavy.\n\nA couple of gentle things that can help right now:\n1. Shrink the next step down to just the next hour instead of solving the whole month at once.\n2. Write out what is draining your energy vs. what gives you a tiny bit of relief.\n3. Lean on one safe person or peer space where you don't have to perform or have it figured out.\n\nIf you ever want a quiet, supportive community space to check in, Soulamore (https://hashlilly.in/labs/soulamore) is there for that.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @JN0V, dealing with this is super frustrating. I've been working on Soulamore to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Soulamore."
+    },
+    "keyTopics": [
+      "need someone to talk to"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 89,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.320Z"
+  },
+  {
+    "id": "lead_gh_7449018358_1798895629320",
+    "redditPostId": "gh_7449018358",
+    "title": "Scheduled jobs per project",
+    "selftext": "**Planned for 0.5.x.** If you would use it, give this issue a 👍 and say below what for. Votes help me decide what comes first. They are no promise. **Idea:** run a command of your app on a schedule, for example every night at 3, with the same image, variables and database as the app. **Open** - What happens if a run is still going when the next one is due. Suggestion: skip the next one. - How long a run may take, and how it counts towards the limits of a user. - Where the output shows, and whether the owner gets a mail when a run fails. - Jobs cannot use the persistent folder while the app has it open on another server.",
+    "author": "lueli11",
+    "subreddit": "lueli11/shipli",
+    "permalink": "https://github.com/lueli11/shipli/issues/100",
+    "createdUtc": 1798895224,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "hashlilly",
+    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (lueli11/shipli): \"**Planned for 0.5.x.** If you would use it, give this issue a 👍 and say below what for. Votes help me decide what comes first. They are no...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @lueli11, I completely understand the frustration—modern ATS screeners (Workday, Taleo, Greenhouse) filter out a huge share of strong applications before a human ever reads them.\n\n3 quick fixes you can apply right now:\n1. Keep it single-column and plain text: graphic templates and tables scramble parser order.\n2. Tighten bullets with metrics: frame each line as Accomplished X as measured by Y by doing Z.\n3. Mirror exact skills from the JD naturally in both your skills block and recent experience.\n\nIf you want to check which keywords are missing against a real job post, you can run a free pass on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).",
+    "alternativeReplies": {
+      "founderCasual": "Hey @lueli11, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
+    },
+    "keyTopics": [
+      "Resume Optimization, ATS Parsing, Job Search & Career Tooling",
+      "lueli11/shipli"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.320Z"
+  },
+  {
+    "id": "lead_gh_7448999539_1798895629320",
+    "redditPostId": "gh_7448999539",
+    "title": "Web client: feasibility spike",
+    "selftext": "Find out whether FlickerTalk can run in a browser tab as one more linked device. Questions the spike has to answer: - Does the Rust core build to WebAssembly, including the encryption library? - Where do keys and the local database live in a browser, and what survives closing the tab? - Can the browser's own WebRTC replace the native one for direct channels, files and calls? - Download size and start-up time. - What a user loses compared with the app: no push when the tab is closed, weaker protection of the keys, and code served by our server on every visit. Outcome: a short written answer and a throwaway prototype that links to an account and exchanges a text message. No production code.",
+    "author": "ioanbeilic",
+    "subreddit": "FlickerTalk/app",
+    "permalink": "https://github.com/FlickerTalk/app/issues/100",
+    "createdUtc": 1798895142,
+    "redditScore": 0,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 74,
+    "matchedProjectId": "hashlilly",
+    "matchedProjectName": "Hashlilly (Resume Engine & ATS Hub)",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in GitHub (FlickerTalk/app): \"Find out whether FlickerTalk can run in a browser tab as one more linked device. Questions the spike has to answer: - Does the Rust core bui...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @ioanbeilic, I completely understand the frustration—modern ATS screeners (Workday, Taleo, Greenhouse) filter out a huge share of strong applications before a human ever reads them.\n\n3 quick fixes you can apply right now:\n1. Keep it single-column and plain text: graphic templates and tables scramble parser order.\n2. Tighten bullets with metrics: frame each line as Accomplished X as measured by Y by doing Z.\n3. Mirror exact skills from the JD naturally in both your skills block and recent experience.\n\nIf you want to check which keywords are missing against a real job post, you can run a free pass on Hashlilly Resume Engine (https://hashlilly.in/resume-engine).",
+    "alternativeReplies": {
+      "founderCasual": "Hey @ioanbeilic, dealing with this is super frustrating. I've been working on Hashlilly (Resume Engine & ATS Hub) to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like Hashlilly (Resume Engine & ATS Hub)."
+    },
+    "keyTopics": [
+      "Resume Optimization, ATS Parsing, Job Search & Career Tooling",
+      "FlickerTalk/app"
+    ],
+    "source": "github-issues",
+    "platform": "github",
+    "classificationSource": "heuristic",
+    "opportunityScore": 93,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.320Z"
+  },
+  {
+    "id": "lead_hn_51159444_1798895629320",
+    "redditPostId": "hn_51159444",
+    "title": "Show HN: Ice, an intuitive network monitor and firewall for macOS",
+    "selftext": "Ice shows every connection your Mac makes, from start to finish. The idea came when I found out on Reddit and X about the Claude Desktop incident (umber-finch). I also had an Ethernet adapter plugged into my laptop and its LEDs kept lighting up to indicate active network traffic even when I had quit all my apps. Ice had noted a lot of flows that I didn’t know about, each between the app and the contacted endpoint on the web. For example I found Microsoft AutoUpdate running every hour for telemetry, even though there’s no longer any Microsoft app installed on my system. It just stayed behind and I had no idea about it. The main purpose is observability, like flagging suspicious traffic and letting you know live. It can also read what’s inside the request/response for the apps and sites you choose, once you trust its certificate, and if it’s bad block it by cutting the link. Most importantly all data is simple to follow and reason about. No crowded dashboards and views. It’s free, open source under GPL v3 and available for macOS 27 on Apple silicon. Windows and Linux versions are in active development.",
+    "author": "mihaicristian",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51159444",
+    "createdUtc": 1798893424,
+    "redditScore": 1,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 69,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Tool",
+    "urgency": "Low",
+    "userPainPoint": "Posted in Hacker News: \"Ice shows every connection your Mac makes, from start to finish. The idea came when I found out on Reddit and X about the Claude Desktop inc...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @mihaicristian, strong instinct paying attention to this gap (especially around \"Show HN: Ice, an intuitive network monitor and firewall for macOS\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @mihaicristian, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "how do you know if there is market demand"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 90,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.320Z"
+  },
+  {
+    "id": "lead_hn_51159220_1798895629320",
+    "redditPostId": "hn_51159220",
+    "title": "Show HN: Prontaro – dedicated static IPv4 for outbound calls and inbound tunnels",
+    "selftext": "Hey! My name is Ilia, and I'm a former network engineer, later software developer, later CTO at some big companies. There are a lot of services with, as for me, 'partial' network functionality: some for outbound connectivity, some for inbound. A lot of services for tiny part of a network functionality... With Prontaro, my idea is to combine most of these parts in a single service. - For outbound traffic, API whitelisting, etc. - you can have your own dedicated IPv4 at affordable price and in a very convenient ways (guys like quotaguard are selling dedicated IPs with enterprise plans (or at least with enterprise prices) for some reason...) Simple demo: https://prontaro.com/static-ip/#demo - For inbound traffic, you can have freemium tunnels with a lot of functionality: requests replay, MCP server for traffic debugging, local MCP server sharing, webhook capturing, etc. But for free plan, we ask to bind either payment card or a Github account 90+ days old. My dream idea is to build the complete network factory: - tailscale-like connectivity between your endpoints - wireguard-like connectivity with your own persistent dedicated /32 ipv4(s) Technically, this is not so difficult, TBH. But infrastructure costs money and I completely cannot run marketing :) So the further development will depend both on demand and on the ideas that you, among others, bring to the table. Under the hood: own AS ; BGP auto-failovers ; seamless node software updates ; etc. WDYT? Is there any chance of co",
+    "author": "ircopz",
+    "subreddit": "Hacker News",
+    "permalink": "https://news.ycombinator.com/item?id=51159220",
+    "createdUtc": 1798891769,
+    "redditScore": 1,
+    "numComments": 0,
+    "isLead": true,
+    "leadScore": 87,
+    "matchedProjectId": "thatsmissing",
+    "matchedProjectName": "That's Missing",
+    "intentCategory": "Seeking Advice & Solutions",
+    "urgency": "High",
+    "userPainPoint": "Posted in Hacker News: \"Hey! My name is Ilia, and I'm a former network engineer, later software developer, later CTO at some big companies. There are a lot of servi...\"",
+    "recommendedAction": "Reply to Thread",
+    "draftReply": "Hey @ircopz, strong instinct paying attention to this gap (especially around \"Show HN: Prontaro – dedicated static IPv4 for outbound calls and inbound...\"). Most people hit the same friction and assume nobody else deals with it.\n\nBefore building anything big, 3 quick validation moves:\n1. Count how many people describe this exact workaround in the comments—repeated hacks mean real demand.\n2. Ask what they already tried and where it broke down (price, setup time, or trust).\n3. Test demand with a simple waitlist or concierge version before writing much code.\n\nWe collect and track validated gaps like this on That's Missing (https://hashlilly.in/labs/thatsmissing) if you want to compare notes.",
+    "alternativeReplies": {
+      "founderCasual": "Hey @ircopz, dealing with this is super frustrating. I've been working on That's Missing to help people automate and solve this. Happy to help if you have questions!",
+      "actionableChecklist": "Here are 3 quick fixes:\n1. Audit your baseline structure\n2. Align keywords with current standards\n3. Test with a free analyzer like That's Missing."
+    },
+    "keyTopics": [
+      "how do you know if there is market demand",
+      "unmet market demand"
+    ],
+    "source": "hacker-news",
+    "platform": "hn",
+    "classificationSource": "heuristic",
+    "opportunityScore": 100,
+    "status": "new",
+    "outcome": "none",
+    "discoveredAt": "2027-01-02T13:13:49.320Z"
+  },
+  {
     "id": "lead_gh_7443237568_1798866502619",
     "redditPostId": "gh_7443237568",
     "title": "Tape library: what is left after the parent process died alone",
@@ -30,7 +421,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.619Z"
@@ -66,7 +457,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 100,
+    "opportunityScore": 96,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.620Z"
@@ -101,7 +492,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.620Z"
@@ -137,7 +528,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.620Z"
@@ -173,7 +564,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 100,
+    "opportunityScore": 96,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.620Z"
@@ -246,7 +637,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.621Z"
@@ -281,7 +672,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.621Z"
@@ -317,7 +708,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.621Z"
@@ -352,7 +743,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.621Z"
@@ -389,7 +780,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 88,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-02T05:08:22.621Z"
@@ -425,7 +816,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 94,
+    "opportunityScore": 88,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T23:23:31.407Z"
@@ -460,7 +851,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T23:23:31.407Z"
@@ -495,7 +886,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T23:23:31.407Z"
@@ -531,7 +922,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T23:23:31.407Z"
@@ -566,7 +957,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T23:23:31.407Z"
@@ -638,7 +1029,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 89,
+    "opportunityScore": 83,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T23:23:31.408Z"
@@ -673,7 +1064,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 98,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T23:23:31.408Z"
@@ -709,7 +1100,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 93,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T23:23:31.408Z"
@@ -1457,7 +1848,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 97,
+    "opportunityScore": 91,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T14:41:44.878Z"
@@ -1493,7 +1884,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T14:41:44.878Z"
@@ -1529,7 +1920,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T05:44:45.682Z"
@@ -1564,7 +1955,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 86,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T05:44:45.682Z"
@@ -1599,7 +1990,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 84,
+    "opportunityScore": 78,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T05:44:45.683Z"
@@ -1635,7 +2026,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 81,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T05:44:45.683Z"
@@ -1670,7 +2061,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 86,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T05:44:45.683Z"
@@ -1705,7 +2096,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 86,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T05:44:45.683Z"
@@ -1740,7 +2131,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 84,
+    "opportunityScore": 78,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T05:44:45.683Z"
@@ -1776,7 +2167,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 97,
+    "opportunityScore": 91,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2027-01-01T05:44:45.683Z"
@@ -3880,7 +4271,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T13:47:08.668Z"
@@ -3916,7 +4307,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T13:47:08.668Z"
@@ -3952,7 +4343,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 91,
+    "opportunityScore": 87,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T13:47:08.668Z"
@@ -3989,7 +4380,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T13:47:08.668Z"
@@ -4026,7 +4417,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 96,
+    "opportunityScore": 92,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T05:15:39.382Z"
@@ -4062,7 +4453,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T05:15:39.382Z"
@@ -4097,7 +4488,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 78,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T05:15:39.382Z"
@@ -4133,7 +4524,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T05:15:39.383Z"
@@ -4168,7 +4559,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T05:15:39.382Z"
@@ -4203,7 +4594,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 82,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T05:15:39.383Z"
@@ -4240,7 +4631,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 95,
+    "opportunityScore": 91,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T05:15:39.384Z"
@@ -4276,7 +4667,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T05:15:39.384Z"
@@ -4312,7 +4703,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 81,
+    "opportunityScore": 77,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-30T05:15:39.384Z"
@@ -8853,7 +9244,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 77,
+    "opportunityScore": 69,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.974Z"
@@ -8889,7 +9280,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 77,
+    "opportunityScore": 69,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.975Z"
@@ -8924,7 +9315,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 82,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.975Z"
@@ -8959,7 +9350,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 82,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.975Z"
@@ -8995,7 +9386,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 77,
+    "opportunityScore": 69,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.975Z"
@@ -9030,7 +9421,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 73,
+    "opportunityScore": 65,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.975Z"
@@ -9066,7 +9457,7 @@
     "source": "github-issues",
     "platform": "github",
     "classificationSource": "heuristic",
-    "opportunityScore": 86,
+    "opportunityScore": 78,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.976Z"
@@ -9101,7 +9492,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 82,
+    "opportunityScore": 74,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.976Z"
@@ -9137,7 +9528,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 77,
+    "opportunityScore": 69,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.976Z"
@@ -9173,7 +9564,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 87,
+    "opportunityScore": 79,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.976Z"
@@ -9209,7 +9600,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 79,
+    "opportunityScore": 71,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.976Z"
@@ -9246,7 +9637,7 @@
     "source": "hacker-news",
     "platform": "hn",
     "classificationSource": "heuristic",
-    "opportunityScore": 92,
+    "opportunityScore": 84,
     "status": "new",
     "outcome": "none",
     "discoveredAt": "2026-12-26T12:33:55.976Z"
